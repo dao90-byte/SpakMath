@@ -27,6 +27,7 @@ import {
   InMonthMonthProgram,
   getMonthStorageKeys,
 } from './data/inMonthGrade3Catalog';
+import { GRADE_1_IN_MONTH_PROGRAMS } from './data/inMonthGrade1Catalog';
 import { InMonthGradeHub } from './components/in_month/InMonthGradeHub';
 import {
   InMonthCalendarHub,
@@ -42,6 +43,11 @@ import {
   InMonthWeeklyTest,
   InMonthWeeklyTestSavedResult,
 } from './data/inMonthWeeklyTestsData';
+
+const ALL_IN_MONTH_PROGRAMS: InMonthMonthProgram[] = [
+  ...GRADE_1_IN_MONTH_PROGRAMS,
+  ...GRADE_3_IN_MONTH_PROGRAMS,
+];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'map' | 'lessons' | 'periodic' | 'review' | 'assessment'>('map');
@@ -66,8 +72,7 @@ export default function App() {
     return getProgramErrors().length;
   });
 
-  // Program Switcher: 'thinking' (Spark Math) | 'inmonth' (IN MONTH Tháng 11) | 'textbook' (Vũ Trụ SGK 3)
-  // Default to 'inmonth' so the newly designed IN MONTH November program is immediately visible
+  // Program Switcher: 'thinking' (Spark Math) | 'inmonth' (MINDMATH K12) | 'textbook' (Vũ Trụ SGK 3)
   const [programMode, setProgramMode] = useState<'thinking' | 'textbook' | 'inmonth'>(() => {
     try {
       const saved = localStorage.getItem('spark_math_program_mode_v2');
@@ -80,22 +85,36 @@ export default function App() {
     }
   });
 
-  // IN MONTH Grade 3 multi-month hierarchy state
-  // Always open directly into the active/in-progress month on startup
+  // IN MONTH multi-grade (Lớp 1 & Lớp 3) hierarchy state
+  const ACTIVE_GRADE_STORAGE_KEY = 'spark_math_inmonth_active_grade';
   const ACTIVE_MONTH_STORAGE_KEY = 'spark_math_inmonth_active_month_number';
+  const ACTIVE_GRADE1_STAGE_STORAGE_KEY = 'spark_math_inmonth_g1_active_stage_number';
 
-  const resolveInitialActiveMonthNumber = (): number => {
+  const [activeInMonthGrade, setActiveInMonthGrade] = useState<1 | 3>(() => {
     try {
-      const saved = localStorage.getItem(ACTIVE_MONTH_STORAGE_KEY);
+      const saved = localStorage.getItem(ACTIVE_GRADE_STORAGE_KEY);
+      if (saved === '1') return 1;
+      if (saved === '3') return 3;
+    } catch {
+      // Ignore storage errors
+    }
+    return 3;
+  });
+
+  const resolveInitialActiveMonthNumber = (grade: 1 | 3): number => {
+    const programs = grade === 1 ? GRADE_1_IN_MONTH_PROGRAMS : GRADE_3_IN_MONTH_PROGRAMS;
+    const storageKey = grade === 1 ? ACTIVE_GRADE1_STAGE_STORAGE_KEY : ACTIVE_MONTH_STORAGE_KEY;
+    try {
+      const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = parseInt(saved, 10);
-        if (GRADE_3_IN_MONTH_PROGRAMS.some((m) => m.monthNumber === parsed)) {
+        if (programs.some((m) => m.monthNumber === parsed)) {
           return parsed;
         }
       }
-      // Auto-detect an in-progress month if none was explicitly stored yet
-      for (const prog of GRADE_3_IN_MONTH_PROGRAMS) {
-        const keys = getMonthStorageKeys(prog.monthNumber);
+      // Auto-detect an in-progress month/stage if none was explicitly stored yet
+      for (const prog of programs) {
+        const keys = getMonthStorageKeys(prog.monthNumber, prog.grade);
         const totalSessions = prog.days.length;
         const rawCompleted = localStorage.getItem(keys.completedDaysKey);
         if (rawCompleted) {
@@ -114,14 +133,14 @@ export default function App() {
     } catch {
       // Ignore storage errors
     }
-    return 11; // Default active month: Tháng 11
+    return grade === 1 ? 1 : 11; // Default: Chặng 1 (Lớp 1) / Tháng 11 (Lớp 3)
   };
 
-  const [lastActiveMonthNumber, setLastActiveMonthNumber] = useState<number>(
-    resolveInitialActiveMonthNumber
+  const [lastActiveMonthNumber, setLastActiveMonthNumber] = useState<number>(() =>
+    resolveInitialActiveMonthNumber(activeInMonthGrade)
   );
-  const [selectedInMonthNumber, setSelectedInMonthNumber] = useState<number | null>(
-    resolveInitialActiveMonthNumber
+  const [selectedInMonthNumber, setSelectedInMonthNumber] = useState<number | null>(() =>
+    resolveInitialActiveMonthNumber(activeInMonthGrade)
   );
   const [activeInMonthDay, setActiveInMonthDay] = useState<InMonthDayPlan | null>(null);
   const [isInMonthExamOpen, setIsInMonthExamOpen] = useState<boolean>(false);
@@ -130,51 +149,51 @@ export default function App() {
   );
 
   const [inMonthCompletedByMonth, setInMonthCompletedByMonth] = useState<
-    Record<number, Record<number, InMonthDayProgress>>
+    Record<string, Record<number, InMonthDayProgress>>
   >(() => {
-    const initial: Record<number, Record<number, InMonthDayProgress>> = {};
-    GRADE_3_IN_MONTH_PROGRAMS.forEach((prog) => {
+    const initial: Record<string, Record<number, InMonthDayProgress>> = {};
+    ALL_IN_MONTH_PROGRAMS.forEach((prog) => {
       try {
         const saved = localStorage.getItem(
-          getMonthStorageKeys(prog.monthNumber).completedDaysKey
+          getMonthStorageKeys(prog.monthNumber, prog.grade).completedDaysKey
         );
-        initial[prog.monthNumber] = saved ? JSON.parse(saved) : {};
+        initial[prog.id] = saved ? JSON.parse(saved) : {};
       } catch {
-        initial[prog.monthNumber] = {};
+        initial[prog.id] = {};
       }
     });
     return initial;
   });
 
   const [inMonthExamByMonth, setInMonthExamByMonth] = useState<
-    Record<number, InMonthExamSavedResult | null>
+    Record<string, InMonthExamSavedResult | null>
   >(() => {
-    const initial: Record<number, InMonthExamSavedResult | null> = {};
-    GRADE_3_IN_MONTH_PROGRAMS.forEach((prog) => {
+    const initial: Record<string, InMonthExamSavedResult | null> = {};
+    ALL_IN_MONTH_PROGRAMS.forEach((prog) => {
       try {
         const saved = localStorage.getItem(
-          getMonthStorageKeys(prog.monthNumber).examResultKey
+          getMonthStorageKeys(prog.monthNumber, prog.grade).examResultKey
         );
-        initial[prog.monthNumber] = saved ? JSON.parse(saved) : null;
+        initial[prog.id] = saved ? JSON.parse(saved) : null;
       } catch {
-        initial[prog.monthNumber] = null;
+        initial[prog.id] = null;
       }
     });
     return initial;
   });
 
   const [inMonthWeeklyTestsByMonth, setInMonthWeeklyTestsByMonth] = useState<
-    Record<number, Record<number, InMonthWeeklyTestSavedResult>>
+    Record<string, Record<number, InMonthWeeklyTestSavedResult>>
   >(() => {
-    const initial: Record<number, Record<number, InMonthWeeklyTestSavedResult>> = {};
-    GRADE_3_IN_MONTH_PROGRAMS.forEach((prog) => {
+    const initial: Record<string, Record<number, InMonthWeeklyTestSavedResult>> = {};
+    ALL_IN_MONTH_PROGRAMS.forEach((prog) => {
       try {
         const saved = localStorage.getItem(
-          getMonthStorageKeys(prog.monthNumber).weeklyTestsResultKey
+          getMonthStorageKeys(prog.monthNumber, prog.grade).weeklyTestsResultKey
         );
-        initial[prog.monthNumber] = saved ? JSON.parse(saved) : {};
+        initial[prog.id] = saved ? JSON.parse(saved) : {};
       } catch {
-        initial[prog.monthNumber] = {};
+        initial[prog.id] = {};
       }
     });
     return initial;
@@ -220,30 +239,50 @@ export default function App() {
     }
   };
 
+  const activeGradePrograms =
+    activeInMonthGrade === 1 ? GRADE_1_IN_MONTH_PROGRAMS : GRADE_3_IN_MONTH_PROGRAMS;
+
   const activeMonthProgram: InMonthMonthProgram | null =
     selectedInMonthNumber !== null
-      ? GRADE_3_IN_MONTH_PROGRAMS.find((m) => m.monthNumber === selectedInMonthNumber) || null
+      ? activeGradePrograms.find((m) => m.monthNumber === selectedInMonthNumber) || null
       : null;
 
-  const setActiveMonthAndPersist = (monthNumber: number) => {
+  const setActiveMonthAndPersist = (monthNumber: number, grade: 1 | 3 = activeInMonthGrade) => {
     setLastActiveMonthNumber(monthNumber);
     setSelectedInMonthNumber(monthNumber);
     try {
-      localStorage.setItem(ACTIVE_MONTH_STORAGE_KEY, String(monthNumber));
+      const storageKey = grade === 1 ? ACTIVE_GRADE1_STAGE_STORAGE_KEY : ACTIVE_MONTH_STORAGE_KEY;
+      localStorage.setItem(storageKey, String(monthNumber));
     } catch {
       // Ignore storage errors
     }
   };
 
+  const handleSwitchInMonthGrade = (nextGrade: 1 | 3, openHub = false) => {
+    setActiveInMonthGrade(nextGrade);
+    try {
+      localStorage.setItem(ACTIVE_GRADE_STORAGE_KEY, String(nextGrade));
+    } catch {
+      // Ignore storage errors
+    }
+    const nextMonthNum = resolveInitialActiveMonthNumber(nextGrade);
+    setLastActiveMonthNumber(nextMonthNum);
+    setSelectedInMonthNumber(openHub ? null : nextMonthNum);
+    setActiveInMonthDay(null);
+    setIsInMonthExamOpen(false);
+    setActiveInMonthWeeklyTest(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleInMonthDayCompleted = (
-    monthNumber: number,
+    program: InMonthMonthProgram,
     dayNumber: number,
     score: number,
     totalQuestions: number,
     elapsedSeconds: number
   ) => {
     setInMonthCompletedByMonth((prev) => {
-      const monthMap = prev[monthNumber] || {};
+      const monthMap = prev[program.id] || {};
       const existing = monthMap[dayNumber];
       const nextMonthMap: Record<number, InMonthDayProgress> = {
         ...monthMap,
@@ -257,7 +296,7 @@ export default function App() {
       };
       try {
         localStorage.setItem(
-          getMonthStorageKeys(monthNumber).completedDaysKey,
+          getMonthStorageKeys(program.monthNumber, program.grade).completedDaysKey,
           JSON.stringify(nextMonthMap)
         );
       } catch {
@@ -268,36 +307,47 @@ export default function App() {
       }
       return {
         ...prev,
-        [monthNumber]: nextMonthMap,
+        [program.id]: nextMonthMap,
       };
     });
   };
 
   const handleSaveInMonthExamResult = (
-    monthNumber: number,
+    program: InMonthMonthProgram,
     res: InMonthExamSavedResult
   ) => {
     setInMonthExamByMonth((prev) => ({
       ...prev,
-      [monthNumber]: res,
+      [program.id]: res,
     }));
     try {
       localStorage.setItem(
-        getMonthStorageKeys(monthNumber).examResultKey,
+        getMonthStorageKeys(program.monthNumber, program.grade).examResultKey,
         JSON.stringify(res)
       );
     } catch {
       // Ignore storage write error
     }
+    // For Grade 1 Stage programs, Day 20 is the dedicated Stage Mastery Exam day
+    const stageExamDay = program.days.find((d) => d.dayType === 'stage_exam');
+    if (stageExamDay) {
+      handleInMonthDayCompleted(
+        program,
+        stageExamDay.dayNumber,
+        res.totalScore,
+        100,
+        res.elapsedSeconds || 0
+      );
+    }
     setTotalStars((prev) => prev + 10);
   };
 
   const handleSaveInMonthWeeklyTestResult = (
-    monthNumber: number,
+    program: InMonthMonthProgram,
     res: InMonthWeeklyTestSavedResult
   ) => {
     setInMonthWeeklyTestsByMonth((prev) => {
-      const monthMap = prev[monthNumber] || {};
+      const monthMap = prev[program.id] || {};
       const existing = monthMap[res.weekNumber];
       const nextMonthMap: Record<number, InMonthWeeklyTestSavedResult> = {
         ...monthMap,
@@ -305,7 +355,7 @@ export default function App() {
       };
       try {
         localStorage.setItem(
-          getMonthStorageKeys(monthNumber).weeklyTestsResultKey,
+          getMonthStorageKeys(program.monthNumber, program.grade).weeklyTestsResultKey,
           JSON.stringify(nextMonthMap)
         );
       } catch {
@@ -316,9 +366,22 @@ export default function App() {
       }
       return {
         ...prev,
-        [monthNumber]: nextMonthMap,
+        [program.id]: nextMonthMap,
       };
     });
+    // For Grade 1 Stage programs, Days 5, 10, 15 are dedicated Review Test days
+    const reviewDay = program.days.find(
+      (d) => d.dayType === 'review_test' && d.linkedWeeklyTestWeek === res.weekNumber
+    );
+    if (reviewDay) {
+      handleInMonthDayCompleted(
+        program,
+        reviewDay.dayNumber,
+        res.totalScore,
+        100,
+        res.elapsedSeconds || 0
+      );
+    }
   };
 
   // Track reactive updates to mistake notebook and programming error collector
@@ -471,8 +534,10 @@ export default function App() {
         <main className="relative z-10 flex-1 w-full">
           {!activeMonthProgram ? (
             <InMonthGradeHub
+              activeGrade={activeInMonthGrade}
+              onSelectGrade={(nextGrade) => handleSwitchInMonthGrade(nextGrade, true)}
               onSelectMonth={(monthProgram) => {
-                setActiveMonthAndPersist(monthProgram.monthNumber);
+                setActiveMonthAndPersist(monthProgram.monthNumber, monthProgram.grade);
                 setActiveInMonthDay(null);
                 setIsInMonthExamOpen(false);
                 setActiveInMonthWeeklyTest(null);
@@ -482,26 +547,41 @@ export default function App() {
                 const targetDay =
                   monthProgram.days.find((d) => d.dayNumber === dayNumber) ||
                   monthProgram.days[0];
-                setActiveMonthAndPersist(monthProgram.monthNumber);
-                setActiveInMonthDay(targetDay);
-                setIsInMonthExamOpen(false);
-                setActiveInMonthWeeklyTest(null);
+                setActiveMonthAndPersist(monthProgram.monthNumber, monthProgram.grade);
+                if (targetDay.dayType === 'stage_exam') {
+                  setActiveInMonthDay(null);
+                  setActiveInMonthWeeklyTest(null);
+                  setIsInMonthExamOpen(true);
+                } else if (targetDay.dayType === 'review_test') {
+                  const linkedTest =
+                    monthProgram.weeklyTests?.find(
+                      (wt) => wt.weekNumber === targetDay.linkedWeeklyTestWeek
+                    ) || null;
+                  setActiveInMonthDay(null);
+                  setIsInMonthExamOpen(false);
+                  setActiveInMonthWeeklyTest(linkedTest);
+                } else {
+                  setActiveInMonthDay(targetDay);
+                  setIsInMonthExamOpen(false);
+                  setActiveInMonthWeeklyTest(null);
+                }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
           ) : activeInMonthWeeklyTest ? (
             <InMonthWeeklyTestModal
-              key={`${activeMonthProgram.monthNumber}-w${activeInMonthWeeklyTest.weekNumber}`}
+              key={`${activeMonthProgram.id}-w${activeInMonthWeeklyTest.weekNumber}`}
+              grade={activeMonthProgram.grade}
               monthNumber={activeMonthProgram.monthNumber}
               unitLabel={activeMonthProgram.unitLabel || 'Ngày'}
               weeklyTest={activeInMonthWeeklyTest}
               savedResult={
-                (inMonthWeeklyTestsByMonth[activeMonthProgram.monthNumber] || {})[
+                (inMonthWeeklyTestsByMonth[activeMonthProgram.id] || {})[
                   activeInMonthWeeklyTest.weekNumber
                 ] || null
               }
               onSaveResult={(res) =>
-                handleSaveInMonthWeeklyTestResult(activeMonthProgram.monthNumber, res)
+                handleSaveInMonthWeeklyTestResult(activeMonthProgram, res)
               }
               onClose={() => {
                 setActiveInMonthWeeklyTest(null);
@@ -527,13 +607,14 @@ export default function App() {
             />
           ) : isInMonthExamOpen ? (
             <InMonthFinalExamModal
-              key={activeMonthProgram.monthNumber}
+              key={activeMonthProgram.id}
+              grade={activeMonthProgram.grade}
               monthNumber={activeMonthProgram.monthNumber}
               unitLabel={activeMonthProgram.unitLabel || 'Ngày'}
               finalExam={activeMonthProgram.finalExam}
-              savedResult={inMonthExamByMonth[activeMonthProgram.monthNumber] || null}
+              savedResult={inMonthExamByMonth[activeMonthProgram.id] || null}
               onSaveResult={(res) =>
-                handleSaveInMonthExamResult(activeMonthProgram.monthNumber, res)
+                handleSaveInMonthExamResult(activeMonthProgram, res)
               }
               onClose={() => {
                 setIsInMonthExamOpen(false);
@@ -541,7 +622,7 @@ export default function App() {
               }}
               onJumpToDay={(dayNum) => {
                 const found = activeMonthProgram.days.find((d) => d.dayNumber === dayNum);
-                if (found) {
+                if (found && found.dayType !== 'review_test' && found.dayType !== 'stage_exam') {
                   setIsInMonthExamOpen(false);
                   setActiveInMonthDay(found);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -556,13 +637,14 @@ export default function App() {
                   (wt) => wt.triggerAfterDayNumber === activeInMonthDay.dayNumber
                 ) || null;
               const weeklyTestResult = weeklyTestForThisDay
-                ? (inMonthWeeklyTestsByMonth[activeMonthProgram.monthNumber] || {})[
+                ? (inMonthWeeklyTestsByMonth[activeMonthProgram.id] || {})[
                     weeklyTestForThisDay.weekNumber
                   ] || null
                 : null;
 
               return (
                 <InMonthDailyRunner
+                  grade={activeMonthProgram.grade}
                   monthNumber={activeMonthProgram.monthNumber}
                   monthLabel={activeMonthProgram.label}
                   totalDays={activeMonthProgram.days.length}
@@ -578,7 +660,7 @@ export default function App() {
                   }}
                   onCompleteDay={(dayNum, score, totalQ, elapsed) =>
                     handleInMonthDayCompleted(
-                      activeMonthProgram.monthNumber,
+                      activeMonthProgram,
                       dayNum,
                       score,
                       totalQ,
@@ -589,10 +671,21 @@ export default function App() {
                     const nextPlan = activeMonthProgram.days.find(
                       (d) => d.dayNumber === nextDayNum
                     );
-                    if (nextPlan) {
+                    if (!nextPlan) return;
+                    if (nextPlan.dayType === 'stage_exam') {
+                      setActiveInMonthDay(null);
+                      setIsInMonthExamOpen(true);
+                    } else if (nextPlan.dayType === 'review_test') {
+                      const linkedTest =
+                        activeMonthProgram.weeklyTests?.find(
+                          (wt) => wt.weekNumber === nextPlan.linkedWeeklyTestWeek
+                        ) || null;
+                      setActiveInMonthDay(null);
+                      setActiveInMonthWeeklyTest(linkedTest);
+                    } else {
                       setActiveInMonthDay(nextPlan);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   onOpenExam={() => {
                     setActiveInMonthDay(null);
@@ -610,9 +703,9 @@ export default function App() {
           ) : (
             <InMonthCalendarHub
               monthProgram={activeMonthProgram}
-              completedDays={inMonthCompletedByMonth[activeMonthProgram.monthNumber] || {}}
-              examResult={inMonthExamByMonth[activeMonthProgram.monthNumber] || null}
-              weeklyTestResults={inMonthWeeklyTestsByMonth[activeMonthProgram.monthNumber] || {}}
+              completedDays={inMonthCompletedByMonth[activeMonthProgram.id] || {}}
+              examResult={inMonthExamByMonth[activeMonthProgram.id] || null}
+              weeklyTestResults={inMonthWeeklyTestsByMonth[activeMonthProgram.id] || {}}
               isTeacherMode={isTeacherMode}
               onSelectDay={(dayPlan) => {
                 setActiveInMonthDay(dayPlan);
@@ -634,12 +727,13 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onSwitchMonth={(nextMonthProgram) => {
-                setActiveMonthAndPersist(nextMonthProgram.monthNumber);
+                setActiveMonthAndPersist(nextMonthProgram.monthNumber, nextMonthProgram.grade);
                 setActiveInMonthDay(null);
                 setIsInMonthExamOpen(false);
                 setActiveInMonthWeeklyTest(null);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onSwitchGrade={(nextGrade) => handleSwitchInMonthGrade(nextGrade, false)}
             />
           )}
         </main>

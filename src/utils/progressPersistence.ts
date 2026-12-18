@@ -29,14 +29,24 @@ export interface ProgressBackupPayload {
   entries: Record<string, string>;
 }
 
+function getSafeLocalStorage(): Storage | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage || null;
+  } catch {
+    return null;
+  }
+}
+
 function collectLocalStorageProgress(): Record<string, string> {
   const entries: Record<string, string> = {};
-  if (typeof window === 'undefined' || !window.localStorage) return entries;
+  const ls = getSafeLocalStorage();
+  if (!ls) return entries;
   try {
-    for (let i = 0; i < window.localStorage.length; i++) {
-      const k = window.localStorage.key(i);
+    for (let i = 0; i < ls.length; i++) {
+      const k = ls.key(i);
       if (k && isLearningProgressKey(k)) {
-        const val = window.localStorage.getItem(k);
+        const val = ls.getItem(k);
         if (val !== null) {
           entries[k] = val;
         }
@@ -132,7 +142,8 @@ export async function mirrorLocalStorageToIndexedDB(): Promise<void> {
  * - Immediately mirrors current localStorage progress into IndexedDB if localStorage already has data.
  */
 export async function restoreProgressFromIndexedDBIfNeeded(): Promise<number> {
-  if (typeof window === 'undefined' || !window.localStorage) return 0;
+  const ls = getSafeLocalStorage();
+  if (!ls) return 0;
 
   let restoredCount = 0;
   try {
@@ -140,9 +151,9 @@ export async function restoreProgressFromIndexedDBIfNeeded(): Promise<number> {
     if (snapshot && snapshot.entries) {
       for (const [k, v] of Object.entries(snapshot.entries)) {
         if (!isLearningProgressKey(k)) continue;
-        const existing = window.localStorage.getItem(k);
+        const existing = ls.getItem(k);
         if (existing === null || existing === '{}' || existing === '[]') {
-          window.localStorage.setItem(k, v);
+          ls.setItem(k, v);
           restoredCount++;
         }
       }

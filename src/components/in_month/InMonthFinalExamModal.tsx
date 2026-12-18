@@ -49,6 +49,7 @@ export interface InMonthExamSavedResult {
 }
 
 interface InMonthFinalExamModalProps {
+  grade?: 1 | 3;
   monthNumber: number;
   unitLabel?: 'Ngày' | 'Buổi';
   finalExam: InMonthFinalExam;
@@ -184,6 +185,45 @@ const JANUARY_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
   },
 };
 
+const GRADE1_STAGE1_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
+  measurement: {
+    title: 'Đếm 0–10, Khung 10 (Ten-Frame) & So Sánh Nhiều–Ít',
+    color: MINDMATH_PILLAR_COLORS.measurement.fill,
+    reviewDays: [1, 2, 3, 4],
+    strongComment:
+      'Đếm chính xác 0–10, nhận diện nhanh cấu trúc "5 và thêm mấy" trên Khung 10 và so sánh nhiều hơn – ít hơn vững vàng.',
+    improveComment:
+      'Cần luyện thêm cách nhìn nhanh Khung 10 và so sánh thẳng hàng để tìm phần nhiều hơn – ít hơn.',
+  },
+  bar_model: {
+    title: 'Liên Kết Số (Number Bonds) & Tách – Gộp Đến 7',
+    color: MINDMATH_PILLAR_COLORS.bar_model.fill,
+    reviewDays: [6, 7, 8, 9],
+    strongComment:
+      'Hiểu sâu mô hình Toàn thể – Hai phần, tách gộp thành thạo các số từ 2 đến 7 và giải toán đố ngắn rất tốt.',
+    improveComment:
+      'Cần ôn lại các cặp tách của 6 và 7 trên sơ đồ Liên kết số để tìm nhanh phần còn thiếu.',
+  },
+  remainder: {
+    title: 'Liên Kết Số 8–10 & Cặp Số Bạn Thân Của 10',
+    color: MINDMATH_PILLAR_COLORS.remainder.fill,
+    reviewDays: [11, 12, 13, 14],
+    strongComment:
+      'Thuộc phản xạ 5 cặp Bạn thân của 10 (1–9, 2–8, 3–7, 4–6, 5–5) và xử lý bài toán cân bằng hai vế xuất sắc.',
+    improveComment:
+      'Cần ôn kỹ 5 cặp Bạn thân của 10 để làm nền tảng cho kỹ thuật Tròn chục (Make 10) ở các chặng tiếp theo.',
+  },
+  interval: {
+    title: 'Số Thứ Tự (1–10), Bài Toán Xếp Hàng & Quy Luật Sơ Khai',
+    color: MINDMATH_PILLAR_COLORS.interval.fill,
+    reviewDays: [16, 17, 18, 19],
+    strongComment:
+      'Phân biệt sắc bén số lượng và số thứ tự, đổi chiều đếm Trái–Phải chính xác và không bị đếm trùng khi xếp hàng.',
+    improveComment:
+      'Lưu ý quy tắc vàng khi xếp hàng: nhớ tính chính bản thân mình và trừ đi 1 nếu đếm trùng từ cả hai đầu hàng.',
+  },
+};
+
 function fireExamCelebration() {
   const cosmicColors = ['#FBBF24', '#EC4899', '#22D3EE', '#34D399', '#A855F7', '#FFFFFF'];
   confetti({
@@ -211,6 +251,7 @@ function fireExamCelebration() {
 }
 
 export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
+  grade = 3,
   monthNumber,
   unitLabel = 'Ngày',
   finalExam,
@@ -220,7 +261,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
   onJumpToDay,
   onOpenScratchpad,
 }) => {
-  const examDraftKey = getMonthStorageKeys(monthNumber).examDraftKey;
+  const examDraftKey = getMonthStorageKeys(monthNumber, grade).examDraftKey;
   const examQuestions = finalExam.questions;
   const totalQuestions = examQuestions.length;
   const defaultSeconds = finalExam.durationMinutes * 60;
@@ -1002,14 +1043,18 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                 </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {(monthNumber === 12
+                  {(grade === 1
+                    ? (['measurement', 'bar_model', 'remainder', 'interval'] as InMonthSkillDomain[])
+                    : monthNumber === 12
                     ? (['interval', 'bar_model', 'remainder', 'measurement'] as InMonthSkillDomain[])
                     : monthNumber === 1
                     ? (['measurement', 'interval', 'bar_model', 'remainder'] as InMonthSkillDomain[])
                     : (['bar_model', 'remainder', 'interval', 'measurement'] as InMonthSkillDomain[])
                   ).map((pillarKey) => {
                     const meta = (
-                      monthNumber === 12
+                      grade === 1
+                        ? GRADE1_STAGE1_PILLAR_META
+                        : monthNumber === 12
                         ? DECEMBER_PILLAR_META
                         : monthNumber === 1
                         ? JANUARY_PILLAR_META

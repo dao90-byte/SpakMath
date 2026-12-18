@@ -80,6 +80,10 @@ export interface InMonthDayPlan {
   accentColor: string;
   learningGoals: string[];
   questions: InMonthQuestion[]; // 11 questions across 4 stages (~30 mins)
+  /** Optional day role: 'lesson' (default), 'review_test' (dedicated review test day), or 'stage_exam' (full stage mastery exam day) */
+  dayType?: 'lesson' | 'review_test' | 'stage_exam';
+  /** When dayType === 'review_test', identifies the linked weeklyTests entry by weekNumber */
+  linkedWeeklyTestWeek?: 1 | 2 | 3 | 4 | 5;
 }
 
 export interface InMonthExamQuestion {
