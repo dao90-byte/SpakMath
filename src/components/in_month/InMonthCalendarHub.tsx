@@ -43,12 +43,17 @@ interface InMonthCalendarHubProps {
   onOpenWeeklyTest?: (weeklyTest: InMonthWeeklyTest) => void;
   onBackToGrade: () => void;
   onSwitchMonth?: (monthProgram: InMonthMonthProgram) => void;
+  onSwitchGrade?: (grade: 1 | 3) => void;
 }
 
-function getSavedDaySolvedCount(monthNumber: number, dayNumber: number): number {
+function getSavedDaySolvedCount(
+  monthNumber: number,
+  dayNumber: number,
+  grade: 1 | 3 = 3
+): number {
   try {
     const raw = localStorage.getItem(
-      getMonthStorageKeys(monthNumber).dayProgressKey(dayNumber)
+      getMonthStorageKeys(monthNumber, grade).dayProgressKey(dayNumber)
     );
     if (!raw) return 0;
     const parsed = JSON.parse(raw);
@@ -71,14 +76,16 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
   onOpenExam,
   onOpenWeeklyTest,
   onBackToGrade,
+  onSwitchGrade,
 }) => {
   const [selectedWeek, setSelectedWeek] = useState<number | 'all'>('all');
   const [unlockAllPreview, setUnlockAllPreview] = useState<boolean>(true);
   const effectiveUnlockAll = unlockAllPreview || isTeacherMode;
+  const isStageProgram = monthProgram.programKind === 'stage';
 
   useEffect(() => {
     setSelectedWeek('all');
-  }, [monthProgram.monthNumber]);
+  }, [monthProgram.id]);
 
   const totalDays = monthProgram.days.length;
   const totalWeeks = monthProgram.weeksMeta.length;
@@ -183,8 +190,36 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
               className="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-cyan-400/20 text-[color:var(--mm-ink-primary)] font-bold text-xs flex items-center gap-1.5 border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_55%,transparent)] hover:border-[color:var(--mm-cyan-accent)] shadow-[0_0_16px_rgba(34,211,238,0.14)] transition-all duration-200 cursor-pointer min-h-[38px] whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
-              <span>Lớp 3 · Các Tháng</span>
+              <span>
+                Lớp {monthProgram.grade} · {isStageProgram ? '10 Chặng' : 'Các Tháng'}
+              </span>
             </button>
+            {onSwitchGrade && (
+              <div
+                role="group"
+                aria-label="Chuyển nhanh khối lớp"
+                className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.06] border border-cyan-300/35"
+              >
+                {([1, 3] as const).map((gVal) => {
+                  const isActive = monthProgram.grade === gVal;
+                  return (
+                    <button
+                      key={gVal}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => onSwitchGrade(gVal)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? 'bg-gradient-to-r from-cyan-300 via-sky-300 to-fuchsia-300 text-slate-950 shadow-[0_0_12px_rgba(34,211,238,0.45)]'
+                          : 'text-cyan-100/80 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      Lớp {gVal}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             <ChevronRight className="w-4 h-4 text-[color:var(--mm-ink-muted)] shrink-0" aria-hidden="true" />
             <span className="px-3 py-1 rounded-xl bg-[color:color-mix(in_oklch,var(--mm-amber-tint)_55%,transparent)] border border-[color:var(--mm-amber-border)] text-[color:var(--mm-amber-text)] font-black text-xs inline-flex items-center gap-1.5 shadow-[0_0_16px_rgba(251,191,36,0.16)] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--mm-amber-brightFill)] shadow-[0_0_8px_rgba(251,191,36,0.9)]" aria-hidden="true" />
@@ -542,34 +577,72 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
         {/* Session Cosmic Grid + End-of-Week 15-Minute Test Gate Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredDays.map((dayPlan) => {
+            const isReviewTestDay = dayPlan.dayType === 'review_test';
+            const isStageExamDay = dayPlan.dayType === 'stage_exam';
+            const linkedReviewTest = isReviewTestDay
+              ? weeklyTests.find((wt) => wt.weekNumber === dayPlan.linkedWeeklyTestWeek) || null
+              : null;
+            const linkedReviewResult = linkedReviewTest
+              ? weeklyTestResults[linkedReviewTest.weekNumber]
+              : undefined;
+
             const unlocked = isDayUnlocked(dayPlan.dayNumber);
             const blockingWeeklyTest = !unlocked
               ? getBlockingWeeklyTestForDay(dayPlan.dayNumber)
               : null;
             const progress = completedDays[dayPlan.dayNumber];
-            const isDone = !!progress;
-            const savedCount = isDone
-              ? dayPlan.questions.length
-              : getSavedDaySolvedCount(monthProgram.monthNumber, dayPlan.dayNumber);
+            const isDone = isStageExamDay
+              ? !!examResult || !!progress
+              : isReviewTestDay
+              ? !!linkedReviewResult?.passed || !!progress
+              : !!progress;
+            const savedCount =
+              isReviewTestDay || isStageExamDay
+                ? 0
+                : isDone
+                ? dayPlan.questions.length
+                : getSavedDaySolvedCount(
+                    monthProgram.monthNumber,
+                    dayPlan.dayNumber,
+                    monthProgram.grade
+                  );
             const isCurrentTarget = dayPlan.dayNumber === nextActiveDayNumber && unlocked;
             const cleanTitle = dayPlan.title.replace(/^(?:Ngày|Buổi)\s+\d+\s*:\s*/i, '');
 
-            const weeklyTestAfterThisDay = weeklyTests.find(
-              (wt) => wt.triggerAfterDayNumber === dayPlan.dayNumber
-            );
+            // For Grade 1 Stage programs, Review Tests live inside Days 5, 10, 15 directly (no duplicate gate card)
+            const weeklyTestAfterThisDay = isStageProgram
+              ? undefined
+              : weeklyTests.find((wt) => wt.triggerAfterDayNumber === dayPlan.dayNumber);
+
+            const handleCardClick = () => {
+              if (!unlocked) return;
+              if (isStageExamDay) {
+                onOpenExam();
+                return;
+              }
+              if (isReviewTestDay && linkedReviewTest && onOpenWeeklyTest) {
+                onOpenWeeklyTest(linkedReviewTest);
+                return;
+              }
+              onSelectDay(dayPlan);
+            };
 
             return (
               <React.Fragment key={dayPlan.id}>
                 <button
                   type="button"
                   disabled={!unlocked}
-                  onClick={() => {
-                    if (unlocked) onSelectDay(dayPlan);
-                  }}
+                  onClick={handleCardClick}
                   aria-label={`${unitLabel} ${dayPlan.dayNumber}: ${cleanTitle}`}
                   className={`group relative overflow-hidden rounded-3xl p-6 border text-left transition-all duration-200 min-h-[144px] flex flex-col justify-between backdrop-blur-xl ${
                     unlocked
-                      ? isCurrentTarget
+                      ? isStageExamDay
+                        ? 'bg-[radial-gradient(ellipse_at_top_right,_rgba(236,72,153,0.26),_transparent_58%),radial-gradient(ellipse_at_bottom_left,_rgba(251,191,36,0.2),_transparent_58%),linear-gradient(145deg,_var(--mm-surface-2),_var(--mm-surface-1))] border-fuchsia-400/80 hover:-translate-y-1.5 hover:border-amber-300 shadow-[0_18px_46px_rgba(3,7,24,0.75),0_0_32px_rgba(236,72,153,0.28)] cursor-pointer'
+                        : isReviewTestDay
+                        ? isDone
+                          ? 'bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_oklch,var(--mm-emerald-accent)_22%,transparent),_transparent_55%),linear-gradient(145deg,_var(--mm-surface-2),_var(--mm-surface-1))] border-[color:var(--mm-emerald-border)] hover:-translate-y-1.5 hover:border-[color:var(--mm-emerald-accent)] shadow-[0_16px_38px_rgba(3,7,24,0.62),0_0_24px_rgba(52,211,153,0.2)] cursor-pointer'
+                          : 'bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_oklch,var(--mm-amber-accent)_26%,transparent),_transparent_58%),radial-gradient(ellipse_at_bottom_left,_color-mix(in_oklch,var(--mm-violet-accent)_20%,transparent),_transparent_58%),linear-gradient(145deg,_var(--mm-surface-2),_var(--mm-surface-1))] border-[color:var(--mm-amber-border)] hover:-translate-y-1.5 hover:border-amber-300 shadow-[0_16px_42px_rgba(3,7,24,0.72),0_0_28px_rgba(251,191,36,0.24)] cursor-pointer'
+                        : isCurrentTarget
                         ? 'bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_oklch,var(--mm-cyan-accent)_22%,transparent),_transparent_55%),linear-gradient(145deg,_var(--mm-surface-2),_var(--mm-surface-1))] border-[color:var(--mm-cyan-accent)] animate-cosmic-beacon hover:-translate-y-1.5 hover:border-[color:var(--mm-cyan-bright)] hover:shadow-[0_0_48px_rgba(34,211,238,0.48),0_18px_50px_rgba(192,132,252,0.3)] cursor-pointer'
                         : isDone
                         ? 'bg-[linear-gradient(145deg,_var(--mm-surface-2),_var(--mm-surface-1))] border-[color:var(--mm-emerald-border)] hover:-translate-y-1.5 hover:border-[color:var(--mm-emerald-accent)] shadow-[0_14px_34px_rgba(3,7,24,0.55),0_0_20px_rgba(52,211,153,0.14)] hover:shadow-[0_0_42px_rgba(52,211,153,0.36),0_16px_44px_rgba(34,211,238,0.24)] cursor-pointer'
@@ -586,7 +659,11 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                       <span
                         aria-hidden="true"
                         className={`pointer-events-none absolute top-0 inset-x-5 h-[2.5px] rounded-full transition-all ${
-                          isCurrentTarget
+                          isStageExamDay
+                            ? 'bg-gradient-to-r from-fuchsia-400 via-amber-300 to-cyan-300 opacity-100 shadow-[0_0_18px_rgba(236,72,153,0.85)]'
+                            : isReviewTestDay
+                            ? 'bg-gradient-to-r from-amber-300 via-orange-400 to-fuchsia-400 opacity-95 shadow-[0_0_16px_rgba(251,191,36,0.8)]'
+                            : isCurrentTarget
                             ? 'bg-gradient-to-r from-cyan-300 via-sky-300 to-fuchsia-400 opacity-100 shadow-[0_0_16px_rgba(34,211,238,0.85)]'
                             : isDone
                             ? 'bg-gradient-to-r from-emerald-300 to-cyan-400 opacity-85 group-hover:opacity-100'
@@ -605,12 +682,60 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                           {unitLabel} {dayPlan.dayNumber}
                         </span>
                         <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)] shrink-0">·</span>
-                        <span className="truncate text-[color:var(--mm-cyan-text)] font-semibold">
+                        <span
+                          className={`truncate font-semibold ${
+                            isStageExamDay
+                              ? 'text-fuchsia-200'
+                              : isReviewTestDay
+                              ? 'text-amber-200'
+                              : 'text-[color:var(--mm-cyan-text)]'
+                          }`}
+                        >
                           {dayPlan.topicTag}
                         </span>
                       </div>
 
-                      {isDone ? (
+                      {isStageExamDay ? (
+                        examResult ? (
+                          <span className="text-[color:var(--mm-emerald-text)] font-black inline-flex items-center gap-1 tabular-nums whitespace-nowrap shrink-0">
+                            <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
+                            {examResult.totalScore}/100đ
+                          </span>
+                        ) : unlocked ? (
+                          <span className="text-fuchsia-200 font-black inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                            <Trophy className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+                            Thi Chặng
+                          </span>
+                        ) : (
+                          <span className="text-[color:var(--mm-ink-muted)] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                            Chưa mở
+                          </span>
+                        )
+                      ) : isReviewTestDay ? (
+                        linkedReviewResult ? (
+                          <span
+                            className={`font-black inline-flex items-center gap-1 tabular-nums whitespace-nowrap shrink-0 ${
+                              linkedReviewResult.passed
+                                ? 'text-[color:var(--mm-emerald-text)]'
+                                : 'text-[color:var(--mm-amber-text)]'
+                            }`}
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            {linkedReviewResult.totalScore}/100đ
+                          </span>
+                        ) : unlocked ? (
+                          <span className="text-amber-200 font-black inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                            15 phút
+                          </span>
+                        ) : (
+                          <span className="text-[color:var(--mm-ink-muted)] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                            Chưa mở
+                          </span>
+                        )
+                      ) : isDone ? (
                         <span className="text-[color:var(--mm-emerald-text)] font-black inline-flex items-center gap-1 tabular-nums whitespace-nowrap shrink-0">
                           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                           {progress.score}/{progress.totalQuestions}
@@ -646,6 +771,20 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                     >
                       {cleanTitle}
                     </h3>
+
+                    {isReviewTestDay && (
+                      <div className="pt-1 flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
+                        <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Ngày Kiểm tra Ôn tập · 3 Tính toán + 1 Nghị luận (100đ)</span>
+                      </div>
+                    )}
+
+                    {isStageExamDay && (
+                      <div className="pt-1 flex items-center gap-1.5 text-[11px] font-bold text-fuchsia-200">
+                        <Award className="w-3.5 h-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+                        <span>Ngày Thi Toàn {monthProgram.label} · 10 câu tổng hợp 4 trụ cột</span>
+                      </div>
+                    )}
 
                     {weeklyTestAfterThisDay && (
                       <div className="pt-1 flex items-center gap-1.5 text-[11px] font-bold text-[color:var(--mm-amber-text)]">

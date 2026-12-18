@@ -37,6 +37,7 @@ import {
 } from '../../data/inMonthWeeklyTestsData';
 
 interface InMonthDailyRunnerProps {
+  grade?: 1 | 3;
   monthNumber: number;
   monthLabel: string;
   totalDays?: number;
@@ -62,20 +63,21 @@ interface SavedDayState {
   elapsedSeconds: number;
 }
 
-const getStorageKey = (monthNumber: number, dayNumber: number) =>
-  getMonthStorageKeys(monthNumber).dayProgressKey(dayNumber);
+const getStorageKey = (monthNumber: number, dayNumber: number, grade: 1 | 3 = 3) =>
+  getMonthStorageKeys(monthNumber, grade).dayProgressKey(dayNumber);
 
 function loadSavedDayState(
   monthNumber: number,
   dayNumber: number,
-  totalQuestions: number
+  totalQuestions: number,
+  grade: 1 | 3 = 3
 ): SavedDayState {
   try {
-    const raw = localStorage.getItem(getStorageKey(monthNumber, dayNumber));
+    const raw = localStorage.getItem(getStorageKey(monthNumber, dayNumber, grade));
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
-        currentIdx: Math.min(Math.max(0, parsed.currentIdx || 0), totalQuestions - 1),
+        currentIdx: Math.min(Math.max(0, parsed.currentIdx || 0), Math.max(0, totalQuestions - 1)),
         answers: parsed.answers || {},
         solvedMap: parsed.solvedMap || {},
         wrongAttemptsMap: parsed.wrongAttemptsMap || {},
@@ -133,6 +135,7 @@ function fireBrilliantCelebration() {
 }
 
 export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
+  grade = 3,
   monthNumber,
   monthLabel,
   totalDays = 30,
@@ -152,30 +155,30 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
   const questions = dayPlan.questions;
 
   const [currentIdx, setCurrentIdx] = useState<number>(() =>
-    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length).currentIdx
+    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length, grade).currentIdx
   );
   const [answers, setAnswers] = useState<Record<string, string>>(() =>
-    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length).answers
+    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length, grade).answers
   );
   const [solvedMap, setSolvedMap] = useState<Record<string, boolean>>(() =>
-    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length).solvedMap
+    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length, grade).solvedMap
   );
   const [wrongAttemptsMap, setWrongAttemptsMap] = useState<Record<string, number>>(() =>
-    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length).wrongAttemptsMap
+    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length, grade).wrongAttemptsMap
   );
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(() =>
-    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length).elapsedSeconds
+    loadSavedDayState(monthNumber, dayPlan.dayNumber, questions.length, grade).elapsedSeconds
   );
   const [isPaused, setIsPaused] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
   const answerInputRef = useRef<HTMLInputElement>(null);
-  const activeStorageKey = getStorageKey(monthNumber, dayPlan.dayNumber);
+  const activeStorageKey = getStorageKey(monthNumber, dayPlan.dayNumber, grade);
   const hydratedKeyRef = useRef<string>(activeStorageKey);
 
   // Hydrate saved state when switching days or months
   useEffect(() => {
     if (hydratedKeyRef.current === activeStorageKey) return;
-    const saved = loadSavedDayState(monthNumber, dayPlan.dayNumber, dayPlan.questions.length);
+    const saved = loadSavedDayState(monthNumber, dayPlan.dayNumber, dayPlan.questions.length, grade);
     hydratedKeyRef.current = activeStorageKey;
     setCurrentIdx(saved.currentIdx);
     setAnswers(saved.answers);
@@ -184,7 +187,7 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
     setElapsedSeconds(saved.elapsedSeconds);
     setIsPaused(false);
     setShowCelebration(false);
-  }, [activeStorageKey, monthNumber, dayPlan.dayNumber, dayPlan.questions.length]);
+  }, [activeStorageKey, grade, monthNumber, dayPlan.dayNumber, dayPlan.questions.length]);
 
   // Persist in-progress state automatically to localStorage (only when hydrated for this exact day)
   useEffect(() => {

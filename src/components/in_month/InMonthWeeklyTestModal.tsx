@@ -35,6 +35,7 @@ import {
 } from 'lucide-react';
 
 interface InMonthWeeklyTestModalProps {
+  grade?: 1 | 3;
   monthNumber: number;
   unitLabel?: 'Ngày' | 'Buổi';
   weeklyTest: InMonthWeeklyTest;
@@ -57,11 +58,12 @@ function loadWeeklyDraft(
   monthNumber: number,
   weekNumber: number,
   totalQuestions: number,
-  defaultSeconds: number
+  defaultSeconds: number,
+  grade: 1 | 3 = 3
 ): SavedWeeklyDraftState | null {
   try {
     const raw = localStorage.getItem(
-      getMonthStorageKeys(monthNumber).weeklyTestDraftKey(weekNumber)
+      getMonthStorageKeys(monthNumber, grade).weeklyTestDraftKey(weekNumber)
     );
     if (!raw) return null;
     const parsed = JSON.parse(raw);
@@ -80,6 +82,7 @@ function loadWeeklyDraft(
 }
 
 export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
+  grade = 3,
   monthNumber,
   unitLabel = 'Ngày',
   weeklyTest,
@@ -102,7 +105,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
   const defaultSeconds = weeklyTest.durationMinutes * 60; // 15 * 60 = 900s
 
   const initialDraft = !savedResult
-    ? loadWeeklyDraft(monthNumber, weeklyTest.weekNumber, questions.length, defaultSeconds)
+    ? loadWeeklyDraft(monthNumber, weeklyTest.weekNumber, questions.length, defaultSeconds, grade)
     : null;
 
   const [currentIdx, setCurrentIdx] = useState<number>(initialDraft?.currentIdx ?? 0);
@@ -129,13 +132,14 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
         remainingSeconds,
       };
       localStorage.setItem(
-        getMonthStorageKeys(monthNumber).weeklyTestDraftKey(weeklyTest.weekNumber),
+        getMonthStorageKeys(monthNumber, grade).weeklyTestDraftKey(weeklyTest.weekNumber),
         JSON.stringify(payload)
       );
     } catch {
       // Ignore storage errors
     }
   }, [
+    grade,
     monthNumber,
     weeklyTest.weekNumber,
     currentIdx,
@@ -205,7 +209,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
 
     try {
       localStorage.removeItem(
-        getMonthStorageKeys(monthNumber).weeklyTestDraftKey(weeklyTest.weekNumber)
+        getMonthStorageKeys(monthNumber, grade).weeklyTestDraftKey(weeklyTest.weekNumber)
       );
     } catch {
       // Ignore
@@ -253,7 +257,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
   const handleRetake = () => {
     try {
       localStorage.removeItem(
-        getMonthStorageKeys(monthNumber).weeklyTestDraftKey(weeklyTest.weekNumber)
+        getMonthStorageKeys(monthNumber, grade).weeklyTestDraftKey(weeklyTest.weekNumber)
       );
     } catch {
       // Ignore

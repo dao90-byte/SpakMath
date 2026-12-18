@@ -34,12 +34,14 @@ export interface InMonthWeekMeta {
 
 export interface InMonthMonthProgram {
   id: string;
-  grade: 3;
-  monthNumber: number; // 1..12 (Academic order: 6,7,8,9,10,11,12,1,2,3,4,5)
+  grade: 1 | 3;
+  monthNumber: number; // Grade 3: 1..12 (Academic order); Grade 1: 1..10 (Chặng 1..10)
   semester: 1 | 2;
-  label: string; // "Tháng 11"
-  shortLabel: string; // "T11"
-  unitLabel?: 'Ngày' | 'Buổi'; // 'Buổi' cho khung chuẩn mới 20 buổi (từ Tháng 12), 'Ngày' cho các tháng cũ 30 ngày
+  programKind?: 'month' | 'stage'; // 'stage' cho lộ trình 10 chặng Lớp 1, mặc định 'month' cho Lớp 3
+  isFeatured?: boolean; // Đánh dấu chặng/tháng đã thiết kế chi tiết chuẩn CPA
+  label: string; // "Tháng 11" hoặc "Chặng 1"
+  shortLabel: string; // "T11" hoặc "C1"
+  unitLabel?: 'Ngày' | 'Buổi'; // 'Buổi' cho khung chuẩn mới 20 buổi (từ Tháng 12), 'Ngày' cho Lớp 1 (20 ngày) & các tháng cũ 30 ngày
   title: string;
   heroTitle: string;
   topics: string[];
@@ -48,8 +50,9 @@ export interface InMonthMonthProgram {
   finalExam: InMonthFinalExam;
   weeksMeta: InMonthWeekMeta[];
   /**
-   * Optional 15-minute weekly tests (Calculation + Reasoning) at the end of each week.
-   * For the 20-session standard (4 weeks × 5 sessions): triggered after sessions 5, 10, 15, and 20.
+   * Optional 15-minute weekly/review tests (Calculation + Reasoning).
+   * - Grade 3 (20-session standard): triggered after sessions 5, 10, 15, and 20.
+   * - Grade 1 (20-day stage standard): dedicated Review Test Days on Days 5, 10, and 15 + Stage Mastery Exam on Day 20.
    */
   weeklyTests?: InMonthWeeklyTest[];
 }
@@ -1201,7 +1204,17 @@ export const GRADE_3_IN_MONTH_PROGRAMS: InMonthMonthProgram[] = [
   ...MONTH_BLUEPRINTS.slice(5).map(buildMonthProgram),
 ];
 
-export function getMonthStorageKeys(monthNumber: number) {
+export function getMonthStorageKeys(monthNumber: number, grade: 1 | 3 = 3) {
+  if (grade === 1) {
+    return {
+      completedDaysKey: `spark_math_inmonth_g1_s${monthNumber}_completed_days`,
+      examResultKey: `spark_math_inmonth_g1_s${monthNumber}_exam_result`,
+      examDraftKey: `spark_math_inmonth_g1_s${monthNumber}_exam_draft`,
+      weeklyTestsResultKey: `spark_math_inmonth_g1_s${monthNumber}_weekly_tests`,
+      weeklyTestDraftKey: (weekNumber: number) => `spark_math_inmonth_g1_s${monthNumber}_weekly_draft_w${weekNumber}`,
+      dayProgressKey: (day: number) => `spark_math_inmonth_g1_s${monthNumber}_day_progress_${day}`,
+    };
+  }
   if (monthNumber === 11) {
     // Preserve existing Tháng 11 user progress keys
     return {
