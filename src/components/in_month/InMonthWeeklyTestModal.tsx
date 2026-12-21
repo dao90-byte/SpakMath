@@ -686,16 +686,22 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
 
             {/* Prompt Box */}
             <div className="rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 sm:p-5 shadow-inner">
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed flex-1">
+              {grade === 1 ? (
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed flex-1">
+                    {currentQ.prompt}
+                  </p>
+                  <QuestionAudioButton
+                    questionId={`weekly-${currentQ.id}`}
+                    text={currentQ.prompt}
+                    rate={0.9}
+                  />
+                </div>
+              ) : (
+                <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed">
                   {currentQ.prompt}
                 </p>
-                <QuestionAudioButton
-                  questionId={`weekly-${currentQ.id}`}
-                  text={currentQ.prompt}
-                  rate={0.92}
-                />
-              </div>
+              )}
             </div>
 
             {currentQ.section === 'calculation' ? (
