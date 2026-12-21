@@ -224,6 +224,45 @@ const GRADE1_STAGE1_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
   },
 };
 
+const GRADE1_STAGE2_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
+  bar_model: {
+    title: 'Khái Niệm Phép Cộng, Gộp Nhóm & Tìm Số Hạng Thiếu',
+    color: MINDMATH_PILLAR_COLORS.bar_model.fill,
+    reviewDays: [1, 2, 3, 4],
+    strongComment:
+      'Hiểu bản chất phép cộng qua sơ đồ Phần–Tổng, chuyển đổi nhanh Liên kết số sang phép cộng và tìm số hạng thiếu chính xác.',
+    improveComment:
+      'Cần ôn lại cách dùng Liên kết số để tìm số hạng còn thiếu trong các phép cộng dạng a + ? = c.',
+  },
+  measurement: {
+    title: 'Đếm Tiếp Trên Trục Số, Cộng Với 0 & Khung 10',
+    color: MINDMATH_PILLAR_COLORS.measurement.fill,
+    reviewDays: [6, 7, 8, 9],
+    strongComment:
+      'Thành thạo chiến lược đếm tiếp từ số lớn hơn, nắm vững tính chất cộng với 0 và nhìn nhanh Khung 10 (5 và thêm mấy).',
+    improveComment:
+      'Cần luyện thêm kỹ thuật giữ số lớn trong đầu rồi đếm tiếp và ghi nhớ a + 0 = a.',
+  },
+  remainder: {
+    title: 'Giao Hoán, Cộng Đôi – Gần Đôi, Bảng Cộng 10 & Cộng 3 Số',
+    color: MINDMATH_PILLAR_COLORS.remainder.fill,
+    reviewDays: [11, 12, 13, 14],
+    strongComment:
+      'Vận dụng xuất sắc tính chất giao hoán (a + b = b + a), phép cộng đôi – gần đôi, cộng 3 số và cân bằng hai vế.',
+    improveComment:
+      'Cần ôn lại 5 phép cộng đôi (1+1 đến 5+5), suy luận gần đôi và cách nhóm số tròn 5 hoặc tròn 10 khi cộng 3 số.',
+  },
+  interval: {
+    title: 'Câu Chuyện Toán Học Cộng & Tư Duy Olympic',
+    color: MINDMATH_PILLAR_COLORS.interval.fill,
+    reviewDays: [16, 17, 18, 19],
+    strongComment:
+      'Đọc hiểu xuất sắc toán lời văn gộp chung, dạng "nhiều hơn ... đơn vị", bài toán 3 nhóm và bảo toàn tổng.',
+    improveComment:
+      'Cần vẽ Sơ đồ thanh So sánh cho bài toán "nhiều hơn" và kiểm tra kỹ yêu cầu tìm một nhóm hay cả hai nhóm.',
+  },
+};
+
 function fireExamCelebration() {
   const cosmicColors = ['#FBBF24', '#EC4899', '#22D3EE', '#34D399', '#A855F7', '#FFFFFF'];
   confetti({
@@ -1044,7 +1083,9 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {(grade === 1
-                    ? (['measurement', 'bar_model', 'remainder', 'interval'] as InMonthSkillDomain[])
+                    ? monthNumber === 2
+                      ? (['bar_model', 'measurement', 'remainder', 'interval'] as InMonthSkillDomain[])
+                      : (['measurement', 'bar_model', 'remainder', 'interval'] as InMonthSkillDomain[])
                     : monthNumber === 12
                     ? (['interval', 'bar_model', 'remainder', 'measurement'] as InMonthSkillDomain[])
                     : monthNumber === 1
@@ -1053,7 +1094,9 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                   ).map((pillarKey) => {
                     const meta = (
                       grade === 1
-                        ? GRADE1_STAGE1_PILLAR_META
+                        ? monthNumber === 2
+                          ? GRADE1_STAGE2_PILLAR_META
+                          : GRADE1_STAGE1_PILLAR_META
                         : monthNumber === 12
                         ? DECEMBER_PILLAR_META
                         : monthNumber === 1

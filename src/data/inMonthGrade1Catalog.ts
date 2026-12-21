@@ -14,6 +14,11 @@ import {
   GRADE1_STAGE1_FINAL_EXAM,
   GRADE1_STAGE1_REVIEW_TESTS,
 } from './grade1Stage1TestsData';
+import { GRADE1_STAGE2_DAYS } from './grade1Stage2Data';
+import {
+  GRADE1_STAGE2_FINAL_EXAM,
+  GRADE1_STAGE2_REVIEW_TESTS,
+} from './grade1Stage2TestsData';
 
 // ============================================================================
 // DANH MỤC CHƯƠNG TRÌNH TOÁN LỚP 1 CHUẨN QUỐC TẾ (10 CHẶNG × 20 NGÀY = 200 NGÀY)
@@ -87,6 +92,69 @@ const GRADE1_STAGE1_PROGRAM: InMonthMonthProgram = {
   weeklyTests: GRADE1_STAGE1_REVIEW_TESTS,
 };
 
+const STAGE_2_WEEKS_META: InMonthWeekMeta[] = [
+  {
+    weekNumber: 1,
+    title: 'Tuần 1 · Khái Niệm Phép Cộng & Gộp Nhóm',
+    shortLabel: 'Tuần 1 · Cộng Gộp',
+    daysRange: [1, 5],
+    skillDomain: 'bar_model',
+    color: '#0284C7',
+    description: 'Ý nghĩa phép cộng, Liên kết số sang phép cộng, tình huống thêm vào & tìm số hạng thiếu (Ngày 1–4) + KT Ôn tập 1 (Ngày 5)',
+  },
+  {
+    weekNumber: 2,
+    title: 'Tuần 2 · Đếm Tiếp Trên Trục Số & Cộng Với 0',
+    shortLabel: 'Tuần 2 · Đếm Tiếp',
+    daysRange: [6, 10],
+    skillDomain: 'measurement',
+    color: '#0D9488',
+    description: 'Đếm tiếp +1/+2/+3, đếm tiếp từ số lớn, phép cộng với số 0 & Khung 10 (Ngày 6–9) + KT Ôn tập 2 (Ngày 10)',
+  },
+  {
+    weekNumber: 3,
+    title: 'Tuần 3 · Bảng Cộng Phạm Vi 10 & Giao Hoán',
+    shortLabel: 'Tuần 3 · Bảng Cộng 10',
+    daysRange: [11, 15],
+    skillDomain: 'remainder',
+    color: '#7C3AED',
+    description: 'Tính chất giao hoán, cộng đôi – gần đôi, bảng cộng 10, cộng 3 số & cân bằng hai vế (Ngày 11–14) + KT Ôn tập 3 (Ngày 15)',
+  },
+  {
+    weekNumber: 4,
+    title: 'Tuần 4 · Câu Chuyện Toán Học & Tổng Ôn Chặng 2',
+    shortLabel: 'Tuần 4 · Toán Đố Cộng',
+    daysRange: [16, 20],
+    skillDomain: 'interval',
+    color: '#EA580C',
+    description: 'Câu chuyện toán học gộp chung, dạng nhiều hơn, ghép 3 nhóm & Tổng ôn (Ngày 16–19) + Kiểm tra Toàn bộ Chặng 2 (Ngày 20)',
+  },
+];
+
+const GRADE1_STAGE2_PROGRAM: InMonthMonthProgram = {
+  id: 'inmonth-g1-s2',
+  grade: 1,
+  monthNumber: 2,
+  semester: 1,
+  programKind: 'stage',
+  isFeatured: false,
+  label: 'Chặng 2',
+  shortLabel: 'C2',
+  unitLabel: 'Ngày',
+  title: 'Phép Cộng Trong Phạm Vi 10 & Câu Chuyện Toán Học',
+  heroTitle: 'Hành Trình 20 Ngày Chặng 2: Làm Chủ Phép Cộng 0–10, Đếm Tiếp & Tính Chất Giao Hoán',
+  topics: [
+    'Cộng bằng Liên kết số (Number Bonds), sơ đồ Phần–Tổng & đếm tiếp từ số lớn trên trục số',
+    'Phép cộng với 0, tính chất giao hoán, cộng đôi – gần đôi, bảng cộng 10 & cộng 3 số',
+    'Câu chuyện toán học cộng, dạng nhiều hơn & 4 ngày kiểm tra định kỳ (Ngày 5, 10, 15, 20)',
+  ],
+  accentGradient: 'from-emerald-400 to-teal-500',
+  days: GRADE1_STAGE2_DAYS,
+  finalExam: GRADE1_STAGE2_FINAL_EXAM,
+  weeksMeta: STAGE_2_WEEKS_META,
+  weeklyTests: GRADE1_STAGE2_REVIEW_TESTS,
+};
+
 interface Grade1StageBlueprint {
   stageNumber: number;
   semester: 1 | 2;
@@ -100,26 +168,6 @@ interface Grade1StageBlueprint {
 }
 
 const UPCOMING_STAGE_BLUEPRINTS: Grade1StageBlueprint[] = [
-  {
-    stageNumber: 2,
-    semester: 1,
-    title: 'Phép Cộng Trong Phạm Vi 10 & Câu Chuyện Toán Học',
-    heroTitle: 'Chặng 2: Làm Chủ Phép Cộng 0–10, Đếm Tiếp & Tính Chất Giao Hoán',
-    topics: [
-      'Cộng bằng Liên kết số (Number Bonds) và đếm tiếp trên trục số',
-      'Cộng với 0, tính chất giao hoán & lập câu chuyện toán học cộng',
-      '16 ngày học CPA + 3 ngày kiểm tra ôn tập (Ngày 5, 10, 15) + Ngày 20 thi Chặng',
-    ],
-    accentGradient: 'from-emerald-400 to-teal-500',
-    weekShortLabels: ['Tuần 1 · Cộng Gộp', 'Tuần 2 · Đếm Tiếp', 'Tuần 3 · Bảng Cộng 10', 'Tuần 4 · Toán Đố Cộng'],
-    weekTitles: [
-      'Tuần 1 · Khái Niệm Phép Cộng & Gộp Nhóm',
-      'Tuần 2 · Đếm Tiếp Trên Trục Số & Cộng Với 0',
-      'Tuần 3 · Bảng Cộng Phạm Vi 10 & Giao Hoán',
-      'Tuần 4 · Câu Chuyện Toán Học & Tổng Ôn Chặng 2',
-    ],
-    domainOrder: ['bar_model', 'measurement', 'remainder', 'interval'],
-  },
   {
     stageNumber: 3,
     semester: 1,
@@ -455,5 +503,6 @@ function buildPlaceholderStageProgram(bp: Grade1StageBlueprint): InMonthMonthPro
 
 export const GRADE_1_IN_MONTH_PROGRAMS: InMonthMonthProgram[] = [
   GRADE1_STAGE1_PROGRAM,
+  GRADE1_STAGE2_PROGRAM,
   ...UPCOMING_STAGE_BLUEPRINTS.map(buildPlaceholderStageProgram),
 ];
