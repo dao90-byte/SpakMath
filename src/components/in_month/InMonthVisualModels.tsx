@@ -33,6 +33,7 @@ import {
 interface InMonthVisualModelsProps {
   model: InMonthVisualModelConfig;
   isAnswered?: boolean;
+  minimal?: boolean;
 }
 
 const CosmicHoloCorner = () => (
@@ -174,7 +175,8 @@ const CPAConcretePanel: React.FC<{
   isAnswered: boolean;
   selectedGroupIdx: number | null;
   onSelectGroup: (idx: number | null) => void;
-}> = ({ cpaSpec, isAnswered, selectedGroupIdx, onSelectGroup }) => {
+  minimal?: boolean;
+}> = ({ cpaSpec, isAnswered, selectedGroupIdx, onSelectGroup, minimal = false }) => {
   const { concrete, pictorial } = cpaSpec;
 
   return (
@@ -182,21 +184,33 @@ const CPAConcretePanel: React.FC<{
       aria-label="Bước 1: Trực quan cụ thể"
       className="rounded-2xl bg-[radial-gradient(ellipse_at_top_left,_color-mix(in_oklch,var(--mm-cyan-accent)_10%,transparent),_transparent_55%),linear-gradient(145deg,_var(--mm-surface-1),_var(--mm-surface-inset))] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_60%,transparent)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(3,7,24,0.45)]"
     >
-      <CPAStageHeader
-        stepNum="Bước 1 (C)"
-        stageLabel="Trực quan cụ thể"
-        subtitle={concrete.interactiveRule}
-        icon={<Layers className="w-4 h-4" />}
-        accentClass="text-[color:var(--mm-cyan-text)]"
-      />
+      {!minimal && (
+        <CPAStageHeader
+          stepNum="Bước 1 (C)"
+          stageLabel="Trực quan cụ thể"
+          subtitle={concrete.interactiveRule}
+          icon={<Layers className="w-4 h-4" />}
+          accentClass="text-[color:var(--mm-cyan-text)]"
+        />
+      )}
 
-      {concrete.actionPrompt && (
+      {!minimal && concrete.actionPrompt && (
         <p className="text-xs font-semibold text-[color:var(--mm-ink-secondary)] mb-3 leading-relaxed">
           {concrete.actionPrompt}
         </p>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      <div
+        className={
+          minimal
+            ? concrete.groups.length === 1
+              ? 'grid grid-cols-1 gap-3'
+              : concrete.groups.length === 2
+              ? 'grid grid-cols-2 gap-3'
+              : 'grid grid-cols-1 sm:grid-cols-3 gap-3'
+            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'
+        }
+      >
         {concrete.groups.map((g: CPAConcreteGroup, idx: number) => {
           const isSelected = selectedGroupIdx === idx;
           const hideNumbers = !isAnswered && !!g.isUnknown;
@@ -422,14 +436,16 @@ const CPAConcretePanel: React.FC<{
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--mm-ink-secondary)] font-semibold tabular-nums mt-1 pt-1.5 border-t border-white/10">
-                <span className="truncate">{footerText}</span>
-                {g.note && (
-                  <span className="text-[color:var(--mm-amber-text)] font-extrabold shrink-0">
-                    {g.note}
-                  </span>
-                )}
-              </div>
+              {!minimal && (
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--mm-ink-secondary)] font-semibold tabular-nums mt-1 pt-1.5 border-t border-white/10">
+                  <span className="truncate">{footerText}</span>
+                  {g.note && (
+                    <span className="text-[color:var(--mm-amber-text)] font-extrabold shrink-0">
+                      {g.note}
+                    </span>
+                  )}
+                </div>
+              )}
             </button>
           );
         })}
@@ -446,7 +462,8 @@ const CPASvgBarModelDiagram: React.FC<{
   isAnswered: boolean;
   selectedBarIdx: number | null;
   onSelectBar: (idx: number | null) => void;
-}> = ({ pictorial, isAnswered, selectedBarIdx, onSelectBar }) => {
+  minimal?: boolean;
+}> = ({ pictorial, isAnswered, selectedBarIdx, onSelectBar, minimal = false }) => {
   const [timelinePhase, setTimelinePhase] = useState<'before' | 'after'>('before');
 
   const activeBars: BarModelBarSpec[] = useMemo(() => {
@@ -531,12 +548,15 @@ const CPASvgBarModelDiagram: React.FC<{
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold text-[color:var(--mm-amber-text)]">
-          {familyLabel}
-        </span>
+      {(!minimal || pictorial.family === 'before_after') && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {!minimal && (
+            <span className="text-xs font-bold text-[color:var(--mm-amber-text)]">
+              {familyLabel}
+            </span>
+          )}
 
-        {pictorial.family === 'before_after' && (
+          {pictorial.family === 'before_after' && (
           <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-amber-border)_65%,transparent)]">
             <button
               type="button"
@@ -564,6 +584,7 @@ const CPASvgBarModelDiagram: React.FC<{
           </div>
         )}
       </div>
+      )}
 
       {/* Vector SVG Singapore Bar Model Canvas */}
       <div className="rounded-2xl bg-[radial-gradient(ellipse_at_center,_color-mix(in_oklch,var(--mm-cyan-accent)_10%,transparent),_transparent_70%),var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_65%,transparent)] p-3 overflow-x-auto shadow-[inset_0_2px_18px_rgba(0,0,0,0.58),0_0_22px_rgba(34,211,238,0.12)]">
@@ -4159,43 +4180,60 @@ const CPASvgAreaGridDiagram: React.FC<{
 const CPAAbstractLatexPanel: React.FC<{
   cpaSpec: SingaporeCPASpec;
   isAnswered: boolean;
-}> = ({ cpaSpec, isAnswered }) => {
+  minimal?: boolean;
+}> = ({ cpaSpec, isAnswered, minimal = false }) => {
   const steps = isAnswered
     ? cpaSpec.abstract.fullLatexSteps
     : cpaSpec.abstract.guidedLatexSteps;
 
+  if (minimal && !isAnswered) {
+    return null;
+  }
+
   return (
     <section
       aria-label="Bước 3: Biểu thức toán học"
-      className="rounded-2xl bg-[radial-gradient(ellipse_at_bottom_right,_color-mix(in_oklch,var(--mm-cyan-accent)_10%,transparent),_transparent_55%),linear-gradient(145deg,_var(--mm-surface-1),_var(--mm-surface-inset))] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(3,7,24,0.45)]"
+      className={
+        minimal
+          ? 'rounded-2xl bg-[color:color-mix(in_oklch,var(--mm-emerald-tint)_38%,transparent)] border border-[color:var(--mm-emerald-border)]/70 p-4'
+          : 'rounded-2xl bg-[radial-gradient(ellipse_at_bottom_right,_color-mix(in_oklch,var(--mm-cyan-accent)_10%,transparent),_transparent_55%),linear-gradient(145deg,_var(--mm-surface-1),_var(--mm-surface-inset))] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(3,7,24,0.45)]'
+      }
     >
-      <CPAStageHeader
-        stepNum="Bước 3 (A)"
-        stageLabel="Biểu thức toán học"
-        subtitle={
-          isAnswered
-            ? 'Lời giải đại số đầy đủ đã kiểm chứng'
-            : 'Khung tư duy gợi mở — tự chọn phép tính thay vào dấu ?'
-        }
-        icon={<Sigma className="w-4 h-4" />}
-        accentClass="text-[color:var(--mm-emerald-text)]"
-      />
+      {!minimal && (
+        <CPAStageHeader
+          stepNum="Bước 3 (A)"
+          stageLabel="Biểu thức toán học"
+          subtitle={
+            isAnswered
+              ? 'Lời giải đại số đầy đủ đã kiểm chứng'
+              : 'Khung tư duy gợi mở — tự chọn phép tính thay vào dấu ?'
+          }
+          icon={<Sigma className="w-4 h-4" />}
+          accentClass="text-[color:var(--mm-emerald-text)]"
+        />
+      )}
 
       <div className="space-y-2">
         {steps.map((latexStep, idx) => (
           <div
             key={idx}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_38%,transparent)] text-sm text-[color:var(--mm-ink-primary)] overflow-x-auto"
+            className={
+              minimal
+                ? 'flex items-center justify-center px-3 py-1.5 text-base sm:text-lg text-[color:var(--mm-emerald-bright)] overflow-x-auto'
+                : 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_38%,transparent)] text-sm text-[color:var(--mm-ink-primary)] overflow-x-auto'
+            }
           >
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[color:color-mix(in_oklch,var(--mm-cyan-tint)_70%,transparent)] border border-[color:var(--mm-cyan-border)] text-[11px] font-black text-[color:var(--mm-cyan-bright)] shrink-0 tabular-nums">
-              {idx + 1}
-            </span>
+            {!minimal && (
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[color:color-mix(in_oklch,var(--mm-cyan-tint)_70%,transparent)] border border-[color:var(--mm-cyan-border)] text-[11px] font-black text-[color:var(--mm-cyan-bright)] shrink-0 tabular-nums">
+                {idx + 1}
+              </span>
+            )}
             <KatexFormula latex={latexStep} className="font-semibold tracking-wide" />
           </div>
         ))}
       </div>
 
-      {isAnswered && (
+      {!minimal && isAnswered && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[color:color-mix(in_oklch,var(--mm-emerald-tint)_60%,transparent)] border border-[color:var(--mm-emerald-border)] text-[color:var(--mm-emerald-bright)]">
           <div className="flex items-center gap-2 text-xs font-black">
             <CheckCircle2 className="w-4 h-4 text-[color:var(--mm-emerald-accent)] shrink-0" />
@@ -4214,6 +4252,7 @@ const CPAAbstractLatexPanel: React.FC<{
 export const InMonthVisualModels: React.FC<InMonthVisualModelsProps> = ({
   model,
   isAnswered = false,
+  minimal = false,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -4259,7 +4298,7 @@ export const InMonthVisualModels: React.FC<InMonthVisualModelsProps> = ({
       />
 
       {/* Clean Editorial Title Bar for CPA Module */}
-      {model.title && (
+      {!minimal && model.title && (
         <div className="relative z-10 mb-4 pb-3 border-b border-white/10">
           <div className="text-xs font-bold text-[color:var(--mm-cyan-text)] mb-1">
             Phương pháp Tư duy Singapore CPA · C → P → A
@@ -4278,6 +4317,7 @@ export const InMonthVisualModels: React.FC<InMonthVisualModelsProps> = ({
           isAnswered={isAnswered}
           selectedGroupIdx={selectedIndex}
           onSelectGroup={setSelectedIndex}
+          minimal={minimal}
         />
 
         {/* STEP 2: PICTORIAL (VECTOR SVG ENGINE) */}
@@ -4285,13 +4325,15 @@ export const InMonthVisualModels: React.FC<InMonthVisualModelsProps> = ({
           aria-label="Bước 2: Sơ đồ mô hình"
           className="rounded-2xl bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_oklch,var(--mm-amber-accent)_9%,transparent),_transparent_55%),linear-gradient(145deg,_var(--mm-surface-1),_var(--mm-surface-inset))] border border-[color:color-mix(in_oklch,var(--mm-amber-border)_58%,transparent)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(3,7,24,0.45)]"
         >
-          <CPAStageHeader
-            stepNum="Bước 2 (P)"
-            stageLabel="Sơ đồ mô hình"
-            subtitle={domainTitle}
-            icon={<Compass className="w-4 h-4" />}
-            accentClass="text-[color:var(--mm-amber-text)]"
-          />
+          {!minimal && (
+            <CPAStageHeader
+              stepNum="Bước 2 (P)"
+              stageLabel="Sơ đồ mô hình"
+              subtitle={domainTitle}
+              icon={<Compass className="w-4 h-4" />}
+              accentClass="text-[color:var(--mm-amber-text)]"
+            />
+          )}
 
           {cpaSpec.pictorial.kind === 'bar_model' && (
             <CPASvgBarModelDiagram
@@ -4299,6 +4341,7 @@ export const InMonthVisualModels: React.FC<InMonthVisualModelsProps> = ({
               isAnswered={isAnswered}
               selectedBarIdx={selectedIndex}
               onSelectBar={setSelectedIndex}
+              minimal={minimal}
             />
           )}
 
@@ -4353,7 +4396,7 @@ export const InMonthVisualModels: React.FC<InMonthVisualModelsProps> = ({
         </section>
 
         {/* STEP 3: ABSTRACT (KATEX LATEX FORMULAS) */}
-        <CPAAbstractLatexPanel cpaSpec={cpaSpec} isAnswered={isAnswered} />
+        <CPAAbstractLatexPanel cpaSpec={cpaSpec} isAnswered={isAnswered} minimal={minimal} />
       </div>
     </div>
   );

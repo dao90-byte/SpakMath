@@ -1851,29 +1851,29 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
       explanation: [`Hàng 1 nhiều hơn hàng 2: ${rowTotal} − ${frontCount + 1} = ${rowTotal - (frontCount + 1)} quả bóng.`],
     }),
 
-    // Q10 (challenge): Queue Overlap! (Counted from both ends -> subtract 1!)
+    // Q10 (challenge): Queue counting including self (age-appropriate for Grade 1)
     makeQueueIntervalQuestion({
       id: `g1s1-d${day}-q10`,
       stage: 'challenge',
       skillDomain: 'interval',
-      prompt: `Thử thách Xếp Hàng Olympic: Bé Bông xếp hàng dọc. Đếm từ ĐẦU hàng xuống, Bông đứng thứ ${frontCount + 1}. Đếm từ CUỐI hàng lên, Bông đứng thứ ${backCount + 1}. Hỏi hàng đó có TẤT CẢ bao nhiêu bạn?`,
-      title: 'Bài toán Xếp hàng 2 chiều (Tránh đếm trùng!)',
+      prompt: `Bé Bông xếp hàng mua kem. Phía trước Bông có ${frontCount} bạn và phía sau Bông có ${backCount} bạn. Tính cả bé Bông thì hàng đó có tất cả bao nhiêu bạn?`,
+      title: 'Bài toán Xếp hàng (Đếm cả bé Bông)',
       objectsCount: queueTotal,
       unknownTarget: 'objects',
       objectIcon: '🌟',
       unitLabel: 'bạn',
       resultValue: queueTotal,
       resultUnit: 'bạn',
-      hint: `Nếu cộng ${frontCount + 1} và ${backCount + 1}, bé Bông đã bị đếm tới 2 lần! Hãy trừ bớt 1 lần bị trùng nhé.`,
+      hint: `Cộng số bạn phía trước (${frontCount}), thêm chính bé Bông (1), rồi cộng số bạn phía sau (${backCount}).`,
       explanation: [
-        `Cộng hai thứ tự: ${frontCount + 1} + ${backCount + 1} = ${frontCount + backCount + 2} (đếm trùng bé Bông 1 lần).`,
-        `Trừ đi 1 lần trùng: ${frontCount + backCount + 2} − 1 = ${queueTotal} bạn.`,
+        `Phía trước có ${frontCount} bạn, phía sau có ${backCount} bạn và thêm 1 là bé Bông.`,
+        `Tổng số bạn trong hàng là: ${frontCount} + 1 + ${backCount} = ${queueTotal} bạn.`,
       ],
       guidedLatexSteps: [
-        `\\text{Tổng số bạn} = ${frontCount + 1} \\;?\\; ${backCount + 1} \\;?\\; 1`,
+        `\\text{Tổng số bạn} = ${frontCount} \\;?\\; 1 \\;?\\; ${backCount}`,
         `\\text{Kết quả} = ?`,
       ],
-      fullLatexSteps: [`${frontCount + 1} + ${backCount + 1} - 1 = ${queueTotal}\\text{ bạn}`],
+      fullLatexSteps: [`${frontCount} + 1 + ${backCount} = ${queueTotal}\\text{ bạn}`],
     }),
 
     // Q11 (challenge): Number of people BETWEEN two ordinal positions
@@ -2042,7 +2042,7 @@ export const GRADE1_STAGE1_DAYS: InMonthDayPlan[] = [
     weekNumber: 4,
     weekTitle: 'Tuần 4 · Thứ Tự & Quy Luật',
     title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 1 (Tổng Kết 4 Trụ Cột)',
-    subtitle: 'Đề thi tổng kết 30–40 phút · 5 Cơ bản + 3 Olympic + 2 Nghị luận (100đ)',
+    subtitle: 'Đề thi tổng kết 30–40 phút · 5 Cơ bản + 3 Vận dụng + 2 Trình bày (100đ)',
     topicTag: 'Kiểm tra Toàn Chặng 1',
     skillDomain: 'interval',
     estimatedMinutes: 35,

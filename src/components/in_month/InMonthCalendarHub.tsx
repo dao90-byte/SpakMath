@@ -154,6 +154,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
     selectedWeek === 'all'
       ? monthProgram.days
       : monthProgram.days.filter((d) => d.weekNumber === selectedWeek);
+  const isGrade1 = monthProgram.grade === 1;
 
   return (
     <div className="min-h-screen mm-cosmic-canvas pb-20 relative overflow-hidden">
@@ -225,16 +226,22 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--mm-amber-brightFill)] shadow-[0_0_8px_rgba(251,191,36,0.9)]" aria-hidden="true" />
               <span>{monthProgram.label}</span>
             </span>
-            <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)] hidden sm:inline">·</span>
-            <span className="text-[color:var(--mm-ink-secondary)] font-semibold hidden sm:inline truncate max-w-md text-xs sm:text-sm">
-              {monthProgram.title}
-            </span>
+            {!isGrade1 && (
+              <>
+                <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)] hidden sm:inline">·</span>
+                <span className="text-[color:var(--mm-ink-secondary)] font-semibold hidden sm:inline truncate max-w-md text-xs sm:text-sm">
+                  {monthProgram.title}
+                </span>
+              </>
+            )}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/15 text-[11px] font-bold text-[color:var(--mm-cyan-text)] tabular-nums">
-            <Orbit className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
-            <span>{totalDays} {unitLower} · {completedCount}/{totalDays} hoàn thành</span>
-          </div>
+          {!isGrade1 && (
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/15 text-[11px] font-bold text-[color:var(--mm-cyan-text)] tabular-nums">
+              <Orbit className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
+              <span>{totalDays} {unitLower} · {completedCount}/{totalDays} hoàn thành</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -321,11 +328,13 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-8 -top-2 h-36 rounded-full bg-[radial-gradient(ellipse_at_30%_50%,_rgba(34,211,238,0.34),_rgba(217,70,239,0.22)_50%,_transparent_75%)] blur-2xl cosmic-light-bloom"
             />
-            <div className="relative inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-cyan-200 drop-shadow-[0_0_14px_rgba(34,211,238,0.8)]">
-              <Orbit className="w-4 h-4 text-amber-300 shrink-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.95)]" aria-hidden="true" />
-              <span>Hành trình vũ trụ khám phá</span>
-              <span aria-hidden="true" className="hidden sm:inline-block w-12 h-[1.5px] bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
-            </div>
+            {!isGrade1 && (
+              <div className="relative inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-cyan-200 drop-shadow-[0_0_14px_rgba(34,211,238,0.8)]">
+                <Orbit className="w-4 h-4 text-amber-300 shrink-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.95)]" aria-hidden="true" />
+                <span>Hành trình vũ trụ khám phá</span>
+                <span aria-hidden="true" className="hidden sm:inline-block w-12 h-[1.5px] bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+              </div>
+            )}
 
             <div className="relative space-y-3">
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-black tracking-tight leading-[1.08] [text-wrap:balance]">
@@ -389,7 +398,8 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
             </div>
           </div>
 
-          {/* Right Unified Celestial Telemetry Instrument Deck */}
+          {/* Right Unified Celestial Telemetry Instrument Deck (Grade 3 only) */}
+          {!isGrade1 && (
           <div className="relative overflow-hidden rounded-3xl bg-[color:color-mix(in_oklch,var(--mm-surface-inset)_92%,transparent)] backdrop-blur-2xl border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_65%,transparent)] shadow-[0_24px_60px_rgba(2,6,23,0.8),0_0_42px_rgba(34,211,238,0.18),inset_0_1px_0_rgba(255,255,255,0.16)] grid grid-cols-2 divide-x divide-[color:color-mix(in_oklch,var(--mm-cyan-border)_42%,transparent)] w-full lg:w-auto lg:min-w-[430px] xl:min-w-[460px] shrink-0">
             <span
               aria-hidden="true"
@@ -480,6 +490,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
               </span>
             </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -520,8 +531,8 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                       : 'bg-indigo-950/70 text-cyan-50 hover:text-white hover:bg-gradient-to-r hover:from-cyan-400/25 hover:to-fuchsia-400/25 border border-cyan-300/35 hover:border-cyan-200/80 shadow-[0_0_16px_rgba(34,211,238,0.14)] font-bold'
                   }`}
                 >
-                  <span>{w.shortLabel}</span>
-                  {wt && (
+                  <span>{isGrade1 ? `Tuần ${w.weekNumber}` : w.shortLabel}</span>
+                  {!isGrade1 && wt && (
                     <span
                       className={`px-1.5 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
                         wtRes?.passed
@@ -541,6 +552,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
             })}
           </div>
 
+          {!isGrade1 && (
           <button
             type="button"
             aria-pressed={effectiveUnlockAll}
@@ -572,6 +584,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
               </>
             )}
           </button>
+          )}
         </div>
 
         {/* Session Cosmic Grid + End-of-Week 15-Minute Test Gate Cards */}
@@ -681,18 +694,22 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                         <span className="text-sm font-extrabold text-[color:var(--mm-ink-primary)] tabular-nums whitespace-nowrap shrink-0">
                           {unitLabel} {dayPlan.dayNumber}
                         </span>
-                        <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)] shrink-0">·</span>
-                        <span
-                          className={`truncate font-semibold ${
-                            isStageExamDay
-                              ? 'text-fuchsia-200'
-                              : isReviewTestDay
-                              ? 'text-amber-200'
-                              : 'text-[color:var(--mm-cyan-text)]'
-                          }`}
-                        >
-                          {dayPlan.topicTag}
-                        </span>
+                        {!isGrade1 && (
+                          <>
+                            <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)] shrink-0">·</span>
+                            <span
+                              className={`truncate font-semibold ${
+                                isStageExamDay
+                                  ? 'text-fuchsia-200'
+                                  : isReviewTestDay
+                                  ? 'text-amber-200'
+                                  : 'text-[color:var(--mm-cyan-text)]'
+                              }`}
+                            >
+                              {dayPlan.topicTag}
+                            </span>
+                          </>
+                        )}
                       </div>
 
                       {isStageExamDay ? (

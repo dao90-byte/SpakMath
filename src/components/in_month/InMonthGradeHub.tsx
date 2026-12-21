@@ -140,11 +140,15 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
       <div className="relative z-10 border-b border-[color:color-mix(in_oklch,var(--mm-cyan-border)_52%,transparent)] bg-[color:color-mix(in_oklch,var(--mm-surface-inset)_92%,transparent)] backdrop-blur-2xl shadow-[0_10px_32px_rgba(3,7,24,0.6)]">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <nav aria-label="Phân cấp chương trình" className="flex items-center gap-2 text-xs sm:text-sm font-bold flex-wrap">
-            <span className="px-3 py-1 rounded-xl bg-[color:color-mix(in_oklch,var(--mm-amber-tint)_55%,transparent)] border border-[color:var(--mm-amber-border)] text-[color:var(--mm-amber-text)] font-black text-xs inline-flex items-center gap-1.5 shadow-[0_0_16px_rgba(251,191,36,0.16)]">
-              <Orbit className="w-3.5 h-3.5 text-[color:var(--mm-amber-accent)]" aria-hidden="true" />
-              <span>MINDMATH K12</span>
-            </span>
-            <ChevronRight className="w-4 h-4 text-[color:var(--mm-ink-muted)] shrink-0" aria-hidden="true" />
+            {!isGrade1 && (
+              <>
+                <span className="px-3 py-1 rounded-xl bg-[color:color-mix(in_oklch,var(--mm-amber-tint)_55%,transparent)] border border-[color:var(--mm-amber-border)] text-[color:var(--mm-amber-text)] font-black text-xs inline-flex items-center gap-1.5 shadow-[0_0_16px_rgba(251,191,36,0.16)]">
+                  <Orbit className="w-3.5 h-3.5 text-[color:var(--mm-amber-accent)]" aria-hidden="true" />
+                  <span>MINDMATH K12</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[color:var(--mm-ink-muted)] shrink-0" aria-hidden="true" />
+              </>
+            )}
             <div
               role="group"
               aria-label="Chọn khối lớp"
@@ -172,20 +176,24 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                 );
               })}
             </div>
-            <ChevronRight className="w-4 h-4 text-[color:var(--mm-ink-muted)] shrink-0" aria-hidden="true" />
-            <span className="text-[color:var(--mm-cyan-text)] text-xs sm:text-sm font-semibold">
-              {isGrade1 ? '10 Chặng Chuẩn Quốc Tế (Singapore CPA)' : 'Chương Trình Theo Tháng'}
-            </span>
+            {!isGrade1 && (
+              <>
+                <ChevronRight className="w-4 h-4 text-[color:var(--mm-ink-muted)] shrink-0" aria-hidden="true" />
+                <span className="text-[color:var(--mm-cyan-text)] text-xs sm:text-sm font-semibold">
+                  Chương Trình Theo Tháng
+                </span>
+              </>
+            )}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/15 text-[11px] font-bold text-[color:var(--mm-cyan-text)] tabular-nums">
-            <Sparkles className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
-            <span>
-              {isGrade1
-                ? `${totalProgramsCount} chặng · ${totalYearSessions} ngày học (16 bài + 3 KT ôn tập + 1 thi chặng)`
-                : `${totalProgramsCount} tháng · ${totalYearSessions} chặng rèn luyện`}
-            </span>
-          </div>
+          {!isGrade1 && (
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/15 text-[11px] font-bold text-[color:var(--mm-cyan-text)] tabular-nums">
+              <Sparkles className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
+              <span>
+                {totalProgramsCount} tháng · {totalYearSessions} chặng rèn luyện
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -272,11 +280,13 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-8 -top-2 h-36 rounded-full bg-[radial-gradient(ellipse_at_30%_50%,_rgba(34,211,238,0.34),_rgba(217,70,239,0.22)_50%,_transparent_75%)] blur-2xl cosmic-light-bloom"
             />
-            <div className="relative inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-cyan-200 drop-shadow-[0_0_14px_rgba(34,211,238,0.8)]">
-              <Orbit className="w-4 h-4 text-amber-300 shrink-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.95)]" aria-hidden="true" />
-              <span>Hành trình vũ trụ khám phá</span>
-              <span aria-hidden="true" className="hidden sm:inline-block w-12 h-[1.5px] bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
-            </div>
+            {!isGrade1 && (
+              <div className="relative inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-cyan-200 drop-shadow-[0_0_14px_rgba(34,211,238,0.8)]">
+                <Orbit className="w-4 h-4 text-amber-300 shrink-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.95)]" aria-hidden="true" />
+                <span>Hành trình vũ trụ khám phá</span>
+                <span aria-hidden="true" className="hidden sm:inline-block w-12 h-[1.5px] bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+              </div>
+            )}
 
             <div className="relative space-y-3">
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[58px] font-black tracking-tight leading-[1.06] [text-wrap:balance]">
@@ -308,18 +318,21 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                 <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => onSelectMonth(featuredItem.program)}
-                className="justify-center px-5 py-3.5 rounded-2xl bg-white/[0.08] hover:bg-cyan-400/20 border border-cyan-300/45 hover:border-cyan-200/80 text-cyan-50 font-bold text-sm shadow-[0_0_24px_rgba(34,211,238,0.16)] hover:shadow-[0_0_32px_rgba(34,211,238,0.36)] flex items-center gap-2 transition-all duration-200 cursor-pointer min-h-[48px] backdrop-blur-xl whitespace-nowrap"
-              >
-                <Calendar className="w-4 h-4 text-cyan-300 shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.85)]" aria-hidden="true" />
-                <span>Xem Lịch {featuredItem.program.label}</span>
-              </button>
+              {!isGrade1 && (
+                <button
+                  type="button"
+                  onClick={() => onSelectMonth(featuredItem.program)}
+                  className="justify-center px-5 py-3.5 rounded-2xl bg-white/[0.08] hover:bg-cyan-400/20 border border-cyan-300/45 hover:border-cyan-200/80 text-cyan-50 font-bold text-sm shadow-[0_0_24px_rgba(34,211,238,0.16)] hover:shadow-[0_0_32px_rgba(34,211,238,0.36)] flex items-center gap-2 transition-all duration-200 cursor-pointer min-h-[48px] backdrop-blur-xl whitespace-nowrap"
+                >
+                  <Calendar className="w-4 h-4 text-cyan-300 shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.85)]" aria-hidden="true" />
+                  <span>Xem Lịch {featuredItem.program.label}</span>
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Right Unified Celestial Telemetry Instrument Deck */}
+          {/* Right Unified Celestial Telemetry Instrument Deck (Grade 3 only) */}
+          {!isGrade1 && (
           <div className="relative overflow-hidden rounded-3xl bg-[color:color-mix(in_oklch,var(--mm-surface-inset)_92%,transparent)] backdrop-blur-2xl border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_65%,transparent)] shadow-[0_24px_60px_rgba(2,6,23,0.8),0_0_42px_rgba(34,211,238,0.18),inset_0_1px_0_rgba(255,255,255,0.16)] grid grid-cols-2 divide-x divide-[color:color-mix(in_oklch,var(--mm-cyan-border)_42%,transparent)] w-full lg:w-auto lg:min-w-[430px] xl:min-w-[460px] shrink-0">
             <span
               aria-hidden="true"
@@ -400,15 +413,17 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                 </svg>
               </div>
               <span className="text-xs text-[color:var(--mm-ink-muted)] font-medium tabular-nums">
-                {completedExamsCount} {isGrade1 ? 'chặng đã hoàn tất thi' : 'tháng đã đánh giá'}
+                {completedExamsCount} tháng đã đánh giá
               </span>
             </div>
           </div>
+          )}
         </div>
       </div>
 
       {/* Semester Filter Bar & Curriculum Grid */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 mt-7">
+        {!isGrade1 && (
         <div className="flex flex-wrap items-center justify-start gap-4 mb-6">
           <div
             role="group"
@@ -453,6 +468,7 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
             </button>
           </div>
         </div>
+        )}
 
         {/* Curriculum Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -499,10 +515,14 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                         <span className="w-2 h-2 rounded-full bg-[color:var(--mm-cyan-brightFill)] shadow-[0_0_10px_rgba(34,211,238,0.95)] animate-ping shrink-0" aria-hidden="true" />
                       )}
                       <span className="text-sm font-extrabold text-[color:var(--mm-ink-primary)]">{program.label}</span>
-                      <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)]">·</span>
-                      <span>Học kỳ {program.semester}</span>
-                      <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)]">·</span>
-                      <span>{totalSessions} {unitLower}</span>
+                      {!isGrade1 && (
+                        <>
+                          <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)]">·</span>
+                          <span>Học kỳ {program.semester}</span>
+                          <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)]">·</span>
+                          <span>{totalSessions} {unitLower}</span>
+                        </>
+                      )}
                     </div>
 
                     {examScore !== null ? (
@@ -515,10 +535,6 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                         Hoàn tất
                       </span>
-                    ) : isGrade1 && program.isFeatured ? (
-                      <span className="text-[color:var(--mm-cyan-text)] font-black whitespace-nowrap">
-                        ★ Đã hoàn thiện CPA
-                      </span>
                     ) : null}
                   </div>
 
@@ -527,28 +543,34 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                     {program.title}
                   </h3>
 
-                  {/* 3 Concise Syllabus Topic Lines */}
-                  <ul className="space-y-1.5 pt-1">
-                    {program.topics.map((topic, tIdx) => (
-                      <li
-                        key={tIdx}
-                        className="text-xs text-[color:var(--mm-ink-secondary)] leading-relaxed flex items-start gap-2"
-                      >
-                        <span className="text-[color:var(--mm-cyan-accent)] font-bold mt-0.5" aria-hidden="true">•</span>
-                        <span>{topic}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* 3 Concise Syllabus Topic Lines (Grade 3 only) */}
+                  {!isGrade1 && (
+                    <ul className="space-y-1.5 pt-1">
+                      {program.topics.map((topic, tIdx) => (
+                        <li
+                          key={tIdx}
+                          className="text-xs text-[color:var(--mm-ink-secondary)] leading-relaxed flex items-start gap-2"
+                        >
+                          <span className="text-[color:var(--mm-cyan-accent)] font-bold mt-0.5" aria-hidden="true">•</span>
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
                 {/* Clean Progress Strip & Single-Line Action */}
                 <div className="relative z-10 w-full mt-5 pt-4 border-t border-white/10 space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-bold tabular-nums">
-                      <span className="text-[color:var(--mm-ink-muted)]">
-                        {isGrade1 ? 'Tiến độ chặng' : 'Tiến độ tháng'}
+                      {!isGrade1 && (
+                        <span className="text-[color:var(--mm-ink-muted)]">
+                          Tiến độ tháng
+                        </span>
+                      )}
+                      <span className="text-[color:var(--mm-ink-primary)]">
+                        {isGrade1 ? `${completedCount}/${totalSessions}` : `${completedCount}/${totalSessions} ${unitLower} (${pct}%)`}
                       </span>
-                      <span className="text-[color:var(--mm-ink-primary)]">{completedCount}/{totalSessions} {unitLower} ({pct}%)</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-[color:var(--mm-surface-inset)] overflow-hidden border border-white/10">
                       <div
@@ -558,28 +580,26 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs font-black">
-                    <span className="text-[color:var(--mm-ink-secondary)] inline-flex items-center gap-1.5 font-semibold">
-                      <BookOpen className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
-                      <span>
-                        {isGrade1
-                          ? program.isFeatured
-                            ? `${totalExercises} bài CPA · ${weeklyTestCount} ngày KT · Thi ${examQuestionCount} câu`
-                            : `16 ngày học · 3 ngày KT · 1 thi chặng`
-                          : weeklyTestCount > 0
-                          ? `${totalExercises} bài · ${weeklyTestCount} đề 15p · Thi ${examQuestionCount} câu`
-                          : `${totalExercises} bài tập · Bài thi ${examQuestionCount} câu`}
+                  {!isGrade1 && (
+                    <div className="flex items-center justify-between text-xs font-black">
+                      <span className="text-[color:var(--mm-ink-secondary)] inline-flex items-center gap-1.5 font-semibold">
+                        <BookOpen className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
+                        <span>
+                          {weeklyTestCount > 0
+                            ? `${totalExercises} bài · ${weeklyTestCount} đề 15p · Thi ${examQuestionCount} câu`
+                            : `${totalExercises} bài tập · Bài thi ${examQuestionCount} câu`}
+                        </span>
                       </span>
-                    </span>
-                    <span className="text-[color:var(--mm-cyan-text)] group-hover:text-[color:var(--mm-violet-text)] inline-flex items-center gap-1 whitespace-nowrap transition-colors">
-                      <span>
-                        {completedCount > 0 && completedCount < totalSessions
-                          ? `Tiếp ${unitLabel} ${nextDayNumber}`
-                          : `Mở ${program.label}`}
+                      <span className="text-[color:var(--mm-cyan-text)] group-hover:text-[color:var(--mm-violet-text)] inline-flex items-center gap-1 whitespace-nowrap transition-colors">
+                        <span>
+                          {completedCount > 0 && completedCount < totalSessions
+                            ? `Tiếp ${unitLabel} ${nextDayNumber}`
+                            : `Mở ${program.label}`}
+                        </span>
+                        <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                       </span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                    </span>
-                  </div>
+                    </div>
+                  )}
                 </div>
               </button>
             );

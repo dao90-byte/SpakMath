@@ -27,7 +27,7 @@ import type {
 //   - 'bar_model'   -> Tuần 1 (Ngày 1–4 + Ngày 5 KT Ôn tập 1): Khái niệm phép cộng, Gộp nhóm & Tìm số hạng
 //   - 'measurement' -> Tuần 2 (Ngày 6–9 + Ngày 10 KT Ôn tập 2): Đếm tiếp trên trục số, Cộng với 0 & Khung 10
 //   - 'remainder'   -> Tuần 3 (Ngày 11–14 + Ngày 15 KT Ôn tập 3): Giao hoán, Cộng đôi, Bảng cộng 10 & Cộng 3 số
-//   - 'interval'    -> Tuần 4 (Ngày 16–19 + Ngày 20 KT Toàn Chặng): Câu chuyện toán học cộng & Tư duy Olympic
+//   - 'interval'    -> Tuần 4 (Ngày 16–19 + Ngày 20 KT Toàn Chặng): Câu chuyện toán học cộng & Vận dụng thực tế
 // ============================================================================
 
 function makeOptions(correct: string, distractors: string[]): string[] {
@@ -1035,7 +1035,7 @@ function buildWeek1Questions(day: number): InMonthQuestion[] {
       }),
       makeThreePartAdditionQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'bar_model',
-        prompt: 'Thử thách Olympic: Hộp bút có 2 bút chì, 2 bút mực và 2 bút màu. Hỏi hộp bút có tất cả bao nhiêu cây bút?',
+        prompt: 'Hộp bút có 2 bút chì, 2 bút mực và 2 bút màu. Hỏi hộp bút có tất cả bao nhiêu cây bút?',
         labels: ['Bút chì', 'Bút mực', 'Bút màu'], values: [2, 2, 2], icons: ['✏️', '🖊️', '🖍️'],
         wholeLabel: 'Tổng số bút', unknown: 'whole', unit: 'cây bút',
         hint: 'Gộp 2 + 2 trước, rồi cộng thêm 2.',
@@ -1128,7 +1128,7 @@ function buildWeek1Questions(day: number): InMonthQuestion[] {
       }),
       makeThreePartAdditionQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'bar_model',
-        prompt: 'Thử thách Olympic: Có 3 chú mèo trắng, 2 chú mèo vàng và 3 chú mèo đen đang chơi trong sân. Hỏi có tất cả bao nhiêu chú mèo?',
+        prompt: 'Trong sân có 3 chú mèo trắng, 2 chú mèo vàng và 3 chú mèo đen đang chơi. Hỏi có tất cả bao nhiêu chú mèo?',
         labels: ['Mèo trắng', 'Mèo vàng', 'Mèo đen'], values: [3, 2, 3], icons: ['🐱', '🐈', '🐈‍⬛'],
         wholeLabel: 'Tổng số mèo', unknown: 'whole', unit: 'chú mèo',
         hint: 'Gộp 3 + 2 rồi cộng tiếp với 3.',
@@ -1221,7 +1221,7 @@ function buildWeek1Questions(day: number): InMonthQuestion[] {
       }),
       makeThreePartAdditionQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'bar_model',
-        prompt: 'Thử thách Olympic: Buổi sáng gà đẻ 3 quả trứng, buổi trưa đẻ thêm 2 quả, buổi chiều đẻ thêm 4 quả. Cả ngày gà đẻ được tất cả bao nhiêu quả trứng?',
+        prompt: 'Buổi sáng gà đẻ 3 quả trứng, buổi trưa đẻ thêm 2 quả, buổi chiều đẻ thêm 4 quả. Cả ngày gà đẻ được tất cả bao nhiêu quả trứng?',
         labels: ['Buổi sáng', 'Buổi trưa', 'Buổi chiều'], values: [3, 2, 4], icons: ['🥚', '🥚', '🥚'],
         wholeLabel: 'Tổng số trứng', unknown: 'whole', unit: 'quả trứng',
         hint: 'Gộp sáng và trưa trước (3 + 2), rồi cộng thêm chiều (4).',
@@ -1314,7 +1314,7 @@ function buildWeek1Questions(day: number): InMonthQuestion[] {
     }),
     makeThreePartAdditionQuestion({
       id: `${d}-q11`, stage: 'challenge', skillDomain: 'bar_model',
-      prompt: 'Thử thách Olympic: Ba bạn Lan, Minh và Chi góp chung được 10 quyển vở. Lan góp 3 quyển, Minh góp 4 quyển. Hỏi Chi góp bao nhiêu quyển vở?',
+      prompt: 'Ba bạn Lan, Minh và Chi góp chung được 10 quyển vở. Lan góp 3 quyển, Minh góp 4 quyển. Hỏi Chi góp bao nhiêu quyển vở?',
       labels: ['Lan', 'Minh', 'Chi'], values: [3, 4, 3], icons: ['📘', '📗', '❓'],
       wholeLabel: 'Tổng vở', unknown: 'part3', unit: 'quyển vở',
       hint: 'Tính tổng vở của Lan và Minh (3 + 4 = 7), rồi tìm phần của Chi để đủ 10.',
@@ -1442,7 +1442,7 @@ function buildWeek2Questions(day: number): InMonthQuestion[] {
       }),
       makeCountOnQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'measurement',
-        prompt: 'Thử thách Olympic: Nhảy cóc mỗi bước dài 2 đơn vị. Bắt đầu từ số 2, chú ếch nhảy 4 lần liên tiếp (mỗi lần +2). Chú ếch đến số nào?',
+        prompt: 'Chú ếch nhảy cách đều 2 bước: từ số 2 nhảy 4 lần (2 → 4 → 6 → 8 → ?). Chú ếch đến số nào?',
         start: 2, addSteps: 4, stepSize: 2, icon: '🐸',
         hint: 'Đếm nhảy cách 2 từ số 2: 2 → 4 → 6 → 8 → 10.',
         explanation: ['2 + 2 + 2 + 2 + 2 = 10.'],
@@ -1525,7 +1525,7 @@ function buildWeek2Questions(day: number): InMonthQuestion[] {
       }),
       makeCountOnQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'measurement',
-        prompt: 'Thử thách Olympic: Chú robot đang đứng ở vạch số 3. Nếu chú nhảy 1 bước dài 6 đơn vị (tức 3 + 6), ta có thể đổi thành giữ 6 đếm tiếp 3 bước. Chú robot đến vạch số mấy?',
+        prompt: 'Chú thỏ đang ở vạch số 6 trên trục số. Chú nhảy tiến thêm 3 bước nữa. Hỏi chú thỏ dừng ở vạch số mấy?',
         start: 6, addSteps: 3, icon: '🤖',
         hint: '3 + 6 = 6 + 3. Đếm tiếp từ 6 thêm 3 bước.',
         explanation: ['6 + 3 = 9. Chú robot đến vạch số 9.'],
@@ -1608,7 +1608,7 @@ function buildWeek2Questions(day: number): InMonthQuestion[] {
       }),
       makeFindZeroAddendQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'measurement',
-        prompt: 'Thử thách Olympic: Trong chiếc hộp bí mật có 8 viên bi. Sau khi bỏ thêm ? viên bi thì trong hộp vẫn có đúng 8 viên bi. Hỏi đã bỏ thêm bao nhiêu viên bi?',
+        prompt: 'Trong hộp có 8 viên bi. Sau khi bỏ thêm ? viên bi thì trong hộp vẫn có đúng 8 viên bi. Hỏi đã bỏ thêm bao nhiêu viên bi?',
         baseVal: 8, unit: 'viên bi', icon: '🔮',
         hint: 'Số bi không hề thay đổi sau khi thêm -> số bỏ thêm là 0.',
         explanation: ['8 + 0 = 8 nên đã bỏ thêm 0 viên bi.'],
@@ -1700,7 +1700,7 @@ function buildWeek2Questions(day: number): InMonthQuestion[] {
     }),
     makeAdditionBondQuestion({
       id: `${d}-q11`, stage: 'challenge', skillDomain: 'measurement',
-      prompt: 'Thử thách Olympic: Để tính 4 + 5, bạn Tí tưởng tượng như 5 + 4 trên Khung 10. Hỏi trên Khung 10 lúc này có bao nhiêu chấm?',
+      prompt: 'Bé Tí xếp 4 chấm tròn xanh và 5 chấm tròn đỏ lên Khung 10. Hỏi trên Khung 10 có tất cả bao nhiêu chấm tròn?',
       partALabel: 'Phần 4', partBLabel: 'Phần 5', wholeLabel: 'Tổng chấm',
       partA: 4, partB: 5, unknown: 'whole', unit: 'chấm', iconA: '🟢', iconB: '🔴',
       hint: '4 + 5 = 5 + 4 = 9.',
@@ -1838,7 +1838,7 @@ function buildWeek3Questions(day: number): InMonthQuestion[] {
       }),
       makeAdditionBondQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'remainder',
-        prompt: 'Thử thách Olympic: Để tính 1 + 9 thật nhanh, bé Tí đổi thành 9 + 1. Vậy kết quả của 1 + 9 bằng bao nhiêu?',
+        prompt: 'Bé Na có 9 viên bi xanh và 1 viên bi đỏ. Hỏi bé Na có tất cả bao nhiêu viên bi? (1 + 9 = 9 + 1)',
         partALabel: 'Số 9', partBLabel: 'Số 1', wholeLabel: 'Tổng',
         partA: 9, partB: 1, unknown: 'whole', unit: '', iconA: '⭐', iconB: '🌟',
         hint: '9 thêm 1 là 10.',
@@ -1931,7 +1931,7 @@ function buildWeek3Questions(day: number): InMonthQuestion[] {
       }),
       makeThreePartAdditionQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'remainder',
-        prompt: 'Thử thách Olympic: Tính nhanh 3 + 3 + 4 = ? bằng cách dùng phép cộng đôi trước.',
+        prompt: 'Bé có 3 viên kẹo dâu, 3 viên kẹo cam và 4 viên kẹo nho. Tính nhanh 3 + 3 + 4 = ?',
         labels: ['Số 1', 'Số 2', 'Số 3'], values: [3, 3, 4], icons: ['🔵', '🔵', '🟡'],
         wholeLabel: 'Tổng', unknown: 'whole', unit: '',
         hint: 'Tính 3 + 3 = 6 trước, rồi lấy 6 + 4.',
@@ -2024,11 +2024,11 @@ function buildWeek3Questions(day: number): InMonthQuestion[] {
       }),
       makeAdditionBondQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'remainder',
-        prompt: 'Thử thách Olympic: Trong dãy các phép cộng cùng tổng 10: 1+9, 2+8, 3+7, 4+6, 5+5. Nếu số đầu tăng thêm 1 từ 3 lên 4, thì số thứ hai giảm từ 7 xuống mấy?',
-        partALabel: 'Số đầu mới', partBLabel: 'Số thứ hai mới', wholeLabel: 'Tổng 10',
-        partA: 4, partB: 6, unknown: 'partB', unit: '', iconA: '⭐', iconB: '❓',
-        hint: 'Tổng luôn bằng 10: 4 + ? = 10.',
-        explanation: ['4 + 6 = 10 nên số thứ hai giảm xuống 6.'],
+        prompt: 'Trong hộp có tất cả 10 chiếc bánh gồm bánh quy và bánh kem. Biết có 4 chiếc bánh quy. Hỏi có bao nhiêu chiếc bánh kem? (4 + ? = 10)',
+        partALabel: 'Bánh quy', partBLabel: 'Bánh kem', wholeLabel: 'Tổng 10',
+        partA: 4, partB: 6, unknown: 'partB', unit: '', iconA: '🍪', iconB: '❓',
+        hint: '4 cộng mấy bằng 10?',
+        explanation: ['4 + 6 = 10 nên có 6 chiếc bánh kem.'],
       }),
     ];
   }
@@ -2117,17 +2117,17 @@ function buildWeek3Questions(day: number): InMonthQuestion[] {
     }),
     makeThreePartAdditionQuestion({
       id: `${d}-q11`, stage: 'challenge', skillDomain: 'remainder',
-      prompt: 'Thử thách Olympic: Cân thăng bằng: Đĩa trái có 4 + 4 + 2 quả cân (tổng 10). Đĩa phải có 3 + 4 + ? quả cân. Cần đặt thêm mấy quả cân vào đĩa phải để cân thăng bằng?',
-      labels: ['Nhóm 1', 'Nhóm 2', 'Cần thêm'], values: [3, 4, 3], icons: ['⚖️', '⚖️', '❓'],
-      wholeLabel: 'Tổng đĩa phải (10)', unknown: 'part3', unit: 'quả cân',
-      hint: 'Đĩa trái có 10 quả cân. Đĩa phải đã có 3 + 4 = 7 quả cân.',
-      explanation: ['Đĩa trái = 4 + 4 + 2 = 10. Đĩa phải đã có 3 + 4 = 7. Cần thêm 10 − 7 = 3 quả cân.'],
+      prompt: 'Một hộp màu có 10 cây bút gồm 3 màu. Có 3 cây màu xanh và 4 cây màu đỏ. Hỏi có bao nhiêu cây màu vàng?',
+      labels: ['Màu xanh', 'Màu đỏ', 'Màu vàng'], values: [3, 4, 3], icons: ['🖍️', '🖍️', '❓'],
+      wholeLabel: 'Tổng 10 cây', unknown: 'part3', unit: 'cây',
+      hint: 'Tính 3 + 4 = 7 trước, rồi xem cần thêm mấy cây để đủ 10.',
+      explanation: ['Màu xanh và đỏ có 3 + 4 = 7 cây. Màu vàng có 10 − 7 = 3 cây.'],
     }),
   ];
 }
 
 // ============================================================================
-// TUẦN 4 (NGÀY 16–19): CÂU CHUYỆN TOÁN HỌC CỘNG & TƯ DUY OLYMPIC ('interval')
+// TUẦN 4 (NGÀY 16–19): CÂU CHUYỆN TOÁN HỌC CỘNG & VẬN DỤNG THỰC TẾ ('interval')
 // ============================================================================
 
 const WEEK4_THEMES = [
@@ -2160,8 +2160,8 @@ const WEEK4_THEMES = [
   },
   {
     day: 19,
-    title: 'Ngày 19: Tổng Ôn Chặng 2 — Tư Duy Olympic Phép Cộng Phạm Vi 10',
-    topicTag: 'Tổng ôn Olympic C2',
+    title: 'Ngày 19: Tổng Ôn Chặng 2 — Vui Học Phép Cộng Phạm Vi 10',
+    topicTag: 'Tổng ôn Chặng 2',
     goals: [
       'Tổng hợp cả 4 trụ cột Chặng 2: Cộng gộp, Đếm tiếp & số 0, Giao hoán & Bảng cộng 10, Toán đố',
       'Sẵn sàng bước vào Ngày 20 Kiểm tra Toàn bộ Chặng 2',
@@ -2255,7 +2255,7 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
       }),
       makeAdditionBondQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'interval',
-        prompt: 'Thử thách Olympic: Tổ 1 có 9 học sinh, trong đó có 5 bạn đeo kính. Hỏi tổ 1 có bao nhiêu bạn không đeo kính?',
+        prompt: 'Tổ 1 có 9 bạn học sinh, trong đó có 5 bạn đeo kính. Hỏi tổ 1 có bao nhiêu bạn không đeo kính?',
         partALabel: 'Đeo kính', partBLabel: 'Không đeo kính', wholeLabel: 'Cả tổ 1',
         partA: 5, partB: 4, unknown: 'partB', unit: 'bạn', iconA: '👓', iconB: '❓',
         hint: '5 + ? = 9.',
@@ -2348,7 +2348,7 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
       }),
       makeAdditionBondQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'interval',
-        prompt: 'Thử thách Olympic: Tủ dưới có 4 quyển sách. Tủ trên có nhiều hơn tủ dưới 2 quyển sách (tức 6 quyển). Hỏi cả hai tủ có tất cả bao nhiêu quyển sách?',
+        prompt: 'Tủ dưới có 4 quyển sách, tủ trên có 6 quyển sách. Hỏi cả hai tủ có tất cả bao nhiêu quyển sách?',
         partALabel: 'Tủ dưới', partBLabel: 'Tủ trên (4+2)', wholeLabel: 'Tổng sách',
         partA: 4, partB: 6, unknown: 'whole', unit: 'quyển sách', iconA: '📘', iconB: '📚',
         hint: 'Tủ trên có 4 + 2 = 6 quyển. Gộp tủ dưới và tủ trên.',
@@ -2441,7 +2441,7 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
       }),
       makeThreePartAdditionQuestion({
         id: `${d}-q11`, stage: 'challenge', skillDomain: 'interval',
-        prompt: 'Thử thách Olympic: Trong một trò chơi ném bóng 3 lượt, bé Bi đạt 2 điểm ở lượt 1, lượt 2 cao hơn lượt 1 đúng 1 điểm (3 điểm), lượt 3 đạt 4 điểm. Tổng điểm của bé Bi là bao nhiêu?',
+        prompt: 'Trong trò chơi ném bóng 3 lượt, bé Bi ghi được 2 điểm ở lượt 1, 3 điểm ở lượt 2 và 4 điểm ở lượt 3. Hỏi bé Bi ghi được tất cả bao nhiêu điểm?',
         labels: ['Lượt 1', 'Lượt 2 (2+1)', 'Lượt 3'], values: [2, 3, 4], icons: ['🏀', '🏀', '🏀'],
         wholeLabel: 'Tổng điểm', unknown: 'whole', unit: 'điểm',
         hint: 'Lượt 2 là 2 + 1 = 3 điểm. Gộp cả 3 lượt: 2 + 3 + 4.',
@@ -2450,7 +2450,7 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
     ];
   }
 
-  // Day 19: Tổng ôn Chặng 2 — Tư duy Olympic Phép Cộng Phạm Vi 10
+  // Day 19: Tổng ôn Chặng 2 — Vui học Phép Cộng Phạm Vi 10
   return [
     makeAdditionBondQuestion({
       id: `${d}-q1`, stage: 'warmup', skillDomain: 'interval',
@@ -2524,7 +2524,7 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
     }),
     makeAdditionBondQuestion({
       id: `${d}-q10`, stage: 'challenge', skillDomain: 'interval',
-      prompt: 'Thử thách Olympic 1: Một con sâu leo được 3 cm vào buổi sáng, buổi chiều leo được nhiều hơn buổi sáng 2 cm (tức 5 cm). Cả ngày con sâu leo được tất cả bao nhiêu cm?',
+      prompt: 'Một chú sâu nhỏ bò được 3 cm vào buổi sáng và bò thêm 5 cm vào buổi chiều. Hỏi cả ngày chú sâu bò được tất cả bao nhiêu cm?',
       partALabel: 'Buổi sáng', partBLabel: 'Buổi chiều (3+2)', wholeLabel: 'Cả ngày',
       partA: 3, partB: 5, unknown: 'whole', unit: 'cm', iconA: '🐛', iconB: '🌿',
       hint: 'Buổi chiều leo 3 + 2 = 5 cm. Cả ngày: 3 + 5.',
@@ -2532,10 +2532,10 @@ function buildWeek4Questions(day: number): InMonthQuestion[] {
     }),
     makeThreePartAdditionQuestion({
       id: `${d}-q11`, stage: 'challenge', skillDomain: 'interval',
-      prompt: 'Thử thách Olympic 2: Có 3 chiếc hộp chứa tổng cộng 10 viên kẹo. Hộp 1 có 2 viên, hộp 2 có số viên gấp đôi hộp 1 (4 viên). Hỏi hộp 3 có bao nhiêu viên kẹo?',
-      labels: ['Hộp 1', 'Hộp 2 (2+2)', 'Hộp 3'], values: [2, 4, 4], icons: ['🍬', '🍬', '❓'],
+      prompt: 'Ba chiếc hộp chứa tổng cộng 10 viên kẹo. Hộp 1 có 2 viên, hộp 2 có 4 viên. Hỏi hộp 3 có bao nhiêu viên kẹo?',
+      labels: ['Hộp 1', 'Hộp 2', 'Hộp 3'], values: [2, 4, 4], icons: ['🍬', '🍬', '❓'],
       wholeLabel: 'Tổng 10 viên', unknown: 'part3', unit: 'viên kẹo',
-      hint: 'Hộp 2 có 2 + 2 = 4 viên. Hai hộp đầu có 2 + 4 = 6 viên.',
+      hint: 'Hộp 1 và hộp 2 có 2 + 4 = 6 viên. Còn lại mấy viên ở hộp 3 để đủ 10?',
       explanation: ['Hộp 1 + Hộp 2 = 2 + 4 = 6 viên. Hộp 3 có: 10 − 6 = 4 viên kẹo.'],
     }),
   ];
@@ -2683,7 +2683,7 @@ export const GRADE1_STAGE2_DAYS: InMonthDayPlan[] = [
     weekNumber: 4,
     weekTitle: 'Tuần 4 · Câu Chuyện Toán Học & Tổng Ôn Chặng 2',
     title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 2 (Tổng Kết 4 Trụ Cột)',
-    subtitle: 'Đề thi tổng kết 30–40 phút · 5 Cơ bản + 3 Olympic + 2 Nghị luận (100đ)',
+    subtitle: 'Đề thi tổng kết 30–40 phút · 5 Cơ bản + 3 Vận dụng + 2 Trình bày (100đ)',
     topicTag: 'Kiểm tra Toàn Chặng 2',
     skillDomain: 'interval',
     estimatedMinutes: 35,

@@ -7,6 +7,7 @@ import {
 } from '../../data/inMonthNovemberData';
 import { getMonthStorageKeys } from '../../data/inMonthGrade3Catalog';
 import { InMonthVisualModels } from './InMonthVisualModels';
+import { QuestionAudioButton } from './QuestionAudioButton';
 import { sound } from '../../utils/soundEffects';
 import { clearExerciseScreenInk } from '../ScreenAnnotationOverlay';
 import {
@@ -150,6 +151,7 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
   onSelectNextDay,
   onOpenExam,
   onOpenWeeklyTest,
+  onOpenScratchpad,
 }) => {
   const unitLower = unitLabel.toLowerCase();
   const questions = dayPlan.questions;
@@ -171,6 +173,7 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
   );
   const [isPaused, setIsPaused] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [lastWrongOption, setLastWrongOption] = useState<string | null>(null);
   const answerInputRef = useRef<HTMLInputElement>(null);
   const activeStorageKey = getStorageKey(monthNumber, dayPlan.dayNumber, grade);
   const hydratedKeyRef = useRef<string>(activeStorageKey);
@@ -320,6 +323,43 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
     }
   };
 
+  // 1-tap instant answer check for 7-year-old Grade 1 students
+  const handleKidTapOption = (opt: string) => {
+    if (isSolved) return;
+    const isRight = isInMonthAnswerCorrect(opt, currentQ.correctAnswer);
+    if (isRight) {
+      setLastWrongOption(null);
+      setAnswers((prev) => ({ ...prev, [currentQ.id]: opt }));
+      sound.playCorrect();
+      confetti({
+        particleCount: 36,
+        spread: 60,
+        origin: { y: 0.65 },
+        colors: ['#FBBF24', '#22D3EE', '#EC4899', '#34D399'],
+      });
+      const nextSolved = { ...solvedMap, [currentQ.id]: true };
+      setSolvedMap(nextSolved);
+
+      const allDoneNow = questions.every((q) => nextSolved[q.id]);
+      if (allDoneNow) {
+        onCompleteDay(dayPlan.dayNumber, questions.length, questions.length, elapsedSeconds);
+        setTimeout(() => {
+          sound.playVictory();
+          fireBrilliantCelebration();
+          setShowCelebration(true);
+        }, 450);
+      }
+    } else {
+      setLastWrongOption(opt);
+      setWrongAttemptsMap((prev) => ({
+        ...prev,
+        [currentQ.id]: (prev[currentQ.id] || 0) + 1,
+      }));
+    }
+  };
+
+  const isGrade1 = grade === 1;
+
   return (
     <div className="min-h-screen mm-cosmic-canvas pb-16 relative overflow-hidden">
       {/* Deep Space Starfield, Orbital Rings & Multi-Spectrum Aurora Blooms */}
@@ -389,7 +429,8 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
             </div>
           </div>
 
-          {/* 30-Minute Session Chronometer */}
+          {/* 30-Minute Session Chronometer (Grade 3 only) */}
+          {!isGrade1 && (
           <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[color:var(--mm-surface-1)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_68%,transparent)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_28px_rgba(34,211,238,0.22)] min-h-[44px]">
               <Clock className="w-4 h-4 text-[color:var(--mm-cyan-accent)] drop-shadow-[0_0_10px_rgba(34,211,238,0.9)]" aria-hidden="true" />
@@ -414,9 +455,11 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
               </button>
             </div>
           </div>
+          )}
         </div>
 
-        {/* 4-Stage Cosmic Flight Phase Stepper */}
+        {/* 4-Stage Cosmic Flight Phase Stepper (Grade 3 only) */}
+        {!isGrade1 && (
         <div className="max-w-7xl mx-auto mt-3 pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {IN_MONTH_STAGES_META.map((stage) => {
             const isActive = currentQ.stage === stage.id;
@@ -453,10 +496,11 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
             );
           })}
         </div>
+        )}
       </div>
 
       {/* PRE-ANNOUNCEMENT BANNER AT THE OPENING OF THE LAST DAY OF THE WEEK */}
-      {weeklyTestForThisDay && (
+      {!isGrade1 && weeklyTestForThisDay && (
         <div className="relative z-10 max-w-7xl mx-auto px-4 mt-5">
           <div
             className={`relative overflow-hidden rounded-3xl border p-4 sm:p-5 backdrop-blur-2xl transition-all ${
@@ -586,12 +630,12 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
 
       {/* Main Two-Zone Interactive Cosmic Sandbox */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Zone: Luminous Cosmic CPA Visual Model & Hint ONLY after 4 wrong attempts */}
+        {/* Left Zone: Luminous Cosmic CPA Visual Model & Hint ONLY after wrong attempts */}
         <div className="lg:col-span-7 space-y-4">
-          <InMonthVisualModels model={currentQ.visualModel} isAnswered={isSolved} />
+          <InMonthVisualModels model={currentQ.visualModel} isAnswered={isSolved} minimal={isGrade1} />
 
-          {/* Hint appears ONLY after 4 wrong attempts */}
-          {shouldShowHint && (
+          {/* Hint appears after wrong attempts (2 for Grade 1, 4 for Grade 3) */}
+          {(isGrade1 ? !isSolved && wrongAttempts >= 2 : shouldShowHint) && (
             <div className="relative overflow-hidden mm-surface-card border border-[color:var(--mm-amber-border)] rounded-3xl p-5 shadow-[0_18px_42px_rgba(251,191,36,0.2)] animate-fade-in">
               <span
                 aria-hidden="true"
@@ -646,13 +690,47 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
           </div>
 
           <div className="relative z-10 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 sm:p-5 mb-6 shadow-[inset_0_2px_16px_rgba(0,0,0,0.5)]">
-            <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed">
-              {currentQ.prompt}
-            </p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed flex-1">
+                {currentQ.prompt}
+              </p>
+              <QuestionAudioButton
+                questionId={`daily-${currentQ.id}`}
+                text={currentQ.prompt}
+                rate={isGrade1 ? 0.9 : 0.96}
+              />
+            </div>
           </div>
 
-          {/* Blank Direct Input Form (for all exercise questions) */}
-          {inputSpec.mode === 'division_remainder' ? (
+          {/* Grade 1: 4 Lush Cosmic Touch Option Buttons (1-Tap Instant Check) | Grade 3: Blank Direct Input Form */}
+          {isGrade1 ? (
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+              {currentQ.options.map((opt) => {
+                const isThisCorrect = isSolved && isInMonthAnswerCorrect(opt, currentQ.correctAnswer);
+                const isThisLastWrong = !isSolved && lastWrongOption === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    disabled={isSolved}
+                    onClick={() => handleKidTapOption(opt)}
+                    className={`w-full px-5 py-4 rounded-2xl border-2 text-center font-extrabold text-base sm:text-lg transition-all duration-200 min-h-[64px] flex items-center justify-center gap-2 ${
+                      isThisCorrect
+                        ? 'bg-[color:color-mix(in_oklch,var(--mm-emerald-tint)_60%,transparent)] border-[color:var(--mm-emerald-accent)] text-[color:var(--mm-emerald-bright)] shadow-[0_0_24px_rgba(52,211,153,0.4)]'
+                        : isThisLastWrong
+                        ? 'bg-[color:color-mix(in_oklch,var(--mm-amber-tint)_35%,transparent)] border-[color:var(--mm-amber-border)] text-[color:var(--mm-amber-text)]'
+                        : isSolved
+                        ? 'bg-[color:var(--mm-surface-inset)] border-white/10 text-[color:var(--mm-ink-muted)] opacity-50'
+                        : 'bg-[color:var(--mm-surface-inset)] border-[color:color-mix(in_oklch,var(--mm-cyan-border)_62%,transparent)] hover:border-[color:var(--mm-cyan-bright)] hover:shadow-[0_0_22px_rgba(34,211,238,0.3)] text-[color:var(--mm-ink-primary)] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer'
+                    }`}
+                  >
+                    {isThisCorrect && <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />}
+                    <span>{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : inputSpec.mode === 'division_remainder' ? (
             (() => {
               const { quotient, remainder } = parseDivisionRemainderAnswer(currentAnswer);
               return (
@@ -737,8 +815,8 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
             </div>
           )}
 
-          {/* Check Action or Correct-Only Notification */}
-          {!isSolved ? (
+          {/* Check Action or Correct-Only Notification (Grade 3 only; Grade 1 uses 1-tap instant buttons) */}
+          {!isGrade1 && (!isSolved ? (
             <button
               type="button"
               disabled={!isAnswerReady}
@@ -754,7 +832,7 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
                 <span>Chính xác tuyệt vời! Đáp án là: {currentQ.correctAnswer}</span>
               </div>
             </div>
-          )}
+          ))}
 
           {/* Question Navigation: Next button ONLY visible when current question is solved */}
           <div className="relative z-10 flex items-center justify-between gap-3">

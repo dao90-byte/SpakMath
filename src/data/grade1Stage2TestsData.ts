@@ -21,7 +21,7 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 //       - Ngày 15 (Kiểm tra Ôn tập 3 · 15 phút): Đánh giá Ngày 1–14 (trọng tâm 11–14)
 //     Mỗi đề gồm 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 2 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Tư duy Olympic + 2 Nghị luận Tư duy),
+//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 2.
 // ============================================================================
 
@@ -694,7 +694,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
 // ============================================================================
 // NGÀY 20: ĐỀ KIỂM TRA TOÀN BỘ CHẶNG 2 (30–40 PHÚT · 10 CÂU = 100Đ)
 //   - Phần A (5 câu × 10đ = 50đ): Cơ bản chuẩn Singapore CPA (đủ 4 trụ cột)
-//   - Phần B (3 câu × 10đ = 30đ): Tư duy Olympic & Toán lời văn nhiều bước
+//   - Phần B (3 câu × 10đ = 30đ): Vận dụng thực tế & Câu chuyện toán học
 //   - Phần C (2 câu × 10đ = 20đ): Nghị luận Tư duy & Giải thích toán học
 // ============================================================================
 
@@ -702,7 +702,7 @@ export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage2-final-exam',
   monthLabel: 'Chặng 2',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 2 — Phép Cộng Phạm Vi 10 & Câu Chuyện Toán Học',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 2 (5 Cơ bản + 3 Olympic + 2 Nghị luận · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 2 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -919,14 +919,14 @@ export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
       ),
     },
 
-    // --- PHẦN B: 3 CÂU TƯ DUY OLYMPIC ---
+    // --- PHẦN B: 3 CÂU VẬN DỤNG THỰC TẾ ---
     {
       id: 'g1s2-exam-b1',
       part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [17],
-      prompt: 'Tư duy So sánh: Bé Mai có 5 quyển truyện. Bé Lan có nhiều hơn bé Mai 4 quyển truyện. Hỏi bé Lan có bao nhiêu quyển truyện?',
+      prompt: 'Bé Mai có 5 quyển truyện. Bé Lan có nhiều hơn bé Mai 4 quyển truyện. Hỏi bé Lan có bao nhiêu quyển truyện?',
       options: ['8 quyển truyện', '9 quyển truyện', '10 quyển truyện', '1 quyển truyện'],
       correctAnswer: '9 quyển truyện',
       explanation: 'Bé Lan có nhiều hơn bé Mai 4 quyển nên số truyện của bé Lan là 5 + 4 = 9 quyển truyện.',
@@ -968,7 +968,7 @@ export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
       points: 10,
       skillDomain: 'remainder',
       relatedDayNumbers: [14, 18],
-      prompt: 'Tư duy Olympic: Ba hộp có tổng cộng 10 chiếc bút màu. Hộp 1 có 3 chiếc, hộp 2 có 4 chiếc. Hỏi hộp 3 có bao nhiêu chiếc bút màu?',
+      prompt: 'Ba hộp có tổng cộng 10 chiếc bút màu. Hộp 1 có 3 chiếc, hộp 2 có 4 chiếc. Hỏi hộp 3 có bao nhiêu chiếc bút màu?',
       options: ['2 chiếc bút', '3 chiếc bút', '4 chiếc bút', '5 chiếc bút'],
       correctAnswer: '3 chiếc bút',
       explanation: 'Hộp 1 và Hộp 2 có 3 + 4 = 7 chiếc. Hộp 3 có 10 − 7 = 3 chiếc bút màu.',
@@ -1012,7 +1012,7 @@ export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [17, 19],
-      prompt: 'Tư duy Olympic 2 bước: Bé Na có 3 bông hoa. Chị Hoa có nhiều hơn bé Na 2 bông hoa (tức 5 bông). Hỏi CẢ HAI chị em có tất cả bao nhiêu bông hoa?',
+      prompt: 'Bé Na hái được 3 bông hoa, chị Hoa hái được 5 bông hoa. Hỏi cả hai chị em hái được tất cả bao nhiêu bông hoa?',
       options: ['7 bông hoa', '8 bông hoa', '9 bông hoa', '6 bông hoa'],
       correctAnswer: '8 bông hoa',
       explanation: 'Chị Hoa có 3 + 2 = 5 bông hoa. Cả hai chị em có 3 + 5 = 8 bông hoa.',

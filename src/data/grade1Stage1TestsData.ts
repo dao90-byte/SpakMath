@@ -21,7 +21,7 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 //       - Ngày 15 (Kiểm tra Ôn tập 3 · 15 phút): Đánh giá Ngày 1–14 (trọng tâm 11–14)
 //     Mỗi đề gồm 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 1 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Tư duy Olympic + 2 Nghị luận Tư duy),
+//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 1.
 // ============================================================================
 
@@ -726,7 +726,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
 
 // ============================================================================
 // NGÀY 20: KIỂM TRA TOÀN BỘ CHẶNG 1 (30–40 PHÚT · 10 CÂU = 100 ĐIỂM)
-// Phần A: 5 Cơ bản (50đ) · Phần B: 3 Tư duy Olympic (30đ) · Phần C: 2 Nghị luận (20đ)
+// Phần A: 5 Cơ bản (50đ) · Phần B: 3 Vận dụng thực tế (30đ) · Phần C: 2 Trình bày (20đ)
 // Phủ đủ cả 4 trụ cột năng lực Chặng 1:
 //   - 'measurement': Số 0–10, Khung 10 & So sánh
 //   - 'bar_model':   Liên kết số (Number Bonds) 2–7
@@ -738,7 +738,7 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage1-final-exam',
   monthLabel: 'Chặng 1',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 1 — Số 0–10, Liên Kết Số & Thứ Tự',
-  subtitle: 'Đánh giá toàn diện 4 trụ cột Chặng 1 · 5 Cơ bản + 3 Tư duy Olympic + 2 Nghị luận Tư duy',
+  subtitle: 'Đánh giá toàn diện 4 trụ cột Chặng 1 · 5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -956,24 +956,24 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
       ),
     },
 
-    // ================= PHẦN B: 3 CÂU TƯ DUY OLYMPIC (30 ĐIỂM) =================
+    // ================= PHẦN B: 3 CÂU VẬN DỤNG THỰC TẾ (30 ĐIỂM) =================
     {
       id: 'g1s1-exam-b1',
       part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [16, 17],
-      prompt: 'Tư duy Xếp hàng: Bé Mi xếp hàng mua kem. Đếm từ ĐẦU hàng xuống, Mi đứng thứ 4. Đếm từ CUỐI hàng lên, Mi đứng thứ 5. Hỏi hàng đó có TẤT CẢ bao nhiêu bạn?',
+      prompt: 'Bé Mi xếp hàng mua kem. Phía trước Mi có 3 bạn và phía sau Mi có 4 bạn. Tính cả bé Mi thì hàng đó có tất cả bao nhiêu bạn?',
       options: ['9 bạn', '8 bạn', '7 bạn', '10 bạn'],
       correctAnswer: '8 bạn',
-      explanation: 'Nếu cộng 4 + 5 = 9 thì bé Mi bị đếm trùng 2 lần. Trừ đi 1 lần trùng: 4 + 5 − 1 = 8 bạn.',
+      explanation: 'Phía trước có 3 bạn, phía sau có 4 bạn và thêm 1 là bé Mi: 3 + 1 + 4 = 8 bạn.',
       visualModel: intervalModel(
-        'Xếp hàng 2 chiều — Không đếm trùng bé Mi!',
+        'Xếp hàng mua kem (Tính cả bé Mi)',
         {
           itemName: 'bạn',
           unitLabel: 'bạn',
-          actionPrompt: 'Cộng vị trí từ đầu hàng (4) và từ cuối hàng (5), nhớ trừ đi 1 lần đếm trùng bé Mi.',
-          interactiveRule: 'Tổng = Thứ tự từ đầu + Thứ tự từ cuối − 1',
+          actionPrompt: 'Cộng 3 bạn phía trước, 1 bé Mi và 4 bạn phía sau.',
+          interactiveRule: 'Tổng = Phía trước + 1 (bé Mi) + Phía sau',
           groups: [
             g('ex-b1-a', 'Tổng số bạn', '🧒', 8, 1, '#0284C7', { isUnknown: true, hideCountBeforeSolve: true }),
             g('ex-b1-b', 'Khoảng giữa', '↔️', 7, 1, '#F59E0B', { isUnknown: true, hideCountBeforeSolve: true }),
@@ -993,8 +993,8 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
         },
         {
           unknownSymbol: '?',
-          guidedLatexSteps: ['\\text{Tổng số bạn} = 4 \\;?\\; 5 \\;?\\; 1', '\\text{Kết quả} = ?'],
-          fullLatexSteps: ['4 + 5 - 1 = 8\\text{ bạn}'],
+          guidedLatexSteps: ['\\text{Tổng số bạn} = 3 \\;?\\; 1 \\;?\\; 4', '\\text{Kết quả} = ?'],
+          fullLatexSteps: ['3 + 1 + 4 = 8\\text{ bạn}'],
           finalAnswerLatex: '8\\text{ bạn}',
           finalNumericValue: 8,
         }
@@ -1006,10 +1006,10 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
       points: 10,
       skillDomain: 'remainder',
       relatedDayNumbers: [13, 14],
-      prompt: 'Tư duy Cân bằng 3 số: Biết 4 + 2 + ? = 10. Hỏi số cần điền vào dấu ? là bao nhiêu?',
-      options: ['3', '4', '5', '6'],
-      correctAnswer: '4',
-      explanation: 'Gộp 4 + 2 = 6. Bạn thân của 6 để đủ 10 là 10 − 6 = 4.',
+      prompt: 'Hộp bánh có 10 chiếc. Bé đã lấy ra 4 chiếc bánh vàng và 2 chiếc bánh hồng. Hỏi trong hộp còn lại bao nhiêu chiếc bánh?',
+      options: ['3 chiếc', '4 chiếc', '5 chiếc', '6 chiếc'],
+      correctAnswer: '4 chiếc',
+      explanation: 'Bé đã lấy ra 4 + 2 = 6 chiếc bánh. Trong hộp còn lại 10 − 6 = 4 chiếc bánh.',
       visualModel: barModel(
         'Ba số gộp thành 10',
         {
@@ -1048,7 +1048,7 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [16, 17, 19],
-      prompt: 'Tư duy Khoảng cách: Dọc sân trường trồng 6 cái cây thẳng hàng. Giữa mỗi hai cây liền nhau đặt 1 chiếc ghế đá. Hỏi có tất cả bao nhiêu chiếc ghế đá?',
+      prompt: 'Dọc sân trường trồng 6 cái cây thẳng hàng. Giữa mỗi hai cây liền nhau đặt 1 chiếc ghế đá. Hỏi có tất cả bao nhiêu chiếc ghế đá?',
       options: ['6 chiếc ghế', '5 chiếc ghế', '4 chiếc ghế', '7 chiếc ghế'],
       correctAnswer: '5 chiếc ghế',
       explanation: 'Giữa 6 cái cây thẳng hàng có 6 − 1 = 5 khoảng trống, nên đặt được 5 chiếc ghế đá.',

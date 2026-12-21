@@ -7,6 +7,7 @@ import {
 import { evaluateWeeklyReasoningText } from '../../data/inMonthWeeklyTestsData';
 import { getMonthStorageKeys } from '../../data/inMonthGrade3Catalog';
 import { InMonthVisualModels } from './InMonthVisualModels';
+import { QuestionAudioButton } from './QuestionAudioButton';
 import { sound } from '../../utils/soundEffects';
 import { clearExerciseScreenInk } from '../ScreenAnnotationOverlay';
 import {
@@ -253,7 +254,7 @@ const GRADE1_STAGE2_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
       'Cần ôn lại 5 phép cộng đôi (1+1 đến 5+5), suy luận gần đôi và cách nhóm số tròn 5 hoặc tròn 10 khi cộng 3 số.',
   },
   interval: {
-    title: 'Câu Chuyện Toán Học Cộng & Tư Duy Olympic',
+    title: 'Câu Chuyện Toán Học Cộng & Thực Hành',
     color: MINDMATH_PILLAR_COLORS.interval.fill,
     reviewDays: [16, 17, 18, 19],
     strongComment:
@@ -261,6 +262,123 @@ const GRADE1_STAGE2_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
     improveComment:
       'Cần vẽ Sơ đồ thanh So sánh cho bài toán "nhiều hơn" và kiểm tra kỹ yêu cầu tìm một nhóm hay cả hai nhóm.',
   },
+};
+
+const GRADE1_STAGE3_PILLAR_META: Record<InMonthSkillDomain, PillarMetaEntry> = {
+  bar_model: {
+    title: 'Phép Trừ Tách Bớt, Liên Kết Số & Tìm Số Bớt Đi',
+    color: MINDMATH_PILLAR_COLORS.bar_model.fill,
+    reviewDays: [1, 2, 3, 4],
+    strongComment:
+      'Hiểu bản chất phép trừ tách bớt, chuyển đổi nhanh Liên kết số sang phép trừ và tìm số bớt đi chính xác.',
+    improveComment:
+      'Cần ôn lại cách dùng Liên kết số và 5 cặp Bạn thân của 10 để tính nhanh phép trừ phạm vi 10.',
+  },
+  interval: {
+    title: 'Đếm Lùi Trên Trục Số, Trừ Với 0 & Khung 10',
+    color: MINDMATH_PILLAR_COLORS.interval.fill,
+    reviewDays: [6, 7, 8, 9],
+    strongComment:
+      'Thành thạo chiến lược đếm lùi trên trục số, nắm vững a − 0 = a, a − a = 0 và trừ nhanh trên Khung 10.',
+    improveComment:
+      'Cần luyện thêm kỹ thuật đếm lùi từng bước và phân biệt rõ a − 0 = a với a − a = 0.',
+  },
+  remainder: {
+    title: 'Gia Đình Số Cộng – Trừ (Fact Families) & Trừ Liên Tiếp',
+    color: MINDMATH_PILLAR_COLORS.remainder.fill,
+    reviewDays: [11, 12, 13, 14],
+    strongComment:
+      'Liên kết xuất sắc phép cộng và phép trừ trong Gia đình số, biết dùng phép cộng để kiểm tra phép trừ.',
+    improveComment:
+      'Cần ôn lại bộ 4 phép tính Gia đình số và cách tính trừ liên tiếp từ trái sang phải.',
+  },
+  measurement: {
+    title: 'Câu Chuyện Toán Học Còn Lại & So Sánh Hơn – Kém',
+    color: MINDMATH_PILLAR_COLORS.measurement.fill,
+    reviewDays: [16, 17, 18, 19],
+    strongComment:
+      'Giải thành thạo toán lời văn tìm phần còn lại, tìm phần hơn – kém và bài toán "ít hơn ... đơn vị".',
+    improveComment:
+      'Cần vẽ Sơ đồ thanh So sánh để phân biệt rõ "ít hơn" dùng phép trừ và "nhiều hơn" dùng phép cộng.',
+  },
+};
+
+const GRADE1_STAGE_DOMAIN_ORDERS: Record<number, InMonthSkillDomain[]> = {
+  1: ['measurement', 'bar_model', 'remainder', 'interval'],
+  2: ['bar_model', 'measurement', 'remainder', 'interval'],
+  3: ['bar_model', 'interval', 'remainder', 'measurement'],
+  4: ['interval', 'measurement', 'bar_model', 'remainder'],
+  5: ['measurement', 'bar_model', 'remainder', 'interval'],
+  6: ['bar_model', 'remainder', 'measurement', 'interval'],
+  7: ['measurement', 'remainder', 'interval', 'bar_model'],
+  8: ['measurement', 'bar_model', 'interval', 'remainder'],
+  9: ['bar_model', 'interval', 'measurement', 'remainder'],
+  10: ['measurement', 'bar_model', 'remainder', 'interval'],
+};
+
+function makeStagePillarMeta(
+  titles: Record<InMonthSkillDomain, [string, number[], string, string]>
+): Record<InMonthSkillDomain, PillarMetaEntry> {
+  const result = {} as Record<InMonthSkillDomain, PillarMetaEntry>;
+  (Object.keys(titles) as InMonthSkillDomain[]).forEach((k) => {
+    const [title, reviewDays, strongComment, improveComment] = titles[k];
+    result[k] = {
+      title,
+      color: MINDMATH_PILLAR_COLORS[k].fill,
+      reviewDays,
+      strongComment,
+      improveComment,
+    };
+  });
+  return result;
+}
+
+const GRADE1_STAGE_PILLAR_META_MAP: Record<number, Record<InMonthSkillDomain, PillarMetaEntry>> = {
+  1: GRADE1_STAGE1_PILLAR_META,
+  2: GRADE1_STAGE2_PILLAR_META,
+  3: GRADE1_STAGE3_PILLAR_META,
+  4: makeStagePillarMeta({
+    interval: ['Hình Phẳng 2D & Phân Loại Theo Cạnh – Đỉnh', [1, 2, 3, 4], 'Nhận diện chuẩn xác hình tròn, vuông, tam giác, chữ nhật và đếm cạnh – đỉnh rất tốt.', 'Cần ôn lại số cạnh và số đỉnh của tam giác, hình vuông, hình chữ nhật.'],
+    measurement: ['Khối Hình 3D Trong Đời Sống', [6, 7, 8, 9], 'Phân biệt tốt khối lập phương, hộp chữ nhật, khối cầu, khối trụ và đếm khối chính xác.', 'Cần quan sát kỹ hình dạng đồ vật quen thuộc để nhận biết đúng khối 3D.'],
+    bar_model: ['Ghép & Cắt Hình Sáng Tạo (Tangram)', [11, 12, 13, 14], 'Biết ghép tam giác tạo hình vuông/chữ nhật và đếm số mảnh ghép rất nhanh.', 'Cần luyện thêm cách ghép 2 hình nhỏ thành hình lớn hơn.'],
+    remainder: ['Quy Luật Hình Học & Tổng Ôn Chặng 4', [16, 17, 18, 19], 'Phát hiện chính xác quy luật lặp lại ABAB, AAB, ABC và đếm theo chu kỳ vững vàng.', 'Cần chú ý nhóm lặp lại để tìm đúng hình tiếp theo trong dãy.'],
+  }),
+  5: makeStagePillarMeta({
+    measurement: ['Đếm & Tạo Nhóm 10 Đến 20', [1, 2, 3, 4], 'Nhận diện nhanh 10 và thêm đơn vị trên 2 Khung 10 để đếm đến 20 chính xác.', 'Cần luyện thêm cách gộp đủ 10 trước rồi đếm tiếp các đơn vị lẻ.'],
+    bar_model: ['Cấu Tạo Số: Hàng Chục & Hàng Đơn Vị', [6, 7, 8, 9], 'Hiểu rõ cấu tạo số 11–20 gồm 1 chục và các đơn vị lẻ.', 'Cần ôn lại cách tách số 11–20 thành 10 và phần đơn vị.'],
+    remainder: ['So Sánh & Sắp Xếp Số Phạm Vi 20', [11, 12, 13, 14], 'So sánh lớn hơn – bé hơn và tìm số lớn nhất/bé nhất phạm vi 20 chính xác.', 'Cần so sánh hàng chục trước rồi so sánh hàng đơn vị.'],
+    interval: ['Chuỗi Số Đến 20 & Tổng Ôn Chặng 5', [16, 17, 18, 19], 'Tìm nhanh số liền trước, liền sau và đếm cách 2 đến 20 thành thạo.', 'Cần luyện thêm đếm tiến và đếm lùi trên trục số từ 10 đến 20.'],
+  }),
+  6: makeStagePillarMeta({
+    bar_model: ['Cộng Qua 10 Bằng Kỹ Thuật Tròn Chục (Make 10)', [1, 2, 3, 4], 'Áp dụng thành thạo kỹ thuật tách số tạo 10 (Make 10) để cộng qua 10 rất nhanh.', 'Cần ôn lại 5 cặp Bạn thân của 10 để tách số tạo 10 dễ dàng hơn.'],
+    remainder: ['Phép Cộng Đôi & Cộng Không Nhớ ≤ 20', [6, 7, 8, 9], 'Thuộc nhanh các phép cộng đôi đến 10+10 và cộng không nhớ chính xác.', 'Cần ôn lại các phép cộng đôi 6+6, 7+7, 8+8, 9+9.'],
+    measurement: ['Trừ Qua 10 Bằng Cách Tách Số 10', [11, 12, 13, 14], 'Thực hiện tốt kỹ thuật tách 10 để trừ qua 10 và trừ không nhớ phạm vi 20.', 'Cần luyện thêm cách tách số bị trừ thành 10 và đơn vị khi trừ qua 10.'],
+    interval: ['Giải Toán Lời Văn Phạm Vi 20 & Tổng Ôn', [16, 17, 18, 19], 'Đọc hiểu và giải đúng các bài toán lời văn cộng trừ phạm vi 20.', 'Cần vẽ Sơ đồ thanh để chọn đúng phép cộng hay phép trừ.'],
+  }),
+  7: makeStagePillarMeta({
+    measurement: ['So Sánh & Đo Độ Dài (cm)', [1, 2, 3, 4], 'Đo độ dài chính xác bằng thước cm và cộng trừ độ dài rất vững.', 'Cần đặt vạch số 0 trùng đầu vật khi đo độ dài bằng thước cm.'],
+    remainder: ['Cân Thăng Bằng: Nặng Hơn – Nhẹ Hơn', [6, 7, 8, 9], 'Đọc tốt cân thăng bằng, so sánh nặng – nhẹ và tính khối lượng đơn giản.', 'Cần quan sát bên cân hạ thấp hơn là bên nặng hơn.'],
+    interval: ['Xem Đồng Hồ: Giờ Đúng & Giờ Rưỡi', [11, 12, 13, 14], 'Xem chính xác giờ đúng, giờ rưỡi và tính thời gian tăng thêm rất tốt.', 'Cần nhớ kim ngắn chỉ giờ, kim dài chỉ số 12 (giờ đúng) hoặc số 6 (giờ rưỡi).'],
+    bar_model: ['Ngày Trong Tuần & Tổng Ôn Đo Lường', [16, 17, 18, 19], 'Nắm vững 7 ngày trong tuần và vận dụng tốt vào bài toán thực tế.', 'Cần ôn lại thứ tự 7 ngày trong tuần từ Thứ Hai đến Chủ Nhật.'],
+  }),
+  8: makeStagePillarMeta({
+    measurement: ['Số Tròn Chục & Đếm Theo Nhóm 10', [1, 2, 3, 4], 'Đếm và quy đổi thành thạo các số tròn chục từ 10 đến 100.', 'Cần ôn lại cách đọc và viết các số tròn chục (10, 20, ..., 100).'],
+    bar_model: ['Cấu Tạo Số Đến 100 (Chục & Đơn Vị)', [6, 7, 8, 9], 'Phân tích chính xác hàng chục và hàng đơn vị của mọi số có 2 chữ số.', 'Cần chú ý chữ số bên trái là hàng chục, chữ số bên phải là hàng đơn vị.'],
+    interval: ['So Sánh & Sắp Xếp Số Trên Bảng Trăm', [11, 12, 13, 14], 'Tìm nhanh số liền trước, liền sau và so sánh số 2 chữ số vững vàng.', 'Cần so sánh chữ số hàng chục trước khi so sánh hàng đơn vị.'],
+    remainder: ['Đếm Nhảy Cách 2, 5, 10 & Tổng Ôn', [16, 17, 18, 19], 'Đếm nhảy cách 2, 5, 10 đến 100 trôi chảy và chính xác.', 'Cần luyện thêm bước nhảy cách 5 và cách 2 trên Bảng Trăm.'],
+  }),
+  9: makeStagePillarMeta({
+    bar_model: ['Cộng Trừ Nhẩm Số Tròn Chục', [1, 2, 3, 4], 'Cộng trừ nhẩm các số tròn chục trong phạm vi 100 cực nhanh và chính xác.', 'Cần luyện thêm cộng trừ theo số chục (ví dụ 3 chục + 4 chục = 7 chục).'],
+    interval: ['Cộng Số 2 Chữ Số Không Nhớ', [6, 7, 8, 9], 'Cộng thẳng cột chục với chục, đơn vị với đơn vị không nhớ rất chính xác.', 'Cần cộng hàng đơn vị trước rồi cộng hàng chục.'],
+    measurement: ['Trừ Số 2 Chữ Số Không Nhớ', [11, 12, 13, 14], 'Trừ số có 2 chữ số không nhớ thành thạo và cẩn thận.', 'Cần trừ hàng đơn vị trước rồi trừ hàng chục.'],
+    remainder: ['Toán Đố Phạm Vi 100 & Tổng Ôn', [16, 17, 18, 19], 'Vận dụng xuất sắc phép cộng trừ số 2 chữ số vào bài toán thực tế.', 'Cần đọc kỹ đề để xác định đúng phép cộng hay phép trừ phạm vi 100.'],
+  }),
+  10: makeStagePillarMeta({
+    measurement: ['Đọc & Giải Toán Với Biểu Đồ Tranh', [1, 2, 3, 4], 'Đọc nhanh số lượng, tìm nhiều nhất – ít nhất và so sánh cột trên Biểu đồ tranh.', 'Cần đếm cẩn thận từng biểu tượng trên mỗi hàng/cột của Biểu đồ tranh.'],
+    bar_model: ['Nhận Biết Mệnh Giá & Mua Sắm Đơn Giản', [6, 7, 8, 9], 'Tính tổng tiền mua hàng và tiền trả lại trong mua sắm đơn giản rất tốt.', 'Cần cộng đúng giá các món hàng rồi lấy tiền đưa trừ đi để tìm tiền thừa.'],
+    remainder: ['Nhóm Bằng Nhau & Chia Đều Sơ Khai', [11, 12, 13, 14], 'Hiểu tốt bản chất các nhóm bằng nhau và chia đều (tiền đề vững cho Lớp 2).', 'Cần đếm số nhóm và số đồ vật trong mỗi nhóm thật chính xác.'],
+    interval: ['Tổng Kết Lớp 1 — Vui Học Toán Toàn Diện', [16, 17, 18, 19], 'Nắm vững toàn bộ kiến thức cốt lõi Toán Lớp 1, sẵn sàng lên Lớp 2!', 'Cần ôn nhẹ lại các dạng bài tổng hợp về số, cộng trừ và đo lường.'],
+  }),
 };
 
 function fireExamCelebration() {
@@ -729,7 +847,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                       : 'bg-white/10 text-[color:var(--mm-ink-secondary)] hover:bg-white/20'
                   }`}
                 >
-                  Phần B: Tư Duy Olympic ({partBQuestions.length} câu • {partBMax}đ)
+                  {grade === 1 ? 'Phần B: Vận Dụng Thực Tế' : 'Phần B: Tư Duy Olympic'} ({partBQuestions.length} câu • {partBMax}đ)
                 </button>
               )}
               {hasPartC && partCStartIdx !== -1 && (
@@ -824,7 +942,9 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                   {currentQ.part === 'A'
                     ? 'Phần A: Cơ Bản'
                     : currentQ.part === 'B'
-                    ? 'Phần B: Olympic'
+                    ? grade === 1
+                      ? 'Phần B: Vận Dụng'
+                      : 'Phần B: Olympic'
                     : 'Phần C: Nghị Luận'}
                 </span>
                 <span className="text-xs font-black text-[color:var(--mm-amber-text)] tabular-nums">
@@ -833,9 +953,16 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
               </div>
 
               <div className="rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 sm:p-5 mb-6 shadow-[inset_0_2px_16px_rgba(0,0,0,0.5)]">
-                <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed">
-                  {currentQ.prompt}
-                </p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed flex-1">
+                    {currentQ.prompt}
+                  </p>
+                  <QuestionAudioButton
+                    questionId={`exam-${currentQ.id}`}
+                    text={currentQ.prompt}
+                    rate={grade === 1 ? 0.9 : 0.96}
+                  />
+                </div>
               </div>
 
               {currentQ.part === 'C' ? (
@@ -1055,7 +1182,9 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                       </div>
                     </div>
                     <div className="p-4 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-amber-border)_55%,transparent)]">
-                      <div className="text-xs text-[color:var(--mm-amber-text)] font-bold">Olympic</div>
+                      <div className="text-xs text-[color:var(--mm-amber-text)] font-bold">
+                        {grade === 1 ? 'Vận dụng' : 'Olympic'}
+                      </div>
                       <div className="text-2xl font-extrabold font-display text-[color:var(--mm-ink-primary)] mt-1 tabular-nums">
                         {olympiadScore}
                         <span className="text-xs font-sans text-[color:var(--mm-ink-muted)]">/{partBMax}</span>
@@ -1083,9 +1212,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {(grade === 1
-                    ? monthNumber === 2
-                      ? (['bar_model', 'measurement', 'remainder', 'interval'] as InMonthSkillDomain[])
-                      : (['measurement', 'bar_model', 'remainder', 'interval'] as InMonthSkillDomain[])
+                    ? GRADE1_STAGE_DOMAIN_ORDERS[monthNumber] || GRADE1_STAGE_DOMAIN_ORDERS[1]
                     : monthNumber === 12
                     ? (['interval', 'bar_model', 'remainder', 'measurement'] as InMonthSkillDomain[])
                     : monthNumber === 1
@@ -1094,9 +1221,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                   ).map((pillarKey) => {
                     const meta = (
                       grade === 1
-                        ? monthNumber === 2
-                          ? GRADE1_STAGE2_PILLAR_META
-                          : GRADE1_STAGE1_PILLAR_META
+                        ? GRADE1_STAGE_PILLAR_META_MAP[monthNumber] || GRADE1_STAGE1_PILLAR_META
                         : monthNumber === 12
                         ? DECEMBER_PILLAR_META
                         : monthNumber === 1
@@ -1201,7 +1326,9 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                           {q.part === 'A'
                             ? 'Phần A - Cơ Bản'
                             : q.part === 'B'
-                            ? 'Phần B - Olympic'
+                            ? grade === 1
+                              ? 'Phần B - Vận Dụng'
+                              : 'Phần B - Olympic'
                             : 'Phần C - Nghị Luận'}
                           )
                         </span>
