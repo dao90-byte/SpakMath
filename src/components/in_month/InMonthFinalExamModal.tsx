@@ -50,7 +50,7 @@ export interface InMonthExamSavedResult {
 }
 
 interface InMonthFinalExamModalProps {
-  grade?: 1 | 3;
+  grade?: 1 | 2 | 3;
   monthNumber: number;
   unitLabel?: 'Ngày' | 'Buổi';
   finalExam: InMonthFinalExam;
@@ -381,6 +381,39 @@ const GRADE1_STAGE_PILLAR_META_MAP: Record<number, Record<InMonthSkillDomain, Pi
   }),
 };
 
+const GRADE2_STAGE_DOMAIN_ORDERS: Record<number, InMonthSkillDomain[]> = {
+  1: ['measurement', 'bar_model', 'remainder', 'interval'],
+};
+
+const GRADE2_STAGE_PILLAR_META_MAP: Record<number, Record<InMonthSkillDomain, PillarMetaEntry>> = {
+  1: makeStagePillarMeta({
+    measurement: [
+      'Số Phạm Vi 100 & Thành Phần Phép Tính',
+      [1, 2, 3, 4],
+      'Nắm vững cấu tạo chục – đơn vị, so sánh số có 2 chữ số, trục số và phân biệt rõ số hạng – tổng, số bị trừ – số trừ – hiệu.',
+      'Cần ôn lại cách đọc hàng chục – hàng đơn vị và tên gọi các thành phần trong phép cộng, phép trừ.',
+    ],
+    bar_model: [
+      'Phép Cộng Có Nhớ Qua 10 & Trong Phạm Vi 100',
+      [6, 7, 8, 9],
+      'Thành thạo kỹ thuật cộng qua 10 (Make 10) và đặt tính cộng có nhớ số có 2 chữ số cực kỳ chính xác.',
+      'Cần chú ý nhớ 1 sang hàng chục khi tổng hàng đơn vị từ 10 trở lên.',
+    ],
+    remainder: [
+      'Phép Trừ Có Nhớ Qua 10 & Trong Phạm Vi 100',
+      [11, 12, 13, 14],
+      'Thực hiện mượt mà phép trừ qua 10 và trừ có nhớ số có 2 chữ số, kể cả trừ từ số tròn chục và từ 100.',
+      'Cần chú ý mượn 1 chục khi chữ số hàng đơn vị của số bị trừ bé hơn số trừ và nhớ trả lại 1 ở hàng chục.',
+    ],
+    interval: [
+      'Toán Lời Văn Nhiều–Ít Hơn, Tìm x & Toán Đố 2 Bước',
+      [16, 17, 18, 19],
+      'Giải xuất sắc bài toán nhiều hơn – ít hơn, tìm thành phần chưa biết và lập kế hoạch giải toán đố 2 bước phạm vi 100.',
+      'Cần đọc kỹ đề và vẽ Sơ đồ thanh để xác định đúng phép tính cho từng bước.',
+    ],
+  }),
+};
+
 function fireExamCelebration() {
   const cosmicColors = ['#FBBF24', '#EC4899', '#22D3EE', '#34D399', '#A855F7', '#FFFFFF'];
   confetti({
@@ -660,13 +693,13 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
     reasoningTexts
   );
 
+  const isYoungGrade = grade === 1 || grade === 2;
   const getRankBadge = (score: number) => {
     if (score >= 90)
       return {
-        rank:
-          grade === 1
-            ? 'Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Nắm vững toàn diện Toán Lớp 1)'
-            : 'Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Đạt chuẩn Olympic Singapore)',
+        rank: isYoungGrade
+          ? `Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Nắm vững toàn diện Toán Lớp ${grade})`
+          : 'Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Đạt chuẩn Olympic Singapore)',
         badgeColor: 'from-amber-400 to-orange-500 text-slate-950',
       };
     if (score >= 75)
@@ -850,7 +883,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                       : 'bg-white/10 text-[color:var(--mm-ink-secondary)] hover:bg-white/20'
                   }`}
                 >
-                  {grade === 1 ? 'Phần B: Vận Dụng Thực Tế' : 'Phần B: Tư Duy Olympic'} ({partBQuestions.length} câu • {partBMax}đ)
+                  {isYoungGrade ? 'Phần B: Vận Dụng Thực Tế' : 'Phần B: Tư Duy Olympic'} ({partBQuestions.length} câu • {partBMax}đ)
                 </button>
               )}
               {hasPartC && partCStartIdx !== -1 && (
@@ -923,7 +956,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
           {/* Two-Zone Exam Question Sandbox */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-7">
-              <InMonthVisualModels model={currentQ.visualModel} isAnswered={false} minimal={grade === 1} />
+              <InMonthVisualModels model={currentQ.visualModel} isAnswered={false} minimal={isYoungGrade} />
             </div>
 
             <div className="lg:col-span-5 relative overflow-hidden mm-surface-card backdrop-blur-2xl rounded-3xl p-6 sm:p-7 shadow-[0_32px_84px_rgba(3,7,24,0.9),0_0_46px_rgba(34,211,238,0.16),inset_0_1px_0_rgba(255,255,255,0.16)] border">
@@ -945,7 +978,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                   {currentQ.part === 'A'
                     ? 'Phần A: Cơ Bản'
                     : currentQ.part === 'B'
-                    ? grade === 1
+                    ? isYoungGrade
                       ? 'Phần B: Vận Dụng'
                       : 'Phần B: Olympic'
                     : 'Phần C: Nghị Luận'}
@@ -956,7 +989,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
               </div>
 
               <div className="rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 sm:p-5 mb-6 shadow-[inset_0_2px_16px_rgba(0,0,0,0.5)]">
-                {grade === 1 ? (
+                {isYoungGrade ? (
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed flex-1">
                       {currentQ.prompt}
@@ -1048,7 +1081,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                     />
                   </div>
                 </div>
-              ) : grade === 1 && currentQ.options && currentQ.options.length > 0 ? (
+              ) : isYoungGrade && currentQ.options && currentQ.options.length > 0 ? (
                 /* LỚP 1: 4 NÚT CHỌN ĐÁP ÁN 1 CHẠM */
                 <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {currentQ.options.map((opt) => {
@@ -1213,7 +1246,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                     </div>
                     <div className="p-4 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-amber-border)_55%,transparent)]">
                       <div className="text-xs text-[color:var(--mm-amber-text)] font-bold">
-                        {grade === 1 ? 'Vận dụng' : 'Olympic'}
+                        {isYoungGrade ? 'Vận dụng' : 'Olympic'}
                       </div>
                       <div className="text-2xl font-extrabold font-display text-[color:var(--mm-ink-primary)] mt-1 tabular-nums">
                         {olympiadScore}
@@ -1243,6 +1276,8 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {(grade === 1
                     ? GRADE1_STAGE_DOMAIN_ORDERS[monthNumber] || GRADE1_STAGE_DOMAIN_ORDERS[1]
+                    : grade === 2
+                    ? GRADE2_STAGE_DOMAIN_ORDERS[monthNumber] || GRADE2_STAGE_DOMAIN_ORDERS[1]
                     : monthNumber === 12
                     ? (['interval', 'bar_model', 'remainder', 'measurement'] as InMonthSkillDomain[])
                     : monthNumber === 1
@@ -1252,6 +1287,8 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                     const meta = (
                       grade === 1
                         ? GRADE1_STAGE_PILLAR_META_MAP[monthNumber] || GRADE1_STAGE1_PILLAR_META
+                        : grade === 2
+                        ? GRADE2_STAGE_PILLAR_META_MAP[monthNumber] || GRADE2_STAGE_PILLAR_META_MAP[1]
                         : monthNumber === 12
                         ? DECEMBER_PILLAR_META
                         : monthNumber === 1
@@ -1356,7 +1393,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                           {q.part === 'A'
                             ? 'Phần A - Cơ Bản'
                             : q.part === 'B'
-                            ? grade === 1
+                            ? isYoungGrade
                               ? 'Phần B - Vận Dụng'
                               : 'Phần B - Olympic'
                             : 'Phần C - Nghị Luận'}
@@ -1377,7 +1414,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                           )}
                         </div>
                       </div>
-                      {grade === 1 ? (
+                      {isYoungGrade ? (
                         <div className="flex items-start justify-between gap-3 mb-2">
                           <p className="text-sm font-bold text-[color:var(--mm-ink-primary)] flex-1">{q.prompt}</p>
                           <QuestionAudioButton

@@ -5,6 +5,7 @@ import {
   getMonthStorageKeys,
 } from '../../data/inMonthGrade3Catalog';
 import { GRADE_1_IN_MONTH_PROGRAMS } from '../../data/inMonthGrade1Catalog';
+import { GRADE_2_IN_MONTH_PROGRAMS } from '../../data/inMonthGrade2Catalog';
 import { InMonthDayProgress } from './InMonthCalendarHub';
 import { InMonthExamSavedResult } from './InMonthFinalExamModal';
 import {
@@ -18,8 +19,8 @@ import {
 } from 'lucide-react';
 
 interface InMonthGradeHubProps {
-  activeGrade?: 1 | 3;
-  onSelectGrade?: (grade: 1 | 3) => void;
+  activeGrade?: 1 | 2 | 3;
+  onSelectGrade?: (grade: 1 | 2 | 3) => void;
   onSelectMonth: (monthProgram: InMonthMonthProgram) => void;
   onQuickStartDay: (monthProgram: InMonthMonthProgram, dayNumber: number) => void;
 }
@@ -74,8 +75,13 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
   onQuickStartDay,
 }) => {
   const [semesterFilter, setSemesterFilter] = useState<'all' | 1 | 2>('all');
-  const isGrade1 = activeGrade === 1;
-  const programs = isGrade1 ? GRADE_1_IN_MONTH_PROGRAMS : GRADE_3_IN_MONTH_PROGRAMS;
+  const isGrade1 = activeGrade === 1 || activeGrade === 2;
+  const programs =
+    activeGrade === 1
+      ? GRADE_1_IN_MONTH_PROGRAMS
+      : activeGrade === 2
+      ? GRADE_2_IN_MONTH_PROGRAMS
+      : GRADE_3_IN_MONTH_PROGRAMS;
   const totalProgramsCount = programs.length;
 
   const monthSummaries = programs.map((prog) => ({
@@ -154,7 +160,7 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
               aria-label="Chọn khối lớp"
               className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.06] border border-cyan-300/35"
             >
-              {([1, 3] as const).map((gVal) => {
+              {([1, 2, 3] as const).map((gVal) => {
                 const isActive = activeGrade === gVal;
                 return (
                   <button
@@ -440,7 +446,7 @@ export const InMonthGradeHub: React.FC<InMonthGradeHubProps> = ({
                   : 'bg-indigo-950/60 text-cyan-50 hover:text-white hover:bg-gradient-to-r hover:from-cyan-400/20 hover:to-fuchsia-400/20 border border-indigo-300/25 hover:border-cyan-300/65 font-bold'
               }`}
             >
-              {isGrade1 ? 'Tất cả 10 chặng' : 'Tất cả 12 tháng'}
+              {isGrade1 ? `Tất cả ${totalProgramsCount} chặng` : 'Tất cả 12 tháng'}
             </button>
             <button
               type="button"

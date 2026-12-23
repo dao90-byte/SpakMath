@@ -28,6 +28,7 @@ import {
   getMonthStorageKeys,
 } from './data/inMonthGrade3Catalog';
 import { GRADE_1_IN_MONTH_PROGRAMS } from './data/inMonthGrade1Catalog';
+import { GRADE_2_IN_MONTH_PROGRAMS } from './data/inMonthGrade2Catalog';
 import { InMonthGradeHub } from './components/in_month/InMonthGradeHub';
 import {
   InMonthCalendarHub,
@@ -46,6 +47,7 @@ import {
 
 const ALL_IN_MONTH_PROGRAMS: InMonthMonthProgram[] = [
   ...GRADE_1_IN_MONTH_PROGRAMS,
+  ...GRADE_2_IN_MONTH_PROGRAMS,
   ...GRADE_3_IN_MONTH_PROGRAMS,
 ];
 
@@ -85,15 +87,17 @@ export default function App() {
     }
   });
 
-  // IN MONTH multi-grade (Lớp 1 & Lớp 3) hierarchy state
+  // IN MONTH multi-grade (Lớp 1, Lớp 2 & Lớp 3) hierarchy state
   const ACTIVE_GRADE_STORAGE_KEY = 'spark_math_inmonth_active_grade';
   const ACTIVE_MONTH_STORAGE_KEY = 'spark_math_inmonth_active_month_number';
   const ACTIVE_GRADE1_STAGE_STORAGE_KEY = 'spark_math_inmonth_g1_active_stage_number';
+  const ACTIVE_GRADE2_STAGE_STORAGE_KEY = 'spark_math_inmonth_g2_active_stage_number';
 
-  const [activeInMonthGrade, setActiveInMonthGrade] = useState<1 | 3>(() => {
+  const [activeInMonthGrade, setActiveInMonthGrade] = useState<1 | 2 | 3>(() => {
     try {
       const saved = localStorage.getItem(ACTIVE_GRADE_STORAGE_KEY);
       if (saved === '1') return 1;
+      if (saved === '2') return 2;
       if (saved === '3') return 3;
     } catch {
       // Ignore storage errors
@@ -101,9 +105,19 @@ export default function App() {
     return 3;
   });
 
-  const resolveInitialActiveMonthNumber = (grade: 1 | 3): number => {
-    const programs = grade === 1 ? GRADE_1_IN_MONTH_PROGRAMS : GRADE_3_IN_MONTH_PROGRAMS;
-    const storageKey = grade === 1 ? ACTIVE_GRADE1_STAGE_STORAGE_KEY : ACTIVE_MONTH_STORAGE_KEY;
+  const resolveInitialActiveMonthNumber = (grade: 1 | 2 | 3): number => {
+    const programs =
+      grade === 1
+        ? GRADE_1_IN_MONTH_PROGRAMS
+        : grade === 2
+        ? GRADE_2_IN_MONTH_PROGRAMS
+        : GRADE_3_IN_MONTH_PROGRAMS;
+    const storageKey =
+      grade === 1
+        ? ACTIVE_GRADE1_STAGE_STORAGE_KEY
+        : grade === 2
+        ? ACTIVE_GRADE2_STAGE_STORAGE_KEY
+        : ACTIVE_MONTH_STORAGE_KEY;
     try {
       const saved = localStorage.getItem(storageKey);
       if (saved) {
@@ -133,7 +147,7 @@ export default function App() {
     } catch {
       // Ignore storage errors
     }
-    return grade === 1 ? 1 : 11; // Default: Chặng 1 (Lớp 1) / Tháng 11 (Lớp 3)
+    return grade === 3 ? 11 : 1; // Default: Chặng 1 (Lớp 1 & 2) / Tháng 11 (Lớp 3)
   };
 
   const [lastActiveMonthNumber, setLastActiveMonthNumber] = useState<number>(() =>
@@ -240,25 +254,34 @@ export default function App() {
   };
 
   const activeGradePrograms =
-    activeInMonthGrade === 1 ? GRADE_1_IN_MONTH_PROGRAMS : GRADE_3_IN_MONTH_PROGRAMS;
+    activeInMonthGrade === 1
+      ? GRADE_1_IN_MONTH_PROGRAMS
+      : activeInMonthGrade === 2
+      ? GRADE_2_IN_MONTH_PROGRAMS
+      : GRADE_3_IN_MONTH_PROGRAMS;
 
   const activeMonthProgram: InMonthMonthProgram | null =
     selectedInMonthNumber !== null
       ? activeGradePrograms.find((m) => m.monthNumber === selectedInMonthNumber) || null
       : null;
 
-  const setActiveMonthAndPersist = (monthNumber: number, grade: 1 | 3 = activeInMonthGrade) => {
+  const setActiveMonthAndPersist = (monthNumber: number, grade: 1 | 2 | 3 = activeInMonthGrade) => {
     setLastActiveMonthNumber(monthNumber);
     setSelectedInMonthNumber(monthNumber);
     try {
-      const storageKey = grade === 1 ? ACTIVE_GRADE1_STAGE_STORAGE_KEY : ACTIVE_MONTH_STORAGE_KEY;
+      const storageKey =
+        grade === 1
+          ? ACTIVE_GRADE1_STAGE_STORAGE_KEY
+          : grade === 2
+          ? ACTIVE_GRADE2_STAGE_STORAGE_KEY
+          : ACTIVE_MONTH_STORAGE_KEY;
       localStorage.setItem(storageKey, String(monthNumber));
     } catch {
       // Ignore storage errors
     }
   };
 
-  const handleSwitchInMonthGrade = (nextGrade: 1 | 3, openHub = false) => {
+  const handleSwitchInMonthGrade = (nextGrade: 1 | 2 | 3, openHub = false) => {
     setActiveInMonthGrade(nextGrade);
     try {
       localStorage.setItem(ACTIVE_GRADE_STORAGE_KEY, String(nextGrade));

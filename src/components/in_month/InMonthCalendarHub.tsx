@@ -43,13 +43,13 @@ interface InMonthCalendarHubProps {
   onOpenWeeklyTest?: (weeklyTest: InMonthWeeklyTest) => void;
   onBackToGrade: () => void;
   onSwitchMonth?: (monthProgram: InMonthMonthProgram) => void;
-  onSwitchGrade?: (grade: 1 | 3) => void;
+  onSwitchGrade?: (grade: 1 | 2 | 3) => void;
 }
 
 function getSavedDaySolvedCount(
   monthNumber: number,
   dayNumber: number,
-  grade: 1 | 3 = 3
+  grade: 1 | 2 | 3 = 3
 ): number {
   try {
     const raw = localStorage.getItem(
@@ -101,7 +101,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
   const examPartCCount = examQuestions.filter((q) => q.part === 'C').length;
   const examDurationText =
     monthProgram.finalExam.durationRangeLabel || `${monthProgram.finalExam.durationMinutes} phút`;
-  const examSummaryBadge = monthProgram.grade === 1
+  const examSummaryBadge = monthProgram.grade === 1 || monthProgram.grade === 2
     ? `${examPartACount} Cơ bản · ${examPartBCount} Vận dụng · ${examDurationText}`
     : examPartCCount > 0
     ? `${examPartACount} Cơ bản · ${examPartBCount} Olympic · ${examPartCCount} Nghị luận · ${examDurationText}`
@@ -155,7 +155,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
     selectedWeek === 'all'
       ? monthProgram.days
       : monthProgram.days.filter((d) => d.weekNumber === selectedWeek);
-  const isGrade1 = monthProgram.grade === 1;
+  const isGrade1 = monthProgram.grade === 1 || monthProgram.grade === 2;
 
   return (
     <div className="min-h-screen mm-cosmic-canvas pb-20 relative overflow-hidden">
@@ -202,7 +202,7 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                 aria-label="Chuyển nhanh khối lớp"
                 className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.06] border border-cyan-300/35"
               >
-                {([1, 3] as const).map((gVal) => {
+                {([1, 2, 3] as const).map((gVal) => {
                   const isActive = monthProgram.grade === gVal;
                   return (
                     <button

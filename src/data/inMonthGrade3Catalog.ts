@@ -34,8 +34,8 @@ export interface InMonthWeekMeta {
 
 export interface InMonthMonthProgram {
   id: string;
-  grade: 1 | 3;
-  monthNumber: number; // Grade 3: 1..12 (Academic order); Grade 1: 1..10 (Chặng 1..10)
+  grade: 1 | 2 | 3;
+  monthNumber: number; // Grade 3: 1..12 (Academic order); Grade 1 & 2: 1..10 (Chặng 1..10)
   semester: 1 | 2;
   programKind?: 'month' | 'stage'; // 'stage' cho lộ trình 10 chặng Lớp 1, mặc định 'month' cho Lớp 3
   isFeatured?: boolean; // Đánh dấu chặng/tháng đã thiết kế chi tiết chuẩn CPA
@@ -1204,7 +1204,7 @@ export const GRADE_3_IN_MONTH_PROGRAMS: InMonthMonthProgram[] = [
   ...MONTH_BLUEPRINTS.slice(5).map(buildMonthProgram),
 ];
 
-export function getMonthStorageKeys(monthNumber: number, grade: 1 | 3 = 3) {
+export function getMonthStorageKeys(monthNumber: number, grade: 1 | 2 | 3 = 3) {
   if (grade === 1) {
     return {
       completedDaysKey: `spark_math_inmonth_g1_s${monthNumber}_completed_days`,
@@ -1213,6 +1213,16 @@ export function getMonthStorageKeys(monthNumber: number, grade: 1 | 3 = 3) {
       weeklyTestsResultKey: `spark_math_inmonth_g1_s${monthNumber}_weekly_tests`,
       weeklyTestDraftKey: (weekNumber: number) => `spark_math_inmonth_g1_s${monthNumber}_weekly_draft_w${weekNumber}`,
       dayProgressKey: (day: number) => `spark_math_inmonth_g1_s${monthNumber}_day_progress_${day}`,
+    };
+  }
+  if (grade === 2) {
+    return {
+      completedDaysKey: `spark_math_inmonth_g2_s${monthNumber}_completed_days`,
+      examResultKey: `spark_math_inmonth_g2_s${monthNumber}_exam_result`,
+      examDraftKey: `spark_math_inmonth_g2_s${monthNumber}_exam_draft`,
+      weeklyTestsResultKey: `spark_math_inmonth_g2_s${monthNumber}_weekly_tests`,
+      weeklyTestDraftKey: (weekNumber: number) => `spark_math_inmonth_g2_s${monthNumber}_weekly_draft_w${weekNumber}`,
+      dayProgressKey: (day: number) => `spark_math_inmonth_g2_s${monthNumber}_day_progress_${day}`,
     };
   }
   if (monthNumber === 11) {

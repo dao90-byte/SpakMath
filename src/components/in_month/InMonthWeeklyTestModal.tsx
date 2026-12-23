@@ -36,7 +36,7 @@ import {
 } from 'lucide-react';
 
 interface InMonthWeeklyTestModalProps {
-  grade?: 1 | 3;
+  grade?: 1 | 2 | 3;
   monthNumber: number;
   unitLabel?: 'Ngày' | 'Buổi';
   weeklyTest: InMonthWeeklyTest;
@@ -60,7 +60,7 @@ function loadWeeklyDraft(
   weekNumber: number,
   totalQuestions: number,
   defaultSeconds: number,
-  grade: 1 | 3 = 3
+  grade: 1 | 2 | 3 = 3
 ): SavedWeeklyDraftState | null {
   try {
     const raw = localStorage.getItem(
@@ -94,6 +94,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
   onOpenFinalExam,
   onOpenScratchpad,
 }) => {
+  const isYoungGrade = grade === 1 || grade === 2;
   const questions = weeklyTest.questions;
   const calcEntries = questions
     .map((q, idx) => ({ q, idx }))
@@ -630,7 +631,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: CPA Visual Model & Explanation (when submitted) */}
           <div className="lg:col-span-6 space-y-4">
-            <InMonthVisualModels model={currentQ.visualModel} isAnswered={isSubmitted} minimal={grade === 1} />
+            <InMonthVisualModels model={currentQ.visualModel} isAnswered={isSubmitted} minimal={isYoungGrade} />
 
             {isSubmitted && (
               <div className="rounded-3xl mm-surface-card border border-[color:var(--mm-emerald-border)] p-5 space-y-3 shadow-[0_16px_40px_rgba(3,7,24,0.75)]">
@@ -643,7 +644,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
                     <span className="text-xs font-bold text-[color:var(--mm-cyan-text)]">
                       Đáp án đúng: <strong className="text-[color:var(--mm-amber-text)]">{currentQ.correctAnswer}</strong>
                     </span>
-                    {grade === 1 && (
+                    {isYoungGrade && (
                       <QuestionAudioButton
                         questionId={`weekly-exp-${currentQ.id}`}
                         text={currentQ.explanation}
@@ -689,7 +690,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
                     <>
                       <Calculator className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
                       <span>
-                        {grade === 1
+                        {isYoungGrade
                           ? `Câu Hỏi Thực Hành (${currentQ.points} điểm)`
                           : `Phần I · Tính Toán (${currentQ.points} điểm)`}
                       </span>
@@ -709,7 +710,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
 
             {/* Prompt Box */}
             <div className="rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] p-4 sm:p-5 shadow-inner">
-              {grade === 1 ? (
+              {isYoungGrade ? (
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-base sm:text-lg font-extrabold text-[color:var(--mm-ink-primary)] leading-relaxed flex-1">
                     {currentQ.prompt}
@@ -728,7 +729,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
             </div>
 
             {currentQ.section === 'calculation' ? (
-              grade === 1 && currentQ.options && currentQ.options.length > 0 ? (
+              isYoungGrade && currentQ.options && currentQ.options.length > 0 ? (
                 /* LỚP 1: 4 NÚT CHỌN ĐÁP ÁN 1 CHẠM PHÙ HỢP ĐỘ TUỔI */
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {currentQ.options.map((opt) => {

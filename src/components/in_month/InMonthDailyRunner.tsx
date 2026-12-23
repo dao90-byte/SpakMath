@@ -38,7 +38,7 @@ import {
 } from '../../data/inMonthWeeklyTestsData';
 
 interface InMonthDailyRunnerProps {
-  grade?: 1 | 3;
+  grade?: 1 | 2 | 3;
   monthNumber: number;
   monthLabel: string;
   totalDays?: number;
@@ -64,14 +64,14 @@ interface SavedDayState {
   elapsedSeconds: number;
 }
 
-const getStorageKey = (monthNumber: number, dayNumber: number, grade: 1 | 3 = 3) =>
+const getStorageKey = (monthNumber: number, dayNumber: number, grade: 1 | 2 | 3 = 3) =>
   getMonthStorageKeys(monthNumber, grade).dayProgressKey(dayNumber);
 
 function loadSavedDayState(
   monthNumber: number,
   dayNumber: number,
   totalQuestions: number,
-  grade: 1 | 3 = 3
+  grade: 1 | 2 | 3 = 3
 ): SavedDayState {
   try {
     const raw = localStorage.getItem(getStorageKey(monthNumber, dayNumber, grade));
@@ -358,7 +358,7 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
     }
   };
 
-  const isGrade1 = grade === 1;
+  const isGrade1 = grade === 1 || grade === 2;
 
   return (
     <div className="min-h-screen mm-cosmic-canvas pb-16 relative overflow-hidden">
