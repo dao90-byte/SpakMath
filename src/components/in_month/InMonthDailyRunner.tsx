@@ -641,11 +641,20 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 inset-x-5 h-[2.5px] rounded-full bg-gradient-to-r from-[color:var(--mm-amber-brightFill)] to-[color:var(--mm-violet-accent)] shadow-[0_0_14px_rgba(251,191,36,0.7)]"
               />
-              <div className="flex items-center gap-2 mb-2">
-                <Lightbulb className="w-5 h-5 text-[color:var(--mm-amber-accent)] drop-shadow-[0_0_10px_rgba(251,191,36,0.85)]" aria-hidden="true" />
-                <span className="text-sm font-extrabold font-display text-[color:var(--mm-amber-text)] uppercase tracking-wider">
-                  Gợi ý
-                </span>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-2">
+                  <Lightbulb className="w-5 h-5 text-[color:var(--mm-amber-accent)] drop-shadow-[0_0_10px_rgba(251,191,36,0.85)]" aria-hidden="true" />
+                  <span className="text-sm font-extrabold font-display text-[color:var(--mm-amber-text)] uppercase tracking-wider">
+                    Gợi ý
+                  </span>
+                </div>
+                {isGrade1 && (
+                  <QuestionAudioButton
+                    questionId={`daily-hint-${currentQ.id}`}
+                    text={currentQ.hint}
+                    rate={0.9}
+                  />
+                )}
               </div>
               <p className="text-sm text-[color:var(--mm-ink-primary)] leading-relaxed bg-[color:var(--mm-surface-inset)] p-4 rounded-2xl border border-[color:color-mix(in_oklch,var(--mm-amber-border)_55%,transparent)]">
                 {currentQ.hint}
@@ -948,7 +957,13 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
                     </div>
                     <p className="text-xs text-indigo-100 leading-relaxed">
                       Em đã hoàn thành {unitLower} học cuối của <strong>{dayPlan.weekTitle}</strong>! Hãy thực hiện Bài Kiểm Tra 15 Phút gồm{' '}
-                      <strong>{wtCalcQs.length} câu Tính Toán ({wtCalcMax}đ)</strong> và <strong>{wtReasonQs.length} câu Nghị Luận Tư Duy ({wtReasonMax}đ)</strong>{' '}
+                      {wtReasonQs.length > 0 ? (
+                        <>
+                          <strong>{wtCalcQs.length} câu Tính Toán ({wtCalcMax}đ)</strong> và <strong>{wtReasonQs.length} câu Nghị Luận Tư Duy ({wtReasonMax}đ)</strong>{' '}
+                        </>
+                      ) : (
+                        <strong>{wtCalcQs.length} câu Thực Hành ({wtCalcMax}đ)</strong>
+                      )}{' '}
                       {weeklyTestForThisDay.unlocksDayNumber
                         ? 'để mở khóa các bài học của tuần kế tiếp.'
                         : `để hoàn tất ${totalWeeks} tuần học và bước vào Kỳ Thi Cuối ${monthLabel}.`}
@@ -956,12 +971,16 @@ export const InMonthDailyRunner: React.FC<InMonthDailyRunnerProps> = ({
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-cyan-200">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-300/40">
                         <Calculator className="w-3.5 h-3.5 text-cyan-300" aria-hidden="true" />
-                        {wtCalcQs.length} câu Tính toán ({wtCalcMax}đ)
+                        {wtReasonQs.length > 0
+                          ? `${wtCalcQs.length} câu Tính toán (${wtCalcMax}đ)`
+                          : `${wtCalcQs.length} câu Thực hành (${wtCalcMax}đ)`}
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-fuchsia-500/20 border border-fuchsia-300/40">
-                        <MessageSquareQuote className="w-3.5 h-3.5 text-fuchsia-300" aria-hidden="true" />
-                        {wtReasonQs.length} câu Nghị luận ({wtReasonMax}đ)
-                      </span>
+                      {wtReasonQs.length > 0 && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-fuchsia-500/20 border border-fuchsia-300/40">
+                          <MessageSquareQuote className="w-3.5 h-3.5 text-fuchsia-300" aria-hidden="true" />
+                          {wtReasonQs.length} câu Nghị luận ({wtReasonMax}đ)
+                        </span>
+                      )}
                     </div>
                   </div>
                 );

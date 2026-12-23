@@ -16,9 +16,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 7 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: ĐO LƯỜNG ĐỘ DÀI, KHỐI LƯỢNG & XEM ĐỒNG HỒ
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 7 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 7.
 // ============================================================================
 
@@ -104,14 +104,14 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — So Sánh & Đo Độ Dài (cm)',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s7-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2],
         prompt: 'Bút chì đặt từ vạch 0 đến vạch 12 trên thước kẻ cm. Hỏi chiếc bút chì dài bao nhiêu cm?',
@@ -153,7 +153,7 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s7-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [3],
         prompt: 'Bé nối sợi dây đỏ dài 7 cm với sợi dây xanh dài 8 cm. Hỏi sợi dây mới dài bao nhiêu cm?',
@@ -195,7 +195,7 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s7-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [4],
         prompt: 'Băng giấy dài 16 cm. Bé cắt đi 7 cm để làm ngôi sao. Hỏi băng giấy còn lại dài bao nhiêu cm?',
@@ -236,23 +236,14 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s7-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [2, 4],
-        prompt: 'Bé đặt cục tẩy từ vạch 2 đến vạch 7 trên thước cm rồi nói: "Cục tẩy dài 7 cm". Bé nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì đặt từ vạch 2 đến vạch 7 nên cục tẩy dài 7 − 2 = 5 cm',
-          'Đúng, vì đầu cục tẩy chạm đúng vạch số 7',
-          'Sai, vì cục tẩy phải dài 9 cm',
-          'Đúng, vì vạch cuối luôn là độ dài của vật',
-        ],
-        correctAnswer: 'Sai, vì đặt từ vạch 2 đến vạch 7 nên cục tẩy dài 7 − 2 = 5 cm',
-        explanation: 'Vì đầu cục tẩy đặt ở vạch 2 (không phải vạch 0), nên độ dài thực là 7 − 2 = 5 cm.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé nói sai và cục tẩy dài đúng bao nhiêu cm?',
-        reasoningPlaceholder: 'Ví dụ: Bé nói sai vì đặt từ vạch 2 đến vạch 7 nên dài 7 - 2 = ... cm.',
-        reasoningKeywords: ['sai', '5', '7', '2'],
-        reasoningSampleAnswer: 'Bé nói sai vì cục tẩy đặt từ vạch 2 đến vạch 7 nên dài 7 - 2 = 5 cm.',
+        prompt: 'Bé đặt cục tẩy từ vạch 2 cm đến vạch 7 cm trên thước kẻ. Hỏi cục tẩy dài bao nhiêu xăng-ti-mét?',
+        options: ['4 cm', '5 cm', '6 cm', '7 cm'],
+        correctAnswer: '5 cm',
+        explanation: 'Cục tẩy đặt từ vạch 2 đến vạch 7 nên dài 7 − 2 = 5 cm.',
         visualModel: barModel(
           'Kiểm tra độ dài từ vạch 2 đến vạch 7',
           {
@@ -299,14 +290,14 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Cân Thăng Bằng & Ki-lô-gam (kg)',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s7-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [6, 7],
         prompt: 'Quả dưa hấu thăng bằng với 1 quả cân 5 kg và 1 quả cân 3 kg. Hỏi quả dưa hấu nặng bao nhiêu kg?',
@@ -348,7 +339,7 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s7-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [8],
         prompt: 'Bao gạo nặng 15 kg, bao khoai nặng 9 kg. Hỏi bao gạo nặng hơn bao khoai bao nhiêu kg?',
@@ -390,7 +381,7 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s7-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [9],
         prompt: 'Đĩa cân trái có túi cam 12 kg. Đĩa phải mới có quả cân 7 kg. Cần đặt thêm mấy kg vào đĩa phải để cân thăng bằng?',
@@ -431,23 +422,14 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s7-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [6, 8],
-        prompt: 'Trên cân thăng bằng, 1 quả xoài nặng bằng 6 khối gỗ, 1 quả táo nặng bằng 4 khối gỗ. Bé Bin nói: "Quả táo nặng hơn quả xoài". Bé Bin nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 6 khối gỗ lớn hơn 4 khối gỗ nên quả xoài nặng hơn quả táo 2 khối gỗ',
-          'Đúng, vì quả táo luôn nặng hơn quả xoài',
-          'Sai, vì hai quả nặng bằng nhau',
-          'Đúng, vì 4 lớn hơn 6',
-        ],
-        correctAnswer: 'Sai, vì 6 khối gỗ lớn hơn 4 khối gỗ nên quả xoài nặng hơn quả táo 2 khối gỗ',
-        explanation: 'Quả xoài nặng 6 khối gỗ, quả táo nặng 4 khối gỗ. Vì 6 > 4 nên quả xoài nặng hơn quả táo 6 − 4 = 2 khối gỗ.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bin nói sai và quả nào nặng hơn mấy khối gỗ?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bin nói sai vì quả xoài nặng 6 khối gỗ, quả táo 4 khối gỗ nên xoài nặng hơn 2 khối gỗ.',
-        reasoningKeywords: ['sai', 'xoài', '6', '4'],
-        reasoningSampleAnswer: 'Bé Bin nói sai vì quả xoài nặng 6 khối gỗ còn quả táo nặng 4 khối gỗ nên quả xoài nặng hơn 2 khối gỗ.',
+        prompt: 'Trên cân thăng bằng, 1 quả xoài nặng bằng 6 khối gỗ, 1 quả táo nặng bằng 4 khối gỗ. Hỏi quả xoài nặng hơn quả táo bao nhiêu khối gỗ?',
+        options: ['1 khối gỗ', '2 khối gỗ', '3 khối gỗ', '4 khối gỗ'],
+        correctAnswer: '2 khối gỗ',
+        explanation: 'Quả xoài nặng hơn quả táo: 6 − 4 = 2 khối gỗ.',
         visualModel: barModel(
           'So sánh quả xoài (6) và quả táo (4)',
           {
@@ -494,14 +476,14 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Xem Đồng Hồ & Tính Khoảng Thời Gian',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s7-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [11, 12],
         prompt: 'Trên đồng hồ, kim dài chỉ số 6, kim ngắn nằm giữa số 7 và số 8. Hỏi đồng hồ đang chỉ mấy giờ rưỡi?',
@@ -543,7 +525,7 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s7-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [13],
         prompt: 'Bé bắt đầu học lúc 8 giờ sáng và học trong 2 giờ. Hỏi bé học xong lúc mấy giờ?',
@@ -583,7 +565,7 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s7-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [14],
         prompt: 'Bé đi công viên từ 3 giờ chiều đến 6 giờ chiều. Hỏi bé ở công viên mấy giờ?',
@@ -624,23 +606,14 @@ export const GRADE1_STAGE7_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s7-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [11, 12],
-        prompt: 'Bé Na thấy kim dài chỉ số 12 và kim ngắn chỉ số 5, bé đọc là "12 giờ". Bé Na đọc ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì kim ngắn chỉ giờ ở số 5 còn kim dài chỉ số 12 là giờ đúng nên phải là 5 giờ',
-          'Đúng, vì kim dài chỉ số 12 nên là 12 giờ',
-          'Sai, vì đó là 5 giờ rưỡi',
-          'Đúng, vì hai kim đều đang chỉ giờ',
-        ],
-        correctAnswer: 'Sai, vì kim ngắn chỉ giờ ở số 5 còn kim dài chỉ số 12 là giờ đúng nên phải là 5 giờ',
-        explanation: 'Kim ngắn mới là kim chỉ giờ (số 5), còn kim dài chỉ số 12 báo hiệu giờ đúng. Vậy đồng hồ chỉ 5 giờ đúng.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Na đọc sai và đồng hồ đang chỉ đúng mấy giờ?',
-        reasoningPlaceholder: 'Ví dụ: Bé Na đọc sai vì kim ngắn chỉ giờ ở số 5, kim dài chỉ 12 nên là 5 giờ.',
-        reasoningKeywords: ['sai', 'kim ngắn', '5', '12'],
-        reasoningSampleAnswer: 'Bé Na đọc sai vì kim ngắn chỉ giờ ở số 5 còn kim dài chỉ số 12 nên đồng hồ chỉ 5 giờ.',
+        prompt: 'Đồng hồ có kim dài chỉ số 12 và kim ngắn chỉ số 5. Hỏi đồng hồ chỉ mấy giờ?',
+        options: ['5 giờ', '6 giờ', '12 giờ', '5 giờ rưỡi'],
+        correctAnswer: '5 giờ',
+        explanation: 'Kim ngắn chỉ giờ ở số 5 và kim dài chỉ số 12 nên đồng hồ chỉ đúng 5 giờ.',
         visualModel: chartModel(
           'Kiểm tra cách đọc 5 giờ đúng',
           {
@@ -685,7 +658,7 @@ export const GRADE1_STAGE7_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage7-final-exam',
   monthLabel: 'Chặng 7',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 7 — Đo Lường Độ Dài, Khối Lượng & Xem Đồng Hồ',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 7 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 7 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1036,23 +1009,14 @@ export const GRADE1_STAGE7_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s7-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'measurement',
       relatedDayNumbers: [2, 4],
-      prompt: 'Bé Nam đặt chiếc bút màu từ vạch 2 đến vạch 9 trên thước cm rồi nói: "Bút màu dài 9 cm". Bé Nam nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì bút màu đặt từ vạch 2 đến vạch 9 nên dài 9 − 2 = 7 cm',
-        'Đúng, vì đầu bút chạm đúng vạch số 9',
-        'Sai, vì bút màu dài 11 cm',
-        'Đúng, vì thước đo luôn đọc theo số ở đầu bút',
-      ],
-      correctAnswer: 'Sai, vì bút màu đặt từ vạch 2 đến vạch 9 nên dài 9 − 2 = 7 cm',
-      explanation: 'Vì đầu bút đặt ở vạch 2 (không phải vạch 0) nên độ dài bút là 9 − 2 = 7 cm.',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Nam nói sai và chiếc bút màu dài đúng bao nhiêu cm?',
-      reasoningPlaceholder: 'Ví dụ: Bé Nam nói sai vì đặt từ vạch 2 đến vạch 9 nên bút dài 9 - 2 = ... cm.',
-      reasoningKeywords: ['sai', '7', '9', '2'],
-      reasoningSampleAnswer: 'Bé Nam nói sai vì bút đặt từ vạch 2 đến vạch 9 nên dài 9 - 2 = 7 cm.',
+      prompt: 'Bé Nam đặt chiếc bút màu từ vạch 2 cm đến vạch 9 cm trên thước kẻ. Hỏi chiếc bút màu dài bao nhiêu xăng-ti-mét?',
+      options: ['6 cm', '7 cm', '8 cm', '9 cm'],
+      correctAnswer: '7 cm',
+      explanation: 'Chiếc bút màu đặt từ vạch 2 đến vạch 9 nên dài 9 − 2 = 7 cm.',
       visualModel: barModel(
         'Kiểm tra độ dài từ vạch 2 đến vạch 9',
         {
@@ -1087,23 +1051,14 @@ export const GRADE1_STAGE7_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s7-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [12, 13],
-      prompt: 'Kim dài chỉ số 6, kim ngắn nằm giữa số 8 và số 9. Bạn Bo đọc là "9 giờ rưỡi". Bạn Bo đọc ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì kim ngắn mới đi qua số 8 chưa tới số 9 nên đồng hồ chỉ 8 giờ rưỡi',
-        'Đúng, vì kim ngắn đang tiến gần về phía số 9',
-        'Sai, vì đồng hồ đang chỉ 6 giờ rưỡi',
-        'Đúng, vì giờ rưỡi luôn đọc theo số lớn hơn',
-      ],
-      correctAnswer: 'Sai, vì kim ngắn mới đi qua số 8 chưa tới số 9 nên đồng hồ chỉ 8 giờ rưỡi',
-      explanation: 'Khi kim ngắn nằm giữa số 8 và số 9, kim mới đi qua số 8 và chưa tới số 9, nên đồng hồ chỉ 8 giờ rưỡi.',
-      reasoningPrompt: 'Hãy giải thích vì sao bạn Bo đọc sai và đồng hồ đang chỉ đúng mấy giờ rưỡi?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Bo đọc sai vì kim ngắn mới qua số 8 chưa tới số 9 nên là 8 giờ rưỡi.',
-      reasoningKeywords: ['sai', '8', '9', 'rưỡi'],
-      reasoningSampleAnswer: 'Bạn Bo đọc sai vì kim ngắn mới đi qua số 8 chưa tới số 9 nên đồng hồ chỉ 8 giờ rưỡi.',
+      prompt: 'Đồng hồ có kim dài chỉ số 6, kim ngắn nằm giữa số 8 và số 9. Hỏi đồng hồ chỉ mấy giờ?',
+      options: ['8 giờ', '8 giờ rưỡi', '9 giờ', '9 giờ rưỡi'],
+      correctAnswer: '8 giờ rưỡi',
+      explanation: 'Kim ngắn đã đi qua số 8 (chưa tới số 9) và kim dài chỉ số 6 nên đồng hồ chỉ 8 giờ rưỡi.',
       visualModel: chartModel(
         'Kiểm tra cách đọc 8 giờ rưỡi',
         {

@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 10 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: BIỂU ĐỒ TRANH, TIỀN TỆ & TƯ DUY SƠ KHAI NHÂN CHIA
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 10 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 10.
 // ============================================================================
 
@@ -118,14 +118,14 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Đọc & Giải Toán Với Biểu Đồ Tranh',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s10-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2],
         prompt: 'Biểu đồ tranh trái cây có: Táo 6 quả, Cam 9 quả, Chuối 4 quả. Loại trái cây NHIỀU NHẤT có bao nhiêu quả?',
@@ -170,7 +170,7 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s10-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [3],
         prompt: 'Biểu đồ thú cưng lớp 1A: Mèo 7 bạn, Chó 8 bạn, Thỏ 5 bạn. Tổng số bạn thích Mèo và Thỏ là bao nhiêu?',
@@ -215,7 +215,7 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s10-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [4],
         prompt: 'Biểu đồ đồ chơi có: 11 quả bóng, 6 chiếc ô tô, 4 con búp bê. Quả bóng nhiều hơn búp bê bao nhiêu món?',
@@ -259,23 +259,14 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s10-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [2, 4],
-        prompt: 'Trên biểu đồ vườn hoa có 10 bông hoa hồng và 6 bông hoa cúc. Bé Bin nói: "Hoa hồng nhiều hơn hoa cúc 3 bông". Bé Bin nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 10 − 6 = 4 nên hoa hồng nhiều hơn hoa cúc 4 bông',
-          'Đúng, vì 10 bớt 6 còn 3 bông',
-          'Sai, vì hoa hồng nhiều hơn hoa cúc 5 bông',
-          'Đúng, vì 6 thêm 3 bằng 10',
-        ],
-        correctAnswer: 'Sai, vì 10 − 6 = 4 nên hoa hồng nhiều hơn hoa cúc 4 bông',
-        explanation: 'Lấy 10 − 6 = 4 bông hoa, nên bé Bin nói sai.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bin nói sai và hoa hồng nhiều hơn hoa cúc đúng bao nhiêu bông?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bin nói sai vì 10 - 6 = ..., nên hoa hồng nhiều hơn ... bông.',
-        reasoningKeywords: ['sai', '4', '10', '6'],
-        reasoningSampleAnswer: 'Bé Bin nói sai vì 10 - 6 = 4, nên hoa hồng nhiều hơn hoa cúc 4 bông.',
+        prompt: 'Trên biểu đồ vườn hoa có 10 bông hoa hồng và 6 bông hoa cúc. Hỏi hoa hồng nhiều hơn hoa cúc bao nhiêu bông?',
+        options: ['3 bông hoa', '4 bông hoa', '5 bông hoa', '6 bông hoa'],
+        correctAnswer: '4 bông hoa',
+        explanation: 'Hoa hồng nhiều hơn hoa cúc: 10 − 6 = 4 bông hoa.',
         visualModel: chartModel(
           'Kiểm tra so sánh Hoa hồng và Hoa cúc',
           {
@@ -323,14 +314,14 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Tiền Tệ & Mua Sắm Đơn Giản',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s10-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6],
         prompt: 'Trong ví bé có 1 đồng 10 xu và 1 đồng 5 xu. Hỏi bé có tất cả bao nhiêu xu?',
@@ -372,7 +363,7 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s10-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [7, 8],
         prompt: 'Hộp sữa giá 8 nghìn đồng, chiếc bánh mì giá 7 nghìn đồng. Mua cả 2 món hết bao nhiêu nghìn đồng?',
@@ -414,7 +405,7 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s10-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [9],
         prompt: 'Bé đưa tờ 20 nghìn đồng để mua 1 quyển vở giá 13 nghìn đồng. Hỏi bé nhận lại bao nhiêu nghìn đồng tiền thừa?',
@@ -455,23 +446,14 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s10-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [7, 9],
-        prompt: 'Bé Na có 10 xu. Bé muốn mua 1 bút chì giá 6 xu và 1 cục tẩy giá 5 xu. Bé Na có ĐỦ tiền để mua cả 2 món không? Vì sao?',
-        options: [
-          'Không đủ, vì 6 + 5 = 11 xu nhiều hơn 10 xu bé đang có',
-          'Đủ, vì 6 + 5 = 9 xu ít hơn 10 xu',
-          'Đủ, vì 10 xu mua được mọi thứ',
-          'Không đủ, vì 6 + 5 = 12 xu',
-        ],
-        correctAnswer: 'Không đủ, vì 6 + 5 = 11 xu nhiều hơn 10 xu bé đang có',
-        explanation: 'Tổng 2 món là 6 + 5 = 11 xu. Vì 11 > 10 nên bé Na không đủ tiền.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Na không đủ tiền mua cả 2 món (tính tổng tiền 2 món rồi so sánh với 10 xu)?',
-        reasoningPlaceholder: 'Ví dụ: Bé Na không đủ vì 6 + 5 = 11 xu, lớn hơn 10 xu.',
-        reasoningKeywords: ['không', '11', '10', '6'],
-        reasoningSampleAnswer: 'Bé Na không đủ tiền vì tổng 2 món là 6 + 5 = 11 xu, nhiều hơn 10 xu bé có.',
+        prompt: 'Bé Na muốn mua 1 bút chì giá 6 xu và 1 cục tẩy giá 5 xu. Hỏi cả 2 món có giá tất cả bao nhiêu xu?',
+        options: ['10 xu', '11 xu', '12 xu', '9 xu'],
+        correctAnswer: '11 xu',
+        explanation: 'Tổng giá tiền cả 2 món là: 6 + 5 = 11 xu.',
         visualModel: barModel(
           'Kiểm tra tổng tiền 2 món: 6 + 5',
           {
@@ -518,14 +500,14 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Nhóm Bằng Nhau & Chia Đều Sơ Khai',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s10-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11],
         prompt: 'Có 4 đĩa táo, mỗi đĩa có 3 quả táo. Hỏi có tất cả bao nhiêu quả táo?',
@@ -571,7 +553,7 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s10-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [13],
         prompt: 'Chia đều 14 cái kẹo cho 2 bạn. Hỏi mỗi bạn nhận được bao nhiêu cái kẹo?',
@@ -613,7 +595,7 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s10-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [14],
         prompt: 'Mẹ chia đều 15 quả cam vào 3 rổ. Hỏi mỗi rổ có bao nhiêu quả cam?',
@@ -656,23 +638,14 @@ export const GRADE1_STAGE10_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s10-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [13, 14],
-        prompt: 'Cô giáo chia đều 12 cái bánh cho 3 bạn. Bé Bo nói: "Mỗi bạn được 3 cái bánh". Bé Bo nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 4 + 4 + 4 = 12 nên mỗi bạn được 4 cái bánh',
-          'Đúng, vì 3 + 3 + 3 = 12 cái bánh',
-          'Sai, vì mỗi bạn được 5 cái bánh',
-          'Đúng, vì có 3 bạn nên mỗi bạn 3 cái',
-        ],
-        correctAnswer: 'Sai, vì 4 + 4 + 4 = 12 nên mỗi bạn được 4 cái bánh',
-        explanation: 'Nếu mỗi bạn 3 cái thì 3 + 3 + 3 = 9 (chưa đủ 12). Đúng phải là 4 + 4 + 4 = 12 nên mỗi bạn được 4 cái bánh.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bo nói sai và mỗi bạn nhận đúng bao nhiêu cái bánh?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bo nói sai vì 4 + 4 + 4 = 12 nên mỗi bạn được 4 cái bánh.',
-        reasoningKeywords: ['sai', '4', '12', 'bánh'],
-        reasoningSampleAnswer: 'Bé Bo nói sai vì 4 + 4 + 4 = 12 nên mỗi bạn nhận được 4 cái bánh.',
+        prompt: 'Cô giáo chia đều 12 cái bánh cho 3 bạn. Hỏi mỗi bạn nhận được bao nhiêu cái bánh?',
+        options: ['3 cái bánh', '4 cái bánh', '5 cái bánh', '6 cái bánh'],
+        correctAnswer: '4 cái bánh',
+        explanation: 'Vì 4 + 4 + 4 = 12 nên chia đều 12 cái bánh cho 3 bạn, mỗi bạn nhận được 4 cái bánh.',
         visualModel: barModel(
           'Kiểm tra chia đều 12 cái bánh cho 3 bạn',
           {
@@ -719,7 +692,7 @@ export const GRADE1_STAGE10_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage10-final-exam',
   monthLabel: 'Chặng 10',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 10 — Tổng Kết Lớp 1',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 10 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 10 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1077,23 +1050,14 @@ export const GRADE1_STAGE10_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY (10đ × 2 = 20đ)
     {
       id: 'g1s10-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'bar_model',
       relatedDayNumbers: [9],
-      prompt: 'Bé An đưa 10 nghìn đồng để mua 1 cây kem giá 6 nghìn đồng. Cô bán hàng trả lại bé 3 nghìn đồng. Cô trả lại ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì 10 − 6 = 4 nên cô phải trả lại 4 nghìn đồng',
-        'Đúng, vì 10 bớt 6 còn 3 nghìn đồng',
-        'Sai, vì cô phải trả lại 5 nghìn đồng',
-        'Đúng, vì 6 + 3 = 10 nghìn đồng',
-      ],
-      correctAnswer: 'Sai, vì 10 − 6 = 4 nên cô phải trả lại 4 nghìn đồng',
-      explanation: 'Tiền thừa đúng là 10 − 6 = 4 nghìn đồng, nên trả 3 nghìn đồng là sai.',
-      reasoningPrompt: 'Hãy giải thích vì sao trả lại 3 nghìn đồng là sai và số tiền thừa đúng là bao nhiêu?',
-      reasoningPlaceholder: 'Ví dụ: Sai vì 10 - 6 = ..., nên cô phải trả lại ... nghìn đồng.',
-      reasoningKeywords: ['sai', '4', '10', '6'],
-      reasoningSampleAnswer: 'Cô trả lại sai vì 10 - 6 = 4, nên số tiền thừa đúng phải là 4 nghìn đồng.',
+      prompt: 'Bé An đưa 10 nghìn đồng để mua 1 cây kem giá 6 nghìn đồng. Hỏi cô bán hàng phải trả lại bé An bao nhiêu nghìn đồng?',
+      options: ['3 nghìn đồng', '4 nghìn đồng', '5 nghìn đồng', '6 nghìn đồng'],
+      correctAnswer: '4 nghìn đồng',
+      explanation: 'Số tiền trả lại là: 10 − 6 = 4 nghìn đồng.',
       visualModel: barModel(
         'Kiểm tra tiền thừa: 10 − 6',
         {
@@ -1128,23 +1092,14 @@ export const GRADE1_STAGE10_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s10-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'remainder',
       relatedDayNumbers: [11, 13],
-      prompt: 'Có 3 đĩa táo, mỗi đĩa có 2 quả táo. Bé Nam tính tổng bằng phép cộng 3 + 2 = 5 quả táo. Bé Nam làm ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì 3 đĩa mỗi đĩa 2 quả phải cộng lặp 2 + 2 + 2 = 6 quả táo',
-        'Đúng, vì lấy 3 + 2 = 5 quả táo',
-        'Sai, vì phải lấy 3 + 3 + 3 = 9 quả táo',
-        'Đúng, vì có số 3 và số 2 nên cộng lại',
-      ],
-      correctAnswer: 'Sai, vì 3 đĩa mỗi đĩa 2 quả phải cộng lặp 2 + 2 + 2 = 6 quả táo',
-      explanation: '3 đĩa mỗi đĩa 2 quả nghĩa là 3 nhóm bằng nhau, mỗi nhóm 2 quả: 2 + 2 + 2 = 6 quả táo (không phải 3 + 2).',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Nam làm sai và có tất cả bao nhiêu quả táo?',
-      reasoningPlaceholder: 'Ví dụ: Bé Nam làm sai vì 3 đĩa mỗi đĩa 2 quả phải tính 2 + 2 + 2 = 6 quả táo.',
-      reasoningKeywords: ['sai', '6', '2', '3'],
-      reasoningSampleAnswer: 'Bé Nam làm sai vì 3 đĩa mỗi đĩa 2 quả phải cộng lặp 2 + 2 + 2 = 6 quả táo.',
+      prompt: 'Có 3 đĩa táo, mỗi đĩa có 2 quả táo. Hỏi có tất cả bao nhiêu quả táo?',
+      options: ['5 quả táo', '6 quả táo', '7 quả táo', '8 quả táo'],
+      correctAnswer: '6 quả táo',
+      explanation: '3 đĩa mỗi đĩa 2 quả táo có tất cả: 2 + 2 + 2 = 6 quả táo.',
       visualModel: barModel(
         'Kiểm tra 3 đĩa táo, mỗi đĩa 2 quả',
         {

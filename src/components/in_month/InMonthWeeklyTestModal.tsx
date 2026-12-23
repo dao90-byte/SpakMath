@@ -342,7 +342,9 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
                   <span>Kiểm Tra 15 Phút · Tuần {weeklyTest.weekNumber}</span>
                 </span>
                 <span className="text-cyan-200/90 hidden sm:inline">
-                  {calcEntries.length} Câu Tính Toán ({calcMax}đ) + {reasonEntries.length} Câu Nghị Luận ({reasonMax}đ)
+                  {reasonEntries.length > 0
+                    ? `${calcEntries.length} Câu Tính Toán (${calcMax}đ) + ${reasonEntries.length} Câu Nghị Luận (${reasonMax}đ)`
+                    : `${calcEntries.length} Câu Hỏi Thực Hành (${calcMax}đ)`}
                 </span>
               </div>
               <h1 className="text-base sm:text-xl font-black font-display bg-gradient-to-r from-white via-cyan-100 to-amber-200 bg-clip-text text-transparent mt-0.5">
@@ -447,21 +449,25 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
               </div>
 
               {/* Score Breakdown Pills */}
-              <div className="grid grid-cols-3 gap-3 w-full lg:w-auto shrink-0">
+              <div className={`grid ${reasonEntries.length > 0 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 w-full lg:w-auto shrink-0`}>
                 <div className="p-4 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] text-center">
-                  <div className="text-[11px] font-bold uppercase text-[color:var(--mm-cyan-text)]">Tính Toán</div>
+                  <div className="text-[11px] font-bold uppercase text-[color:var(--mm-cyan-text)]">
+                    {reasonEntries.length > 0 ? 'Tính Toán' : 'Thực Hành'}
+                  </div>
                   <div className="text-2xl font-black font-display text-[color:var(--mm-ink-primary)] tabular-nums mt-1">
                     {liveScores.calculationScore}
                     <span className="text-xs text-[color:var(--mm-ink-muted)] font-normal">/{calcMax}</span>
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-violet-border)_58%,transparent)] text-center">
-                  <div className="text-[11px] font-bold uppercase text-[color:var(--mm-violet-text)]">Nghị Luận</div>
-                  <div className="text-2xl font-black font-display text-[color:var(--mm-ink-primary)] tabular-nums mt-1">
-                    {liveScores.reasoningScore}
-                    <span className="text-xs text-[color:var(--mm-ink-muted)] font-normal">/{reasonMax}</span>
+                {reasonEntries.length > 0 && (
+                  <div className="p-4 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-violet-border)_58%,transparent)] text-center">
+                    <div className="text-[11px] font-bold uppercase text-[color:var(--mm-violet-text)]">Nghị Luận</div>
+                    <div className="text-2xl font-black font-display text-[color:var(--mm-ink-primary)] tabular-nums mt-1">
+                      {liveScores.reasoningScore}
+                      <span className="text-xs text-[color:var(--mm-ink-muted)] font-normal">/{reasonMax}</span>
+                    </div>
                   </div>
-                </div>
+                )}
                 <div
                   className={`p-4 rounded-2xl border text-center ${
                     liveScores.passed
@@ -540,7 +546,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-black uppercase tracking-wider text-[color:var(--mm-cyan-text)] mr-1 flex items-center gap-1">
               <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Tính toán:</span>
+              <span>{reasonEntries.length > 0 ? 'Tính toán:' : 'Câu hỏi:'}</span>
             </span>
             {calcEntries.map(({ q, idx }) => {
               const isCurr = safeCurrentIdx === idx;
@@ -569,45 +575,49 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
               );
             })}
 
-            <span className="text-xs font-black uppercase tracking-wider text-[color:var(--mm-violet-text)] ml-3 mr-1 flex items-center gap-1">
-              <MessageSquareQuote className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Nghị luận:</span>
-            </span>
-            {reasonEntries.map(({ q, idx }) => {
-              const isCurr = safeCurrentIdx === idx;
-              const done = isQuestionCompleted(q.id);
-              const isOptionRight = isInMonthAnswerCorrect(
-                selectedAnswers[q.id] || '',
-                q.correctAnswer
-              );
-              const isTextRight = evaluateWeeklyReasoningText(
-                reasoningTexts[q.id] || '',
-                q.reasoningKeywords
-              ).isComplete;
-              const fullRight = isSubmitted && isOptionRight && isTextRight;
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => setCurrentIdx(idx)}
-                  className={`w-10 h-10 rounded-xl font-black text-xs transition-all flex items-center justify-center tabular-nums cursor-pointer ${
-                    isCurr
-                      ? 'bg-[color:var(--mm-violet-brightFill)] text-[#05081D] ring-2 ring-[color:var(--mm-violet-bright)] scale-105 shadow-[0_0_22px_rgba(232,121,249,0.55)]'
-                      : isSubmitted
-                      ? fullRight
-                        ? 'bg-[color:var(--mm-emerald-fill)] border border-[color:var(--mm-emerald-accent)] text-white'
-                        : isOptionRight || isTextRight
-                        ? 'bg-[color:var(--mm-amber-fill)] border border-[color:var(--mm-amber-accent)] text-white'
-                        : 'bg-[color:var(--mm-rose-fill)] border border-[color:var(--mm-rose-accent)] text-white'
-                      : done
-                      ? 'bg-[color:var(--mm-violet-fill)] border border-[color:var(--mm-violet-accent)] text-white'
-                      : 'bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-violet-border)_45%,transparent)] text-[color:var(--mm-ink-secondary)] hover:border-[color:var(--mm-violet-accent)]'
-                  }`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
+            {reasonEntries.length > 0 && (
+              <>
+                <span className="text-xs font-black uppercase tracking-wider text-[color:var(--mm-violet-text)] ml-3 mr-1 flex items-center gap-1">
+                  <MessageSquareQuote className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Nghị luận:</span>
+                </span>
+                {reasonEntries.map(({ q, idx }) => {
+                  const isCurr = safeCurrentIdx === idx;
+                  const done = isQuestionCompleted(q.id);
+                  const isOptionRight = isInMonthAnswerCorrect(
+                    selectedAnswers[q.id] || '',
+                    q.correctAnswer
+                  );
+                  const isTextRight = evaluateWeeklyReasoningText(
+                    reasoningTexts[q.id] || '',
+                    q.reasoningKeywords
+                  ).isComplete;
+                  const fullRight = isSubmitted && isOptionRight && isTextRight;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => setCurrentIdx(idx)}
+                      className={`w-10 h-10 rounded-xl font-black text-xs transition-all flex items-center justify-center tabular-nums cursor-pointer ${
+                        isCurr
+                          ? 'bg-[color:var(--mm-violet-brightFill)] text-[#05081D] ring-2 ring-[color:var(--mm-violet-bright)] scale-105 shadow-[0_0_22px_rgba(232,121,249,0.55)]'
+                          : isSubmitted
+                          ? fullRight
+                            ? 'bg-[color:var(--mm-emerald-fill)] border border-[color:var(--mm-emerald-accent)] text-white'
+                            : isOptionRight || isTextRight
+                            ? 'bg-[color:var(--mm-amber-fill)] border border-[color:var(--mm-amber-accent)] text-white'
+                            : 'bg-[color:var(--mm-rose-fill)] border border-[color:var(--mm-rose-accent)] text-white'
+                          : done
+                          ? 'bg-[color:var(--mm-violet-fill)] border border-[color:var(--mm-violet-accent)] text-white'
+                          : 'bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-violet-border)_45%,transparent)] text-[color:var(--mm-ink-secondary)] hover:border-[color:var(--mm-violet-accent)]'
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </>
+            )}
           </div>
 
           <div className="text-xs font-bold text-[color:var(--mm-cyan-text)] tabular-nums">
@@ -620,7 +630,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: CPA Visual Model & Explanation (when submitted) */}
           <div className="lg:col-span-6 space-y-4">
-            <InMonthVisualModels model={currentQ.visualModel} isAnswered={isSubmitted} />
+            <InMonthVisualModels model={currentQ.visualModel} isAnswered={isSubmitted} minimal={grade === 1} />
 
             {isSubmitted && (
               <div className="rounded-3xl mm-surface-card border border-[color:var(--mm-emerald-border)] p-5 space-y-3 shadow-[0_16px_40px_rgba(3,7,24,0.75)]">
@@ -629,9 +639,18 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                     <span>Đáp án &amp; Giải thích chuẩn Singapore CPA</span>
                   </span>
-                  <span className="text-xs font-bold text-[color:var(--mm-cyan-text)]">
-                    Đáp án đúng: <strong className="text-[color:var(--mm-amber-text)]">{currentQ.correctAnswer}</strong>
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-[color:var(--mm-cyan-text)]">
+                      Đáp án đúng: <strong className="text-[color:var(--mm-amber-text)]">{currentQ.correctAnswer}</strong>
+                    </span>
+                    {grade === 1 && (
+                      <QuestionAudioButton
+                        questionId={`weekly-exp-${currentQ.id}`}
+                        text={currentQ.explanation}
+                        rate={0.9}
+                      />
+                    )}
+                  </div>
                 </div>
                 <p className="text-sm text-[color:var(--mm-ink-primary)] leading-relaxed bg-[color:var(--mm-surface-inset)] p-4 rounded-2xl border border-[color:color-mix(in_oklch,var(--mm-emerald-border)_45%,transparent)]">
                   {currentQ.explanation}
@@ -669,7 +688,11 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
                   {currentQ.section === 'calculation' ? (
                     <>
                       <Calculator className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
-                      <span>Phần I · Tính Toán ({currentQ.points} điểm)</span>
+                      <span>
+                        {grade === 1
+                          ? `Câu Hỏi Thực Hành (${currentQ.points} điểm)`
+                          : `Phần I · Tính Toán (${currentQ.points} điểm)`}
+                      </span>
                     </>
                   ) : (
                     <>
@@ -705,6 +728,45 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
             </div>
 
             {currentQ.section === 'calculation' ? (
+              grade === 1 && currentQ.options && currentQ.options.length > 0 ? (
+                /* LỚP 1: 4 NÚT CHỌN ĐÁP ÁN 1 CHẠM PHÙ HỢP ĐỘ TUỔI */
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {currentQ.options.map((opt) => {
+                    const chosen = (selectedAnswers[currentQ.id] || '').trim();
+                    const isSelected = chosen === opt.trim();
+                    const isRightOpt =
+                      isSubmitted && isInMonthAnswerCorrect(opt, currentQ.correctAnswer);
+                    const isWrongSelected = isSubmitted && isSelected && !isRightOpt;
+
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={isSubmitted}
+                        onClick={() => {
+                          sound.playClick();
+                          setSelectedAnswers((prev) => ({ ...prev, [currentQ.id]: opt }));
+                        }}
+                        className={`w-full px-5 py-4 rounded-2xl border-2 text-center font-extrabold text-base sm:text-lg transition-all duration-200 min-h-[64px] flex items-center justify-center gap-2 ${
+                          isRightOpt
+                            ? 'bg-[color:color-mix(in_oklch,var(--mm-emerald-tint)_60%,transparent)] border-[color:var(--mm-emerald-accent)] text-[color:var(--mm-emerald-bright)] shadow-[0_0_24px_rgba(52,211,153,0.4)]'
+                            : isWrongSelected
+                            ? 'bg-[color:color-mix(in_oklch,var(--mm-rose-tint)_55%,transparent)] border-[color:var(--mm-rose-accent)] text-[color:var(--mm-rose-text)]'
+                            : isSelected
+                            ? 'bg-gradient-to-r from-cyan-300/95 via-sky-300/95 to-amber-200/95 border-white text-slate-950 font-black shadow-[0_0_24px_rgba(34,211,238,0.45)]'
+                            : isSubmitted
+                            ? 'bg-[color:var(--mm-surface-inset)] border-white/10 text-[color:var(--mm-ink-muted)] opacity-55'
+                            : 'bg-[color:var(--mm-surface-inset)] border-[color:color-mix(in_oklch,var(--mm-cyan-border)_62%,transparent)] hover:border-[color:var(--mm-cyan-bright)] hover:shadow-[0_0_22px_rgba(34,211,238,0.3)] text-[color:var(--mm-ink-primary)] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer'
+                        }`}
+                      >
+                        {isRightOpt && <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />}
+                        {isWrongSelected && <XCircle className="w-5 h-5 shrink-0" aria-hidden="true" />}
+                        <span>{opt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
               /* ========================================== */
               /* PHẦN I: TÍNH TOÁN (NHẬP ĐÁP ÁN TRỰC TIẾP)  */
               /* ========================================== */
@@ -797,6 +859,7 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
                   </div>
                 )}
               </div>
+              )
             ) : (
               /* ============================================================ */
               /* PHẦN II: NGHỊ LUẬN TƯ DUY (CHỌN LẬP LUẬN ĐÚNG + VIẾT LỜI GIẢI) */

@@ -663,7 +663,10 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
   const getRankBadge = (score: number) => {
     if (score >= 90)
       return {
-        rank: 'Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Đạt chuẩn Olympic Singapore)',
+        rank:
+          grade === 1
+            ? 'Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Nắm vững toàn diện Toán Lớp 1)'
+            : 'Chỉ Huy Tối Cao Ngân Hà (Xuất sắc - Đạt chuẩn Olympic Singapore)',
         badgeColor: 'from-amber-400 to-orange-500 text-slate-950',
       };
     if (score >= 75)
@@ -739,7 +742,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
               <div className="flex flex-wrap items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-300">
                 <span className="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_rgba(251,191,36,1)]" aria-hidden="true" />
                 <span className="drop-shadow-[0_0_8px_rgba(251,191,36,0.45)]">
-                  Lớp 3 · {finalExam.monthLabel} · {finalExam.durationRangeLabel || `${finalExam.durationMinutes} phút`}
+                  Lớp {grade} · {finalExam.monthLabel} · {finalExam.durationRangeLabel || `${finalExam.durationMinutes} phút`}
                 </span>
               </div>
               <h2 className="text-base sm:text-xl font-extrabold font-display bg-gradient-to-r from-amber-200 via-white to-cyan-200 bg-clip-text text-transparent mt-0.5 cosmic-glow-title-cyan">
@@ -920,7 +923,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
           {/* Two-Zone Exam Question Sandbox */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-7">
-              <InMonthVisualModels model={currentQ.visualModel} isAnswered={false} />
+              <InMonthVisualModels model={currentQ.visualModel} isAnswered={false} minimal={grade === 1} />
             </div>
 
             <div className="lg:col-span-5 relative overflow-hidden mm-surface-card backdrop-blur-2xl rounded-3xl p-6 sm:p-7 shadow-[0_32px_84px_rgba(3,7,24,0.9),0_0_46px_rgba(34,211,238,0.16),inset_0_1px_0_rgba(255,255,255,0.16)] border">
@@ -1045,6 +1048,27 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                     />
                   </div>
                 </div>
+              ) : grade === 1 && currentQ.options && currentQ.options.length > 0 ? (
+                /* LỚP 1: 4 NÚT CHỌN ĐÁP ÁN 1 CHẠM */
+                <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {currentQ.options.map((opt) => {
+                    const isSelected = (answers[currentQ.id] || '').trim() === opt.trim();
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => handleSelectOption(opt)}
+                        className={`w-full px-5 py-4 rounded-2xl border-2 text-center font-extrabold text-base sm:text-lg transition-all duration-200 min-h-[64px] flex items-center justify-center gap-2 cursor-pointer ${
+                          isSelected
+                            ? 'bg-gradient-to-r from-cyan-300/95 via-sky-300/95 to-amber-200/95 border-white text-slate-950 font-black shadow-[0_0_24px_rgba(34,211,238,0.45)]'
+                            : 'bg-[color:var(--mm-surface-inset)] border-[color:color-mix(in_oklch,var(--mm-cyan-border)_62%,transparent)] hover:border-[color:var(--mm-cyan-bright)] hover:shadow-[0_0_22px_rgba(34,211,238,0.3)] text-[color:var(--mm-ink-primary)] hover:-translate-y-0.5 active:scale-[0.98]'
+                        }`}
+                      >
+                        <span>{opt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               ) : (
                 <div className="mb-6 p-4 rounded-2xl bg-[color:var(--mm-surface-inset)] border border-[color:color-mix(in_oklch,var(--mm-cyan-border)_58%,transparent)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.6)] space-y-2.5">
                   <label htmlFor={`exam-ans-${currentQ.id}`} className="block text-xs font-black uppercase tracking-wider text-[color:var(--mm-cyan-text)]">
@@ -1158,7 +1182,7 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                       Chúc mừng {studentName}!
                     </h3>
                     <p className="text-sm text-[color:var(--mm-ink-secondary)] leading-relaxed">
-                      Đã hoàn thành chương trình Toán Tư Duy Singapore Lớp 3 <strong>IN MONTH — {finalExam.monthLabel}</strong> ({finalExam.title}).
+                      Đã hoàn thành chương trình Toán Tư Duy Singapore Lớp {grade} <strong>IN MONTH — {finalExam.monthLabel}</strong> ({finalExam.title}).
                     </p>
                     <div
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r ${rankInfo.badgeColor} font-black text-xs sm:text-sm shadow-md`}
@@ -1353,7 +1377,18 @@ export const InMonthFinalExamModal: React.FC<InMonthFinalExamModalProps> = ({
                           )}
                         </div>
                       </div>
-                      <p className="text-sm font-bold text-[color:var(--mm-ink-primary)] mb-2">{q.prompt}</p>
+                      {grade === 1 ? (
+                        <div className="flex items-start justify-between gap-3 mb-2">
+                          <p className="text-sm font-bold text-[color:var(--mm-ink-primary)] flex-1">{q.prompt}</p>
+                          <QuestionAudioButton
+                            questionId={`exam-review-${q.id}`}
+                            text={q.prompt}
+                            rate={0.9}
+                          />
+                        </div>
+                      ) : (
+                        <p className="text-sm font-bold text-[color:var(--mm-ink-primary)] mb-2">{q.prompt}</p>
+                      )}
                       {q.part === 'C' && (
                         <div className="mb-2 space-y-2">
                           <div className="text-xs bg-[color:var(--mm-surface-inset)] p-3 rounded-xl border border-[color:color-mix(in_oklch,var(--mm-violet-border)_45%,transparent)] text-[color:var(--mm-ink-secondary)]">

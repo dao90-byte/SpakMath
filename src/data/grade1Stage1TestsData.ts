@@ -19,9 +19,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 //       - Ngày 5  (Kiểm tra Ôn tập 1 · 15 phút): Đánh giá Ngày 1–4
 //       - Ngày 10 (Kiểm tra Ôn tập 2 · 15 phút): Đánh giá Ngày 1–9 (trọng tâm 6–9)
 //       - Ngày 15 (Kiểm tra Ôn tập 3 · 15 phút): Đánh giá Ngày 1–14 (trọng tâm 11–14)
-//     Mỗi đề gồm 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ) = 100đ.
+//     Mỗi đề gồm 4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 1 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 1.
 // ============================================================================
 
@@ -133,14 +133,14 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Số 0–10, Khung 10 & So Sánh',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s1-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2],
         prompt: 'Hàng trên của Khung 10 có 5 chấm tròn đỏ, hàng dưới có 3 chấm tròn xanh. Hỏi trên Khung 10 có tất cả bao nhiêu chấm tròn?',
@@ -182,7 +182,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s1-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [3],
         prompt: 'Bé Bi có 9 viên bi, bé Na có 4 viên bi. Hỏi bé Bi có nhiều hơn bé Na bao nhiêu viên bi?',
@@ -224,7 +224,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s1-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [4],
         prompt: 'Đếm ngược từng 1 đơn vị: 10, 9, 8, ?, 6. Số cần điền vào dấu ? là số nào?',
@@ -263,23 +263,14 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s1-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [2, 3, 4],
-        prompt: 'Nghị luận Tư duy: Giỏ A có 8 quả táo, giỏ B có 5 quả táo. Bé Nam nói: "Chỉ cần thêm 2 quả táo vào giỏ B là hai giỏ bằng nhau". Bé Nam nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì giỏ A hơn giỏ B 3 quả nên cần thêm 3 quả táo vào giỏ B',
-          'Đúng, vì 5 thêm 2 là bằng 8 quả táo',
-          'Sai, vì cần thêm 4 quả táo vào giỏ B mới bằng nhau',
-          'Đúng, vì hai giỏ chỉ lệch nhau 2 quả táo',
-        ],
-        correctAnswer: 'Sai, vì giỏ A hơn giỏ B 3 quả nên cần thêm 3 quả táo vào giỏ B',
-        explanation: 'Giỏ A có 8 quả, giỏ B có 5 quả. Nếu thêm 2 quả vào giỏ B thì giỏ B chỉ có 5 + 2 = 7 quả (chưa bằng 8). Phải thêm 8 − 5 = 3 quả mới bằng nhau.',
-        reasoningPrompt: 'Hãy giải thích ngắn gọn vì sao bé Nam nói chưa đúng và cần thêm bao nhiêu quả táo vào giỏ B để hai giỏ bằng nhau?',
-        reasoningPlaceholder: 'Ví dụ: Bé Nam nói sai vì lấy 8 trừ 5 bằng ..., nên cần thêm ... quả táo...',
-        reasoningKeywords: ['sai', '3', '8', '5'],
-        reasoningSampleAnswer: 'Bé Nam nói sai vì 8 - 5 = 3, nên cần thêm 3 quả táo vào giỏ B để hai giỏ bằng nhau.',
+        prompt: 'Giỏ A có 8 quả táo, giỏ B có 5 quả táo. Hỏi cần thêm mấy quả táo vào giỏ B để hai giỏ có số táo bằng nhau?',
+        options: ['2 quả táo', '3 quả táo', '4 quả táo', '5 quả táo'],
+        correctAnswer: '3 quả táo',
+        explanation: 'Giỏ A nhiều hơn giỏ B: 8 − 5 = 3 quả táo. Vậy cần thêm 3 quả táo vào giỏ B để hai giỏ bằng nhau.',
         visualModel: barModel(
           'So sánh hai giỏ táo để làm bằng nhau',
           {
@@ -328,14 +319,14 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Liên Kết Số (Number Bonds) Đến 7',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s1-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6, 7],
         prompt: 'Liên kết số 7: Toàn thể là 7 ngôi sao. Một phần có 3 ngôi sao. Hỏi phần còn lại có bao nhiêu ngôi sao?',
@@ -377,7 +368,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s1-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [7, 8],
         prompt: 'Trong đĩa có 6 chiếc bánh gồm bánh sô-cô-la và bánh dâu. Biết có 2 chiếc bánh dâu. Hỏi có bao nhiêu chiếc bánh sô-cô-la?',
@@ -419,7 +410,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s1-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [3, 9],
         prompt: 'Lan có 7 quyển truyện. Lan cho em 2 quyển và cho bạn 2 quyển. Hỏi Lan còn lại bao nhiêu quyển truyện?',
@@ -460,23 +451,14 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s1-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6, 7, 8, 9],
-        prompt: 'Nghị luận Tư duy: Bé An muốn tách 6 quả bóng vào 2 rổ sao cho hai rổ có số bóng BẰNG NHAU. Bé An đặt 4 quả vào rổ 1 và 2 quả vào rổ 2. Cách chia của An đúng chưa? An cần chuyển mấy quả từ rổ 1 sang rổ 2 để hai rổ bằng nhau?',
-        options: [
-          'Chưa đúng, cần chuyển 1 quả từ rổ 1 sang rổ 2 để mỗi rổ có 3 quả',
-          'Đúng rồi, vì 4 + 2 = 6 quả bóng',
-          'Chưa đúng, cần chuyển 2 quả từ rổ 1 sang rổ 2',
-          'Chưa đúng, vì 6 không thể chia đều thành 2 phần bằng nhau',
-        ],
-        correctAnswer: 'Chưa đúng, cần chuyển 1 quả từ rổ 1 sang rổ 2 để mỗi rổ có 3 quả',
-        explanation: '6 tách thành 2 phần bằng nhau là 3 và 3. Vì rổ 1 có 4 quả (dư 1) và rổ 2 có 2 quả (thiếu 1), nên chuyển 1 quả từ rổ 1 sang rổ 2 thì cả hai rổ đều có 3 quả.',
-        reasoningPrompt: 'Hãy giải thích vì sao cách chia 4 và 2 chưa bằng nhau, và cần chuyển mấy quả để mỗi rổ có bao nhiêu quả?',
-        reasoningPlaceholder: 'Ví dụ: Chưa bằng nhau, cần chuyển ... quả từ rổ 1 sang rổ 2 để mỗi rổ có ... quả...',
-        reasoningKeywords: ['1', '3', 'bằng', 'chuyển'],
-        reasoningSampleAnswer: 'Chưa đúng, cần chuyển 1 quả từ rổ 1 sang rổ 2 để mỗi rổ có 3 quả bằng nhau.',
+        prompt: 'Rổ 1 có 4 quả bóng, rổ 2 có 2 quả bóng. Hỏi cần chuyển mấy quả bóng từ rổ 1 sang rổ 2 để hai rổ có số bóng bằng nhau?',
+        options: ['1 quả bóng', '2 quả bóng', '3 quả bóng', '4 quả bóng'],
+        correctAnswer: '1 quả bóng',
+        explanation: 'Chuyển 1 quả từ rổ 1 sang rổ 2 thì rổ 1 còn 4 − 1 = 3 quả, rổ 2 có 2 + 1 = 3 quả. Hai rổ bằng nhau!',
         visualModel: barModel(
           'Tách 6 thành hai phần bằng nhau (3 và 3)',
           {
@@ -539,14 +521,14 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Liên Kết Số 8–10 & Bạn Thân Của 10',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s1-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [13],
         prompt: 'Bạn thân của 10: Trong hộp có 10 ô đựng bánh. Đã xếp vào 4 chiếc bánh. Hỏi cần thêm bao nhiêu chiếc bánh nữa để đầy hộp 10 ô?',
@@ -588,7 +570,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s1-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 12],
         prompt: 'Liên kết số 9: Trên cành có 9 bông hoa. Gió thổi rụng mất 2 bông. Hỏi trên cành còn lại bao nhiêu bông hoa?',
@@ -630,7 +612,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s1-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [13, 14],
         prompt: 'Tìm số bí mật trong phép cân bằng ba số: 3 + 2 + ? = 10. Số điền vào dấu ? là bao nhiêu?',
@@ -671,23 +653,14 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s1-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 13, 14],
-        prompt: 'Nghị luận Tư duy: Cân thăng bằng có đĩa trái đặt 5 quả cam và 3 quả cam. Đĩa phải đặt 2 quả cam và một túi kín. Hỏi trong túi kín có bao nhiêu quả cam để hai đĩa cân thăng bằng?',
-        options: [
-          '6 quả cam, vì đĩa trái có 8 quả nên đĩa phải cần thêm 8 − 2 = 6 quả',
-          '5 quả cam, vì đĩa trái có 5 quả cam',
-          '7 quả cam, vì 10 − 3 = 7 quả cam',
-          '8 quả cam, vì tổng đĩa trái bằng 8 quả',
-        ],
-        correctAnswer: '6 quả cam, vì đĩa trái có 8 quả nên đĩa phải cần thêm 8 − 2 = 6 quả',
-        explanation: 'Đĩa trái có tất cả 5 + 3 = 8 quả cam. Để hai đĩa thăng bằng, đĩa phải cũng phải có 8 quả cam. Vì đã có 2 quả nên túi kín có 8 − 2 = 6 quả cam.',
-        reasoningPrompt: 'Hãy viết 2 bước ngắn gọn để tìm số quả cam trong túi kín giúp hai đĩa cân thăng bằng:',
-        reasoningPlaceholder: 'Ví dụ: Đĩa trái có 5 + 3 = ... quả. Túi kín có ... - 2 = ... quả cam.',
-        reasoningKeywords: ['8', '6', '2'],
-        reasoningSampleAnswer: 'Đĩa trái có 5 + 3 = 8 quả cam. Vậy túi kín có 8 - 2 = 6 quả cam để hai đĩa bằng nhau.',
+        prompt: 'Cân thăng bằng có đĩa trái đặt 5 quả cam và 3 quả cam. Đĩa phải đặt 2 quả cam và một túi kín. Hỏi trong túi kín có bao nhiêu quả cam?',
+        options: ['4 quả cam', '5 quả cam', '6 quả cam', '7 quả cam'],
+        correctAnswer: '6 quả cam',
+        explanation: 'Đĩa trái có 5 + 3 = 8 quả cam. Để cân thăng bằng, túi kín ở đĩa phải có 8 − 2 = 6 quả cam.',
         visualModel: barModel(
           'Cân thăng bằng hai vế bằng 8',
           {
@@ -726,7 +699,7 @@ export const GRADE1_STAGE1_REVIEW_TESTS: InMonthWeeklyTest[] = [
 
 // ============================================================================
 // NGÀY 20: KIỂM TRA TOÀN BỘ CHẶNG 1 (30–40 PHÚT · 10 CÂU = 100 ĐIỂM)
-// Phần A: 5 Cơ bản (50đ) · Phần B: 3 Vận dụng thực tế (30đ) · Phần C: 2 Trình bày (20đ)
+// Phần A: 5 Cơ bản (50đ) · Phần B: 5 Vận dụng thực tế (50đ)
 // Phủ đủ cả 4 trụ cột năng lực Chặng 1:
 //   - 'measurement': Số 0–10, Khung 10 & So sánh
 //   - 'bar_model':   Liên kết số (Number Bonds) 2–7
@@ -738,7 +711,7 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage1-final-exam',
   monthLabel: 'Chặng 1',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 1 — Số 0–10, Liên Kết Số & Thứ Tự',
-  subtitle: 'Đánh giá toàn diện 4 trụ cột Chặng 1 · 5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày',
+  subtitle: 'Đánh giá toàn diện 4 trụ cột Chặng 1 · 5 Cơ bản + 5 Vận dụng thực tế',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1089,23 +1062,14 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
     // ================= PHẦN C: 2 CÂU NGHỊ LUẬN TƯ DUY (20 ĐIỂM) =================
     {
       id: 'g1s1-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'bar_model',
       relatedDayNumbers: [7, 9, 14],
-      prompt: 'Nghị luận Tư duy 1: Rổ cam có 10 quả, chia vào 2 túi: Túi A có 7 quả và Túi B có 3 quả. Muốn hai túi có số cam BẰNG NHAU thì phải chuyển mấy quả từ Túi A sang Túi B?',
-      options: [
-        'Chuyển 2 quả từ Túi A sang Túi B để mỗi túi có 5 quả cam',
-        'Chuyển 4 quả từ Túi A sang Túi B để mỗi túi có 5 quả cam',
-        'Chuyển 1 quả từ Túi A sang Túi B để mỗi túi có 6 quả cam',
-        'Chuyển 3 quả từ Túi A sang Túi B để hai túi bằng nhau',
-      ],
-      correctAnswer: 'Chuyển 2 quả từ Túi A sang Túi B để mỗi túi có 5 quả cam',
-      explanation: '10 chia thành hai phần bằng nhau là 5 và 5. Túi A đang có 7 quả, cần chuyển 7 − 5 = 2 quả sang Túi B (khi đó Túi B có 3 + 2 = 5 quả).',
-      reasoningPrompt: 'Hãy giải thích ngắn gọn vì sao phải chuyển số cam đó để hai túi bằng nhau:',
-      reasoningPlaceholder: 'Ví dụ: 10 chia đều mỗi túi ... quả, nên chuyển ... quả từ Túi A sang Túi B.',
-      reasoningKeywords: ['2', '5', 'chuyển', '10'],
-      reasoningSampleAnswer: '10 chia đều mỗi túi có 5 quả, nên chuyển 2 quả từ Túi A sang Túi B.',
+      prompt: 'Túi A có 7 quả cam và Túi B có 3 quả cam. Hỏi phải chuyển mấy quả cam từ Túi A sang Túi B để hai túi có số cam bằng nhau?',
+      options: ['1 quả cam', '2 quả cam', '3 quả cam', '4 quả cam'],
+      correctAnswer: '2 quả cam',
+      explanation: 'Chuyển 2 quả từ Túi A sang Túi B: Túi A còn 7 − 2 = 5 quả, Túi B có 3 + 2 = 5 quả. Hai túi bằng nhau!',
       visualModel: barModel(
         'San đều 10 quả cam vào 2 túi (5 và 5)',
         {
@@ -1154,23 +1118,14 @@ export const GRADE1_STAGE1_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s1-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [16, 17],
-      prompt: 'Nghị luận Tư duy 2: Có 9 chú gấu bông xếp hàng ngang. Chú gấu đỏ đứng thứ 3 tính từ TRÁI sang. Bé Bo nói: "Đếm từ PHẢI sang, gấu đỏ đứng thứ 6". Bé Bo nói ĐÚNG hay SAI?',
-      options: [
-        'Sai, vì bên phải gấu đỏ có 6 chú gấu nên tính cả gấu đỏ là đứng thứ 7',
-        'Đúng, vì lấy 9 − 3 = 6 nên gấu đỏ đứng thứ 6',
-        'Sai, vì gấu đỏ đứng thứ 5 tính từ phải sang',
-        'Đúng, vì hai chiều cộng lại bằng 9',
-      ],
-      correctAnswer: 'Sai, vì bên phải gấu đỏ có 6 chú gấu nên tính cả gấu đỏ là đứng thứ 7',
-      explanation: 'Bên phải chú gấu đỏ có 9 − 3 = 6 chú gấu. Khi đếm từ phải sang, ta phải đếm thêm chính chú gấu đỏ nữa: 6 + 1 = 7 (đứng thứ 7).',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Bo nói chưa đúng và tìm vị trí đúng của chú gấu đỏ khi đếm từ phải sang:',
-      reasoningPlaceholder: 'Ví dụ: Bé Bo sai vì bên phải có 9 - 3 = ... chú gấu, thêm gấu đỏ là thứ ...',
-      reasoningKeywords: ['sai', '6', '7'],
-      reasoningSampleAnswer: 'Bé Bo nói sai vì bên phải có 9 - 3 = 6 chú gấu, tính thêm gấu đỏ thì đứng thứ 7.',
+      prompt: 'Có 9 chú gấu bông xếp hàng ngang. Chú gấu đỏ đứng thứ 3 tính từ TRÁI sang. Hỏi tính từ PHẢI sang, chú gấu đỏ đứng thứ mấy?',
+      options: ['Thứ 5', 'Thứ 6', 'Thứ 7', 'Thứ 8'],
+      correctAnswer: 'Thứ 7',
+      explanation: 'Bên phải gấu đỏ còn 9 − 3 = 6 chú gấu. Tính thêm chú gấu đỏ nữa là đứng thứ 6 + 1 = 7 từ phải sang.',
       visualModel: intervalModel(
         'Hàng 9 chú gấu — Đếm từ Trái và từ Phải',
         {

@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 6 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: CỘNG TRỪ TRONG PHẠM VI 20 & KỸ THUẬT TRÒN CHỤC (MAKE 10)
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 6 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 6.
 // ============================================================================
 
@@ -118,14 +118,14 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Cộng Qua 10 Bằng Kỹ Thuật Tròn Chục (Make 10)',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s6-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [1],
         prompt: 'Trong giỏ có 9 quả táo đỏ và 5 quả táo xanh. Hỏi trong giỏ có tất cả bao nhiêu quả táo?',
@@ -167,7 +167,7 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s6-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [2, 3],
         prompt: 'Dùng kỹ thuật Tròn chục tính: 8 + 6 = ?',
@@ -209,7 +209,7 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s6-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [3, 4],
         prompt: 'Tìm số còn thiếu: 7 + ? = 13',
@@ -250,23 +250,14 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s6-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [2, 3],
-        prompt: 'Khi tính 8 + 5, bé An tách 5 thành 2 và 3, gộp 8 + 2 = 10 rồi lấy 10 + 3 = 13. Cách làm của bé An ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Đúng, vì 8 + 2 = 10 tròn chục rồi cộng thêm 3 bằng 13',
-          'Sai, vì 8 + 5 phải bằng 14',
-          'Sai, vì không được tách số 5 thành 2 và 3',
-          'Đúng, nhưng kết quả phải là 12',
-        ],
-        correctAnswer: 'Đúng, vì 8 + 2 = 10 tròn chục rồi cộng thêm 3 bằng 13',
-        explanation: 'Bé An áp dụng rất chính xác kỹ thuật Tròn chục (Make 10): tách 5 = 2 + 3 để gộp 8 + 2 = 10, rồi 10 + 3 = 13.',
-        reasoningPrompt: 'Hãy giải thích vì sao cách tính 8 + 5 của bé An là đúng?',
-        reasoningPlaceholder: 'Ví dụ: Bé An làm đúng vì tách 5 thành 2 và 3, gộp 8 + 2 = 10 rồi 10 + 3 = 13.',
-        reasoningKeywords: ['đúng', '10', '13', '2'],
-        reasoningSampleAnswer: 'Bé An làm đúng vì tách 5 thành 2 và 3, gộp 8 + 2 = 10 rồi cộng 3 bằng 13.',
+        prompt: 'Tính 8 + 5 bằng cách gộp tròn chục (8 + 2 = 10 rồi cộng thêm 3). Kết quả là bao nhiêu?',
+        options: ['12', '13', '14', '15'],
+        correctAnswer: '13',
+        explanation: 'Tách 5 thành 2 và 3: 8 + 2 = 10, rồi 10 + 3 = 13.',
         visualModel: barModel(
           'Kiểm tra Make 10: 8 + 5',
           {
@@ -313,14 +304,14 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Phép Cộng Đôi & Cộng Không Nhớ Phạm Vi 20',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s6-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [6],
         prompt: 'Mỗi hộp có 8 chiếc bánh quy. Hỏi 2 hộp như thế có tất cả bao nhiêu chiếc bánh quy?',
@@ -362,7 +353,7 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s6-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [8],
         prompt: 'Tính phép cộng không nhớ: 13 + 5 = ?',
@@ -401,7 +392,7 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s6-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [9],
         prompt: 'Tính nhanh bằng cách nhóm tròn 10: 7 + 3 + 6 = ?',
@@ -444,23 +435,14 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s6-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [6, 7],
-        prompt: 'Để tính 7 + 8, bé Mai dùng phép cộng đôi 7 + 7 = 14 rồi cộng thêm 1 để được 15. Cách làm của bé Mai ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Đúng, vì 8 = 7 + 1 nên 7 + 8 = 7 + 7 + 1 = 15',
-          'Sai, vì 7 + 8 phải bằng 16',
-          'Sai, vì không thể dùng phép cộng đôi cho 7 + 8',
-          'Đúng, nhưng 14 thêm 1 phải bằng 13',
-        ],
-        correctAnswer: 'Đúng, vì 8 = 7 + 1 nên 7 + 8 = 7 + 7 + 1 = 15',
-        explanation: 'Vì 8 lớn hơn 7 đúng 1 đơn vị nên 7 + 8 = (7 + 7) + 1 = 14 + 1 = 15. Bé Mai làm hoàn toàn đúng.',
-        reasoningPrompt: 'Hãy giải thích vì sao cách dùng phép cộng đôi để tính 7 + 8 của bé Mai là đúng?',
-        reasoningPlaceholder: 'Ví dụ: Bé Mai làm đúng vì 7 + 7 = 14, thêm 1 bằng 15.',
-        reasoningKeywords: ['đúng', '14', '15', '1'],
-        reasoningSampleAnswer: 'Bé Mai làm đúng vì 7 + 7 = 14 rồi cộng thêm 1 bằng 15.',
+        prompt: 'Dùng phép cộng đôi 7 + 7 = 14 rồi cộng thêm 1, hỏi 7 + 8 bằng bao nhiêu?',
+        options: ['14', '15', '16', '13'],
+        correctAnswer: '15',
+        explanation: 'Vì 8 = 7 + 1 nên 7 + 8 = 7 + 7 + 1 = 14 + 1 = 15.',
         visualModel: barModel(
           'Phép cộng gần đôi: 7 + 8',
           {
@@ -507,14 +489,14 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Trừ Qua 10 Bằng Cách Tách Số 10 & Trừ Không Nhớ',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s6-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [11],
         prompt: 'Tính phép trừ không nhớ: 17 − 4 = ?',
@@ -553,7 +535,7 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s6-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [12, 13],
         prompt: 'Trên đĩa có 13 quả dâu tây, bé ăn hết 6 quả. Hỏi trên đĩa còn lại bao nhiêu quả dâu tây?',
@@ -595,7 +577,7 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s6-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [14],
         prompt: 'Tính bằng cách tách số 10: 17 − 9 = ?',
@@ -636,23 +618,14 @@ export const GRADE1_STAGE6_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s6-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [13, 14],
-        prompt: 'Khi tính 15 − 8, bé Bo tách 15 = 10 + 5, lấy 10 − 8 = 2 rồi nói: "Vậy 15 − 8 = 2". Bé Bo nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì bé Bo quên cộng thêm 5 nên kết quả đúng phải là 2 + 5 = 7',
-          'Đúng, vì 10 − 8 = 2 nên 15 − 8 = 2',
-          'Sai, vì 15 − 8 bằng 8',
-          'Đúng, vì số 5 không cần dùng đến',
-        ],
-        correctAnswer: 'Sai, vì bé Bo quên cộng thêm 5 nên kết quả đúng phải là 2 + 5 = 7',
-        explanation: 'Khi tách 15 = 10 + 5, sau khi lấy 10 − 8 = 2 ta phải cộng lại phần 5 đơn vị lẻ: 2 + 5 = 7.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bo tính chưa đúng và kết quả đúng của 15 − 8 là bao nhiêu?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bo nói sai vì sau khi lấy 10 - 8 = 2 phải cộng thêm 5 để được 7.',
-        reasoningKeywords: ['sai', '5', '7', '2'],
-        reasoningSampleAnswer: 'Bé Bo nói sai vì sau khi lấy 10 - 8 = 2 còn phải cộng thêm 5 để được kết quả đúng là 7.',
+        prompt: 'Tính 15 − 8 bằng cách tách 15 = 10 + 5, lấy 10 − 8 = 2 rồi cộng thêm 5. Kết quả là bao nhiêu?',
+        options: ['6', '7', '8', '9'],
+        correctAnswer: '7',
+        explanation: 'Ta tách 15 = 10 + 5, lấy 10 − 8 = 2, sau đó 2 + 5 = 7.',
         visualModel: barModel(
           'Kiểm tra 15 − 8',
           {
@@ -697,7 +670,7 @@ export const GRADE1_STAGE6_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage6-final-exam',
   monthLabel: 'Chặng 6',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 6 — Cộng Trừ Phạm Vi 20 & Kỹ Thuật Make 10',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 6 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 6 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1042,23 +1015,14 @@ export const GRADE1_STAGE6_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s6-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'bar_model',
       relatedDayNumbers: [1, 2],
-      prompt: 'Trong khay có 9 quả trứng, mẹ bỏ thêm 6 quả trứng nữa. Bé Nam nói: "Trong khay có 14 quả trứng". Bé Nam nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì 9 + 6 = 9 + 1 + 5 = 15 nên trong khay có 15 quả trứng',
-        'Đúng, vì 9 + 6 = 14 quả trứng',
-        'Sai, vì trong khay có 16 quả trứng',
-        'Đúng, vì 10 + 4 = 14 quả trứng',
-      ],
-      correctAnswer: 'Sai, vì 9 + 6 = 9 + 1 + 5 = 15 nên trong khay có 15 quả trứng',
-      explanation: 'Dùng kỹ thuật Tròn chục: tách 6 = 1 + 5, gộp 9 + 1 = 10 rồi 10 + 5 = 15 quả trứng. Vậy bé Nam nói sai.',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Nam nói sai và trong khay có đúng bao nhiêu quả trứng?',
-      reasoningPlaceholder: 'Ví dụ: Bé Nam nói sai vì tách 6 thành 1 và 5, gộp 9 + 1 = 10 rồi 10 + 5 = 15 quả trứng.',
-      reasoningKeywords: ['sai', '10', '15', '5'],
-      reasoningSampleAnswer: 'Bé Nam nói sai vì 9 + 1 = 10 rồi cộng thêm 5 bằng 15 quả trứng.',
+      prompt: 'Trong khay có 9 quả trứng, mẹ bỏ thêm 6 quả trứng nữa. Hỏi trong khay có tất cả bao nhiêu quả trứng?',
+      options: ['14 quả trứng', '15 quả trứng', '16 quả trứng', '13 quả trứng'],
+      correctAnswer: '15 quả trứng',
+      explanation: 'Số trứng trong khay là: 9 + 6 = 9 + 1 + 5 = 15 quả trứng.',
       visualModel: barModel(
         'Kiểm tra 9 + 6',
         {
@@ -1093,23 +1057,14 @@ export const GRADE1_STAGE6_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s6-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'measurement',
       relatedDayNumbers: [13, 17],
-      prompt: 'Chị Hoa có 14 bông hoa, em Mai có ít hơn chị Hoa 5 bông hoa. Để tìm số hoa của Mai, bạn Bo tính 14 + 5 = 19. Bạn Bo chọn phép tính ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì em Mai có ít hơn nên phải làm phép trừ 14 − 5 = 9 bông hoa',
-        'Đúng, vì 14 + 5 = 19 bông hoa',
-        'Sai, vì phải lấy 14 − 4 = 10 bông hoa',
-        'Đúng, vì ít hơn nghĩa là cộng thêm 5',
-      ],
-      correctAnswer: 'Sai, vì em Mai có ít hơn nên phải làm phép trừ 14 − 5 = 9 bông hoa',
-      explanation: 'Vì em Mai có ÍT HƠN chị Hoa 5 bông nên phải dùng phép trừ: 14 − 5 = 9 bông hoa.',
-      reasoningPrompt: 'Hãy giải thích vì sao bạn Bo chọn phép tính sai và em Mai có bao nhiêu bông hoa?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Bo làm sai vì em Mai có ít hơn nên phải dùng phép trừ 14 - 5 = 9 bông hoa.',
-      reasoningKeywords: ['sai', 'trừ', '9', '14'],
-      reasoningSampleAnswer: 'Bạn Bo làm sai vì em Mai có ít hơn nên phải dùng phép trừ 14 - 5 = 9 bông hoa.',
+      prompt: 'Chị Hoa có 14 bông hoa, em Mai có ít hơn chị Hoa 5 bông hoa. Hỏi em Mai có bao nhiêu bông hoa?',
+      options: ['8 bông hoa', '9 bông hoa', '10 bông hoa', '19 bông hoa'],
+      correctAnswer: '9 bông hoa',
+      explanation: 'Em Mai có ít hơn chị Hoa 5 bông nên ta làm phép trừ: 14 − 5 = 9 bông hoa.',
       visualModel: barModel(
         'Tìm số hoa của em Mai',
         {

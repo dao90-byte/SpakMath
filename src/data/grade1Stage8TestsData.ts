@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 8 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: SỐ PHẠM VI 100, BẢNG TRĂM & ĐẾM NHẢY 2–5–10
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 8 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 8.
 // ============================================================================
 
@@ -120,14 +120,14 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Số Tròn Chục & Đếm Theo Nhóm 10',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s8-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2],
         prompt: 'Cô giáo có 7 hộp bút màu, mỗi hộp gồm 10 chiếc bút. Hỏi cô giáo có tất cả bao nhiêu chiếc bút màu?',
@@ -168,7 +168,7 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s8-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [3],
         prompt: 'Bác nông dân có 80 quả trứng, xếp đều vào các vỉ 10 quả. Hỏi bác xếp được mấy vỉ trứng?',
@@ -211,7 +211,7 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s8-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [4],
         prompt: 'Tính nhẩm phép cộng số tròn chục: 40 + 50 = ?',
@@ -252,23 +252,14 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s8-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2, 3],
-        prompt: 'Bé Nam có 6 bó que tính, mỗi bó có 10 que. Bé Nam nói: "Mình có tất cả 16 que tính". Bé Nam nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 6 bó 10 là 6 chục bằng 60 que tính',
-          'Đúng, vì 6 thêm 10 bằng 16 que tính',
-          'Sai, vì bé Nam có 50 que tính',
-          'Đúng, vì mỗi bó có 10 que nên 6 bó là 16 que',
-        ],
-        correctAnswer: 'Sai, vì 6 bó 10 là 6 chục bằng 60 que tính',
-        explanation: 'Mỗi bó có 10 que nên 6 bó là 6 chục = 60 que tính (không phải 6 + 10 = 16).',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Nam nói sai và bé Nam có đúng bao nhiêu que tính?',
-        reasoningPlaceholder: 'Ví dụ: Bé Nam nói sai vì 6 bó 10 là 6 chục bằng ... que tính.',
-        reasoningKeywords: ['sai', '60', '6', 'chục'],
-        reasoningSampleAnswer: 'Bé Nam nói sai vì 6 bó 10 là 6 chục, bằng 60 que tính.',
+        prompt: 'Bé Nam có 6 bó que tính, mỗi bó có 10 que tính. Hỏi bé Nam có tất cả bao nhiêu que tính?',
+        options: ['16 que tính', '50 que tính', '60 que tính', '70 que tính'],
+        correctAnswer: '60 que tính',
+        explanation: '6 bó mỗi bó 10 que là 6 chục, tức là 60 que tính.',
         visualModel: pvModel(
           'Kiểm tra 6 bó 10 que tính',
           {
@@ -313,14 +304,14 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Cấu Tạo Số Đến 100 (Chục & Đơn Vị)',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s8-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6, 7],
         prompt: 'Số gồm 4 chục và 7 đơn vị được viết là số nào?',
@@ -359,7 +350,7 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s8-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [7, 9],
         prompt: 'Chữ số hàng chục của số 85 là số nào?',
@@ -398,7 +389,7 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s8-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [8],
         prompt: 'Tính nhanh theo cấu tạo số: 74 − 4 = ?',
@@ -437,23 +428,14 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s8-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6, 7, 9],
-        prompt: 'Cô giáo đọc: "Số gồm 3 chục và 8 đơn vị". Bé Bi viết là 83. Bé Bi viết ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 3 chục đứng trước, 8 đơn vị đứng sau nên phải viết là 38',
-          'Đúng, vì số 83 có chứa cả chữ số 3 và chữ số 8',
-          'Sai, vì phải viết là 308',
-          'Đúng, vì 8 lớn hơn 3 nên viết 8 trước',
-        ],
-        correctAnswer: 'Sai, vì 3 chục đứng trước, 8 đơn vị đứng sau nên phải viết là 38',
-        explanation: 'Hàng chục viết bên trái (3), hàng đơn vị viết bên phải (8) nên số đúng là 38 (83 là 8 chục và 3 đơn vị).',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bi viết sai và viết lại số đúng giúp bé Bi nhé!',
-        reasoningPlaceholder: 'Ví dụ: Bé Bi viết sai vì 3 chục và 8 đơn vị phải viết là ...',
-        reasoningKeywords: ['sai', '38', '3', 'chục'],
-        reasoningSampleAnswer: 'Bé Bi viết sai vì 3 chục đứng trước và 8 đơn vị đứng sau nên phải viết là 38.',
+        prompt: 'Số gồm 3 chục và 8 đơn vị được viết là số nào?',
+        options: ['38', '83', '30', '88'],
+        correctAnswer: '38',
+        explanation: '3 chục đứng trước, 8 đơn vị đứng sau nên số đó là 38.',
         visualModel: pvModel(
           'Kiểm tra số gồm 3 chục và 8 đơn vị',
           {
@@ -497,14 +479,14 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — So Sánh & Sắp Xếp Số Trên Bảng Trăm',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s8-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [11],
         prompt: 'Tìm số liền trước của số 70 trên Bảng trăm.',
@@ -544,7 +526,7 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s8-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [12],
         prompt: 'Trên Bảng trăm, ô nằm ngay dưới số 46 là số nào?',
@@ -584,7 +566,7 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s8-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [13, 14],
         prompt: 'Trong ba số 58, 85, 72, số nào lớn nhất?',
@@ -627,23 +609,14 @@ export const GRADE1_STAGE8_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s8-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [13, 14],
-        prompt: 'Bé Lan so sánh hai số 49 và 51 rồi nói: "Số 49 lớn hơn số 51 vì chữ số 9 lớn hơn chữ số 1". Bé Lan nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì phải so sánh hàng chục trước: 5 chục lớn hơn 4 chục nên 51 lớn hơn 49',
-          'Đúng, vì 9 lớn hơn 1 nên 49 lớn hơn 51',
-          'Sai, vì 49 và 51 bằng nhau',
-          'Đúng, vì số nào có chữ số 9 thì luôn lớn nhất',
-        ],
-        correctAnswer: 'Sai, vì phải so sánh hàng chục trước: 5 chục lớn hơn 4 chục nên 51 lớn hơn 49',
-        explanation: 'Khi so sánh số có 2 chữ số, ta so sánh hàng chục trước: 5 chục > 4 chục nên 51 > 49.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Lan nói sai và số nào mới là số lớn hơn giữa 49 và 51?',
-        reasoningPlaceholder: 'Ví dụ: Bé Lan nói sai vì phải so sánh hàng chục trước, 51 lớn hơn 49...',
-        reasoningKeywords: ['sai', '51', '49', 'chục'],
-        reasoningSampleAnswer: 'Bé Lan nói sai vì phải so sánh hàng chục trước, 5 chục lớn hơn 4 chục nên 51 lớn hơn 49.',
+        prompt: 'Trong hai số 49 và 51, số nào lớn hơn?',
+        options: ['49', '51', 'Hai số bằng nhau', '41'],
+        correctAnswer: '51',
+        explanation: 'So sánh hàng chục trước: 5 chục lớn hơn 4 chục nên 51 lớn hơn 49.',
         visualModel: chartModel(
           'So sánh 49 và 51',
           {
@@ -689,7 +662,7 @@ export const GRADE1_STAGE8_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage8-final-exam',
   monthLabel: 'Chặng 8',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 8 — Số Phạm Vi 100, Bảng Trăm & Đếm Nhảy 2–5–10',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 8 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 8 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1030,23 +1003,14 @@ export const GRADE1_STAGE8_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s8-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'bar_model',
       relatedDayNumbers: [6, 7, 9],
-      prompt: 'Bé Hùng có 6 bó 10 que tính và 2 que tính lẻ rồi nói: "Mình có tất cả 26 que tính". Bé Hùng nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì 6 chục và 2 đơn vị phải là 62 que tính',
-        'Đúng, vì ghép chữ số 2 và 6 thành 26 que tính',
-        'Sai, vì bé Hùng có 60 que tính',
-        'Đúng, vì 2 bó 10 và 6 que lẻ là 26 que tính',
-      ],
-      correctAnswer: 'Sai, vì 6 chục và 2 đơn vị phải là 62 que tính',
-      explanation: '6 bó 10 là 6 chục (60) và 2 que lẻ là 2 đơn vị nên bé Hùng có 60 + 2 = 62 que tính.',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Hùng nói sai và bé Hùng có đúng bao nhiêu que tính?',
-      reasoningPlaceholder: 'Ví dụ: Bé Hùng nói sai vì 6 chục và 2 đơn vị là ... que tính.',
-      reasoningKeywords: ['sai', '62', '6', 'chục'],
-      reasoningSampleAnswer: 'Bé Hùng nói sai vì 6 chục và 2 đơn vị là 62 que tính.',
+      prompt: 'Bé Hùng có 6 bó 10 que tính và 2 que tính lẻ. Hỏi bé Hùng có tất cả bao nhiêu que tính?',
+      options: ['26 que tính', '60 que tính', '62 que tính', '68 que tính'],
+      correctAnswer: '62 que tính',
+      explanation: '6 chục và 2 đơn vị gộp lại là 60 + 2 = 62 que tính.',
       visualModel: pvModel(
         'Kiểm tra 6 chục và 2 đơn vị',
         {
@@ -1078,23 +1042,14 @@ export const GRADE1_STAGE8_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s8-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [12, 18],
-      prompt: 'Trên Bảng trăm, bạn Bo đứng ở ô số 34 rồi đi thẳng xuống 1 hàng và nói: "Mình đến ô số 35". Bạn Bo nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì đi xuống 1 hàng trên Bảng trăm phải cộng thêm 10 nên đến ô 44',
-        'Đúng, vì 34 thêm 1 là 35',
-        'Sai, vì đi xuống 1 hàng phải trừ 10 còn ô 24',
-        'Đúng, vì mỗi ô trên Bảng trăm đều tăng 1 khi đi xuống',
-      ],
-      correctAnswer: 'Sai, vì đi xuống 1 hàng trên Bảng trăm phải cộng thêm 10 nên đến ô 44',
-      explanation: 'Trên Bảng trăm, đi sang phải 1 ô mới cộng 1 (35), còn đi xuống 1 hàng phải cộng thêm 10: 34 + 10 = 44.',
-      reasoningPrompt: 'Hãy giải thích vì sao bạn Bo nói sai và bạn Bo đến đúng ô số mấy trên Bảng trăm?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Bo nói sai vì đi xuống 1 hàng phải cộng thêm 10, 34 + 10 = ...',
-      reasoningKeywords: ['sai', '44', '10', '34'],
-      reasoningSampleAnswer: 'Bạn Bo nói sai vì đi xuống 1 hàng trên Bảng trăm phải cộng thêm 10 nên 34 + 10 = 44.',
+      prompt: 'Trên Bảng trăm, bạn Bo đứng ở ô số 34 rồi đi thẳng xuống 1 hàng. Hỏi bạn Bo đến ô số nào?',
+      options: ['35', '43', '44', '24'],
+      correctAnswer: '44',
+      explanation: 'Đi thẳng xuống 1 hàng trên Bảng trăm thì cộng thêm 10: 34 + 10 = 44.',
       visualModel: seqModel(
         'Kiểm tra đi xuống 1 hàng từ 34 trên Bảng trăm',
         {

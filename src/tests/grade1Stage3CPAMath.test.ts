@@ -67,12 +67,13 @@ describe('Lớp 1 Chuẩn Quốc Tế — Chặng 3 (20 Ngày: 16 Ngày Học CP
     for (const rt of GRADE1_STAGE3_REVIEW_TESTS) {
       expect(rt.durationMinutes).toBe(15);
       expect(rt.questions.length).toBe(4);
+      expect(rt.questions.filter((q) => q.section === 'reasoning').length).toBe(0);
       expect(rt.questions.reduce((s, q) => s + q.points, 0)).toBe(100);
     }
 
     expect(allExamQuestions.filter((q) => q.part === 'A').length).toBe(5);
-    expect(allExamQuestions.filter((q) => q.part === 'B').length).toBe(3);
-    expect(allExamQuestions.filter((q) => q.part === 'C').length).toBe(2);
+    expect(allExamQuestions.filter((q) => q.part === 'B').length).toBe(5);
+    expect(allExamQuestions.filter((q) => q.part === 'C').length).toBe(0);
     expect(allExamQuestions.reduce((s, q) => s + q.points, 0)).toBe(100);
     expect(new Set(allExamQuestions.map((q) => q.skillDomain))).toEqual(
       new Set(['bar_model', 'interval', 'remainder', 'measurement'])

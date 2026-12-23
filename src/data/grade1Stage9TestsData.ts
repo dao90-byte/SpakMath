@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 9 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: CỘNG TRỪ SỐ CÓ 2 CHỮ SỐ TRONG PHẠM VI 100 & TOÁN SO SÁNH
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 9 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 9.
 // ============================================================================
 
@@ -120,14 +120,14 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Cộng Trừ Nhẩm Số Tròn Chục',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s9-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [1, 4],
         prompt: 'Hộp đỏ có 40 bút màu, hộp xanh có 30 bút màu. Hỏi cả hai hộp có tất cả bao nhiêu bút màu?',
@@ -169,7 +169,7 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s9-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [2],
         prompt: 'Tính nhẩm: 90 − 40 = ?',
@@ -211,7 +211,7 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s9-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [3],
         prompt: 'Tìm số tròn chục còn thiếu: ? + 30 = 80',
@@ -252,23 +252,14 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s9-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [2, 4],
-        prompt: 'Trong hộp có 80 viên bi. Bé Bi lấy ra 30 viên bi để chơi rồi nói: "Trong hộp còn lại 60 viên bi". Bé Bi nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 80 − 30 = 50 nên trong hộp còn lại 50 viên bi',
-          'Đúng, vì 80 bớt 30 còn 60 viên bi',
-          'Sai, vì trong hộp còn lại 40 viên bi',
-          'Đúng, vì 60 + 30 = 80',
-        ],
-        correctAnswer: 'Sai, vì 80 − 30 = 50 nên trong hộp còn lại 50 viên bi',
-        explanation: '8 chục bớt 3 chục còn 5 chục (80 − 30 = 50 viên bi), nên bé Bi nói sai.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bi nói sai và trong hộp còn lại đúng bao nhiêu viên bi?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bi nói sai vì 80 - 30 = ..., nên trong hộp còn lại ... viên bi.',
-        reasoningKeywords: ['sai', '50', '80', '30'],
-        reasoningSampleAnswer: 'Bé Bi nói sai vì 80 - 30 = 50, nên trong hộp còn lại 50 viên bi.',
+        prompt: 'Trong hộp có 80 viên bi. Bé Bi lấy ra 30 viên bi để chơi. Hỏi trong hộp còn lại bao nhiêu viên bi?',
+        options: ['40 viên bi', '50 viên bi', '60 viên bi', '30 viên bi'],
+        correctAnswer: '50 viên bi',
+        explanation: '8 chục trừ 3 chục bằng 5 chục: 80 − 30 = 50 viên bi.',
         visualModel: barModel(
           'Kiểm tra 80 − 30',
           {
@@ -315,14 +306,14 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Cộng Số 2 Chữ Số Không Nhớ',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s9-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [6, 7],
         prompt: 'Tính nhẩm: 35 + 40 = ?',
@@ -364,7 +355,7 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s9-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [8],
         prompt: 'Đặt tính rồi tính: 42 + 26 = ?',
@@ -406,7 +397,7 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s9-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [9],
         prompt: 'Tìm số còn thiếu: 24 + ? = 57',
@@ -447,23 +438,14 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s9-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [6, 8],
-        prompt: 'Khi tính 32 + 4, bạn Bo đặt số 4 thẳng cột với chữ số 3 rồi tính ra 72. Bạn Bo làm ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 4 ở hàng đơn vị nên phải cộng với 2: 32 + 4 = 36',
-          'Đúng, vì 3 + 4 = 7 nên kết quả là 72',
-          'Sai, vì 32 + 4 = 38',
-          'Đúng, vì số 4 đặt ở cột nào cũng được',
-        ],
-        correctAnswer: 'Sai, vì 4 ở hàng đơn vị nên phải cộng với 2: 32 + 4 = 36',
-        explanation: 'Số 4 là 4 đơn vị nên phải đặt thẳng cột hàng đơn vị (thẳng với chữ số 2): 32 + 4 = 36.',
-        reasoningPrompt: 'Hãy giải thích vì sao bạn Bo tính sai và kết quả đúng của 32 + 4 là bao nhiêu?',
-        reasoningPlaceholder: 'Ví dụ: Bạn Bo tính sai vì 4 ở hàng đơn vị nên 32 + 4 = ...',
-        reasoningKeywords: ['sai', '36', 'đơn vị', '32'],
-        reasoningSampleAnswer: 'Bạn Bo tính sai vì 4 ở hàng đơn vị nên phải tính 32 + 4 = 36.',
+        prompt: 'Tính: 32 + 4 bằng bao nhiêu?',
+        options: ['36', '38', '72', '34'],
+        correctAnswer: '36',
+        explanation: 'Số 4 ở hàng đơn vị nên cộng với 2 đơn vị: 32 + 4 = 36.',
         visualModel: pvModel(
           'Kiểm tra đặt tính: 32 + 4',
           {
@@ -510,14 +492,14 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Trừ Số 2 Chữ Số Không Nhớ',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s9-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [11, 12],
         prompt: 'Tính nhẩm: 78 − 30 = ?',
@@ -559,7 +541,7 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s9-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [13],
         prompt: 'Đặt tính rồi tính: 89 − 35 = ?',
@@ -601,7 +583,7 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s9-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [14],
         prompt: 'Tìm số còn thiếu: ? − 24 = 53',
@@ -642,23 +624,14 @@ export const GRADE1_STAGE9_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s9-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [13, 14],
-        prompt: 'Bé Lan tính 68 − 25 = 42. Bé Lan tính ĐÚNG hay SAI? Hãy dùng phép tính kiểm tra để giải thích.',
-        options: [
-          'Sai, vì 68 − 25 = 43 (thử lại: 43 + 25 = 68)',
-          'Đúng, vì 8 − 5 = 2 và 6 − 2 = 4',
-          'Sai, vì 68 − 25 = 44',
-          'Đúng, vì 42 + 25 = 68',
-        ],
-        correctAnswer: 'Sai, vì 68 − 25 = 43 (thử lại: 43 + 25 = 68)',
-        explanation: 'Ở hàng đơn vị 8 − 5 = 3 (không phải 2), nên 68 − 25 = 43. Thử lại: 43 + 25 = 68.',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Lan tính sai và nêu kết quả đúng của 68 − 25?',
-        reasoningPlaceholder: 'Ví dụ: Bé Lan tính sai vì 68 - 25 = ..., kiểm tra lại ...',
-        reasoningKeywords: ['sai', '43', '68', '25'],
-        reasoningSampleAnswer: 'Bé Lan tính sai vì 68 - 25 = 43, kiểm tra lại 43 + 25 = 68.',
+        prompt: 'Tính: 68 − 25 bằng bao nhiêu?',
+        options: ['42', '43', '44', '53'],
+        correctAnswer: '43',
+        explanation: 'Trừ hàng đơn vị 8 − 5 = 3, trừ hàng chục 6 − 2 = 4. Vậy 68 − 25 = 43.',
         visualModel: pvModel(
           'Kiểm tra phép trừ: 68 − 25',
           {
@@ -703,7 +676,7 @@ export const GRADE1_STAGE9_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage9-final-exam',
   monthLabel: 'Chặng 9',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 9 — Cộng Trừ Phạm Vi 100 & Toán So Sánh',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 9 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 9 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1054,23 +1027,14 @@ export const GRADE1_STAGE9_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s9-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [7, 8],
-      prompt: 'Bạn Tí tính nhẩm 45 + 30 = 48. Bạn Tí tính ĐÚNG hay SAI? Hãy giải thích vì sao.',
-      options: [
-        'Sai, vì 30 là 3 chục nên phải cộng vào hàng chục: 45 + 30 = 75',
-        'Đúng, vì 5 + 3 = 8 nên 45 + 30 = 48',
-        'Sai, vì 45 + 30 = 65',
-        'Đúng, vì bỏ số 0 đi rồi cộng 3 vào 45',
-      ],
-      correctAnswer: 'Sai, vì 30 là 3 chục nên phải cộng vào hàng chục: 45 + 30 = 75',
-      explanation: '30 gồm 3 chục và 0 đơn vị. Cộng 4 chục với 3 chục được 7 chục, giữ nguyên 5 đơn vị -> 45 + 30 = 75.',
-      reasoningPrompt: 'Hãy giải thích vì sao bạn Tí tính sai và kết quả đúng của 45 + 30 là bao nhiêu?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Tí tính sai vì 30 là 3 chục nên 45 + 30 = ...',
-      reasoningKeywords: ['sai', '75', 'chục', '45'],
-      reasoningSampleAnswer: 'Bạn Tí tính sai vì 30 là 3 chục, cộng 4 chục với 3 chục được 7 chục nên 45 + 30 = 75.',
+      prompt: 'Tính nhẩm: 45 + 30 bằng bao nhiêu?',
+      options: ['48', '65', '75', '85'],
+      correctAnswer: '75',
+      explanation: '30 là 3 chục, cộng vào 4 chục được 7 chục, giữ nguyên 5 đơn vị: 45 + 30 = 75.',
       visualModel: pvModel(
         'Kiểm tra 45 + 30',
         {
@@ -1105,23 +1069,14 @@ export const GRADE1_STAGE9_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s9-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'remainder',
       relatedDayNumbers: [17, 18],
-      prompt: 'Bé Nam có 58 viên bi, bé Hùng có ít hơn bé Nam 23 viên bi. Để tìm số bi của Hùng, bạn Bo làm phép cộng 58 + 23. Bạn Bo chọn phép tính ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì Hùng có ít hơn nên phải làm phép trừ 58 − 23 = 35 viên bi',
-        'Đúng, vì muốn tìm số bi của Hùng ta lấy 58 + 23 = 81 viên bi',
-        'Sai, vì phải lấy 58 − 23 = 34 viên bi',
-        'Đúng, vì ít hơn nghĩa là cộng thêm 23',
-      ],
-      correctAnswer: 'Sai, vì Hùng có ít hơn nên phải làm phép trừ 58 − 23 = 35 viên bi',
-      explanation: 'Vì bé Hùng có ÍT HƠN bé Nam 23 viên bi nên phải dùng phép trừ: 58 − 23 = 35 viên bi.',
-      reasoningPrompt: 'Hãy giải thích vì sao bạn Bo chọn phép tính sai và bé Hùng có bao nhiêu viên bi?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Bo làm sai vì bé Hùng có ít hơn nên phải dùng phép trừ 58 - 23 = ... viên bi.',
-      reasoningKeywords: ['sai', 'trừ', '35', '58'],
-      reasoningSampleAnswer: 'Bạn Bo chọn phép tính sai vì bé Hùng có ít hơn nên phải làm phép trừ 58 - 23 = 35 viên bi.',
+      prompt: 'Bé Nam có 58 viên bi, bé Hùng có ít hơn bé Nam 23 viên bi. Hỏi bé Hùng có bao nhiêu viên bi?',
+      options: ['33 viên bi', '35 viên bi', '45 viên bi', '81 viên bi'],
+      correctAnswer: '35 viên bi',
+      explanation: 'Bé Hùng có ít hơn bé Nam 23 viên bi nên ta làm phép trừ: 58 − 23 = 35 viên bi.',
       visualModel: barModel(
         'Tìm số bi của bé Hùng',
         {

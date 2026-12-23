@@ -19,9 +19,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 //       - Ngày 5  (Kiểm tra Ôn tập 1 · 15 phút): Đánh giá Ngày 1–4
 //       - Ngày 10 (Kiểm tra Ôn tập 2 · 15 phút): Đánh giá Ngày 1–9 (trọng tâm 6–9)
 //       - Ngày 15 (Kiểm tra Ôn tập 3 · 15 phút): Đánh giá Ngày 1–14 (trọng tâm 11–14)
-//     Mỗi đề gồm 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ) = 100đ.
+//     Mỗi đề gồm 4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 2 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 2.
 // ============================================================================
 
@@ -113,14 +113,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Khái Niệm Phép Cộng, Gộp Nhóm & Tìm Số Hạng',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s2-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [1, 2],
         prompt: 'Đĩa A có 5 quả dâu, đĩa B có 3 quả dâu. Gộp cả hai đĩa lại có tất cả bao nhiêu quả dâu?',
@@ -162,7 +162,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s2-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [3],
         prompt: 'Trên cành cây có 6 chú chim đang đậu. Lát sau có thêm 3 chú chim nữa bay tới đậu cùng. Hỏi trên cành có tất cả bao nhiêu chú chim?',
@@ -204,7 +204,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s2-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [4],
         prompt: 'Tìm số hạng còn thiếu trong phép cộng sau: 4 + ? = 10',
@@ -245,23 +245,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s2-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [1, 2, 4],
-        prompt: 'Nghị luận Tư duy: Hộp có tất cả 9 viên bi gồm bi xanh và bi đỏ. Bé Tí nói: "Nếu có 3 viên bi xanh thì có 5 viên bi đỏ". Bé Tí nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 3 + 5 = 8 chưa bằng 9, phải có 6 viên bi đỏ',
-          'Đúng, vì 3 và 5 gộp lại bằng 9 viên bi',
-          'Sai, vì phải có 7 viên bi đỏ mới đủ 9 viên',
-          'Đúng, vì 9 tách thành 3 và 5',
-        ],
-        correctAnswer: 'Sai, vì 3 + 5 = 8 chưa bằng 9, phải có 6 viên bi đỏ',
-        explanation: 'Nếu có 3 bi xanh và 5 bi đỏ thì tổng chỉ là 3 + 5 = 8 viên (chưa đủ 9). Vì 3 + 6 = 9 nên phải có 6 viên bi đỏ.',
-        reasoningPrompt: 'Hãy giải thích ngắn gọn vì sao bé Tí nói chưa đúng và hộp có đúng bao nhiêu viên bi đỏ?',
-        reasoningPlaceholder: 'Ví dụ: Bé Tí nói sai vì 3 cộng 5 chỉ bằng 8, nên phải có ... viên bi đỏ để đủ 9...',
-        reasoningKeywords: ['sai', '6', '8', '9'],
-        reasoningSampleAnswer: 'Bé Tí nói sai vì 3 + 5 = 8 chưa bằng 9, nên phải có 6 viên bi đỏ vì 3 + 6 = 9.',
+        prompt: 'Hộp có tất cả 9 viên bi gồm bi xanh và bi đỏ. Biết có 3 viên bi xanh, hỏi trong hộp có bao nhiêu viên bi đỏ?',
+        options: ['5 viên bi', '6 viên bi', '7 viên bi', '4 viên bi'],
+        correctAnswer: '6 viên bi',
+        explanation: 'Tách 9 thành 3 và 6 (vì 3 + 6 = 9). Vậy trong hộp có 6 viên bi đỏ.',
         visualModel: barModel(
           'Kiểm tra Liên kết số 9: 3 và ?',
           {
@@ -310,14 +301,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Đếm Tiếp, Cộng Với 0 & Khung 10',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s2-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [6, 7],
         prompt: 'Áp dụng chiến lược đếm tiếp từ số lớn để tính 3 + 7: Giữ số 7 trên trục số và đếm tiếp 3 bước, ta dừng ở số mấy?',
@@ -357,7 +348,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s2-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [8],
         prompt: 'Hộp trái trống không (0 cái kẹo), hộp phải có 9 cái kẹo. Hỏi cả hai hộp có tất cả bao nhiêu cái kẹo?',
@@ -400,7 +391,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s2-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [9],
         prompt: 'Trên Khung 10 có 5 chấm hàng trên và 4 chấm hàng dưới. Nhìn nhanh cho biết tổng số chấm là bao nhiêu?',
@@ -441,23 +432,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s2-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [7, 8],
-        prompt: 'Nghị luận Tư duy: Để tính 2 + 7, bạn An nói: "Đếm tiếp từ 7 thêm 2 bước sẽ nhanh hơn và vẫn ra đúng kết quả 9". Bạn An nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Đúng, vì 2 + 7 = 7 + 2 = 9 và đếm từ số lớn 7 chỉ cần đếm thêm 2 bước',
-          'Sai, vì phải đếm từ 2 thêm 7 bước mới đúng kết quả',
-          'Sai, vì 7 cộng thêm 2 bằng 10 chứ không phải 9',
-          'Đúng, nhưng kết quả của 2 + 7 phải là 8',
-        ],
-        correctAnswer: 'Đúng, vì 2 + 7 = 7 + 2 = 9 và đếm từ số lớn 7 chỉ cần đếm thêm 2 bước',
-        explanation: 'Khi cộng hai số, đổi chỗ hai số hạng tổng không đổi (2 + 7 = 7 + 2 = 9). Giữ số lớn 7 và đếm tiếp 2 bước (8, 9) nhanh và ít sai sót hơn nhiều.',
-        reasoningPrompt: 'Hãy giải thích vì sao bạn An nói đúng và kết quả của 2 + 7 bằng bao nhiêu?',
-        reasoningPlaceholder: 'Ví dụ: Bạn An nói đúng vì 2 + 7 cũng bằng 7 + 2 = ..., đếm từ số lớn 7 chỉ cần thêm 2 bước...',
-        reasoningKeywords: ['đúng', '9', '7', '2'],
-        reasoningSampleAnswer: 'Bạn An nói đúng vì 2 + 7 = 7 + 2 = 9, đếm tiếp từ số lớn 7 chỉ cần thêm 2 bước nên rất nhanh.',
+        prompt: 'Tính nhẩm bằng cách giữ số lớn rồi đếm tiếp: 2 + 7 bằng bao nhiêu?',
+        options: ['8', '9', '10', '7'],
+        correctAnswer: '9',
+        explanation: 'Đổi chỗ 2 + 7 = 7 + 2. Giữ 7 rồi đếm tiếp 2 bước (8, 9), được 9.',
         visualModel: seqModel(
           'Đếm tiếp từ số lớn 7 thêm 2 bước',
           {
@@ -504,14 +486,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Giao Hoán, Cộng Đôi, Bảng Cộng 10 & Cộng 3 Số',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Nghị luận Tư duy (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s2-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 13],
         prompt: 'Điền số thích hợp vào dấu hỏi chấm để cân bằng hai vế: 3 + 7 = 6 + ?',
@@ -553,7 +535,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s2-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [12],
         prompt: 'Dùng mẹo Phép cộng đôi (4 + 4 = 8) để tính nhanh: 4 + 5 = ?',
@@ -595,7 +577,7 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s2-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [14],
         prompt: 'Tính nhanh phép cộng 3 số sau: 2 + 5 + 3 = ?',
@@ -638,23 +620,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s2-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 13, 14],
-        prompt: 'Nghị luận Tư duy: Bé Bi viết đẳng thức: 4 + 5 = 6 + 4. Bé Bi viết ĐÚNG hay SAI? Cần sửa số 4 ở vế phải thành số mấy để hai vế bằng nhau?',
-        options: [
-          'Sai, vì 4 + 5 = 9 còn 6 + 4 = 10; cần sửa thành 6 + 3 = 9',
-          'Đúng, vì cả hai vế đều có số 4 nên bằng nhau',
-          'Sai, vì 4 + 5 = 8 nên cần sửa thành 6 + 2',
-          'Đúng, vì 4 + 5 và 6 + 4 đều bằng 9',
-        ],
-        correctAnswer: 'Sai, vì 4 + 5 = 9 còn 6 + 4 = 10; cần sửa thành 6 + 3 = 9',
-        explanation: 'Vế trái 4 + 5 = 9, còn vế phải 6 + 4 = 10 (9 khác 10). Để bằng 9 thì vế phải phải là 6 + 3 = 9.',
-        reasoningPrompt: 'Hãy giải thích vì sao đẳng thức của bé Bi sai và cần sửa số 4 ở vế phải thành số mấy?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bi viết sai vì 4 + 5 = 9 còn 6 + 4 = 10, cần sửa thành số ...',
-        reasoningKeywords: ['sai', '9', '10', '3'],
-        reasoningSampleAnswer: 'Bé Bi viết sai vì 4 + 5 = 9 còn 6 + 4 = 10; cần sửa số 4 ở vế phải thành 3 để 6 + 3 = 9.',
+        prompt: 'Điền số thích hợp vào dấu ? để hai vế bằng nhau: 4 + 5 = 6 + ?',
+        options: ['2', '3', '4', '5'],
+        correctAnswer: '3',
+        explanation: 'Vế trái có 4 + 5 = 9. Vế phải cần 6 + 3 = 9, nên dấu ? là số 3.',
         visualModel: barModel(
           'Cân bằng tổng 9: 4 + 5 = 6 + ?',
           {
@@ -695,14 +668,14 @@ export const GRADE1_STAGE2_REVIEW_TESTS: InMonthWeeklyTest[] = [
 // NGÀY 20: ĐỀ KIỂM TRA TOÀN BỘ CHẶNG 2 (30–40 PHÚT · 10 CÂU = 100Đ)
 //   - Phần A (5 câu × 10đ = 50đ): Cơ bản chuẩn Singapore CPA (đủ 4 trụ cột)
 //   - Phần B (3 câu × 10đ = 30đ): Vận dụng thực tế & Câu chuyện toán học
-//   - Phần C (2 câu × 10đ = 20đ): Nghị luận Tư duy & Giải thích toán học
+//   - Phần B (5 câu × 10đ = 50đ): Vận dụng thực tế & Tư duy Toán Lớp 1
 // ============================================================================
 
 export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage2-final-exam',
   monthLabel: 'Chặng 2',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 2 — Phép Cộng Phạm Vi 10 & Câu Chuyện Toán Học',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 2 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 2 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1052,23 +1025,14 @@ export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
     // --- PHẦN C: 2 CÂU NGHỊ LUẬN TƯ DUY ---
     {
       id: 'g1s2-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'remainder',
       relatedDayNumbers: [12, 13],
-      prompt: 'Nghị luận Tư duy 1: Bạn Bo nói: "Vì 3 + 3 = 6 nên 3 + 4 phải bằng 8". Bạn Bo nói ĐÚNG hay SAI? Hãy giải thích bằng quy tắc Gần đôi.',
-      options: [
-        'Sai, vì 3 + 4 chỉ lớn hơn 3 + 3 đúng 1 đơn vị nên kết quả là 7',
-        'Đúng, vì 4 lớn hơn 3 nên 3 + 4 bằng 8',
-        'Sai, vì 3 + 4 bằng 6 giống như 3 + 3',
-        'Đúng, vì 6 thêm 2 bằng 8',
-      ],
-      correctAnswer: 'Sai, vì 3 + 4 chỉ lớn hơn 3 + 3 đúng 1 đơn vị nên kết quả là 7',
-      explanation: 'Vì 4 hơn 3 đúng 1 đơn vị nên tổng 3 + 4 chỉ lớn hơn tổng 3 + 3 = 6 đúng 1 đơn vị: 6 + 1 = 7 (không phải 8).',
-      reasoningPrompt: 'Hãy giải thích ngắn gọn vì sao bạn Bo nói sai và kết quả đúng của 3 + 4 bằng bao nhiêu?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Bo nói sai vì 3 + 3 = 6, mà 4 hơn 3 đúng 1 nên 3 + 4 = ...',
-      reasoningKeywords: ['sai', '7', '6', '1'],
-      reasoningSampleAnswer: 'Bạn Bo nói sai vì 3 + 3 = 6, mà 4 chỉ hơn 3 đúng 1 đơn vị nên 3 + 4 = 6 + 1 = 7.',
+      prompt: 'Biết 3 + 3 = 6. Dùng quy tắc cộng gần đôi, hỏi 3 + 4 bằng bao nhiêu?',
+      options: ['6', '7', '8', '9'],
+      correctAnswer: '7',
+      explanation: 'Vì 4 nhiều hơn 3 đúng 1 đơn vị nên 3 + 4 = 6 + 1 = 7.',
       visualModel: barModel(
         'Kiểm chứng Gần đôi: 3 + 4',
         {
@@ -1103,23 +1067,14 @@ export const GRADE1_STAGE2_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s2-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [16, 18, 19],
-      prompt: 'Nghị luận Tư duy 2: Có 2 hộp kẹo: Hộp A có 4 viên, Hộp B có 6 viên. Nếu chuyển 2 viên kẹo từ Hộp B sang Hộp A thì tổng số kẹo của cả hai hộp có thay đổi không? Tổng lúc sau là bao nhiêu viên?',
-      options: [
-        'Không thay đổi, vì chỉ chuyển qua lại giữa hai hộp nên tổng vẫn là 10 viên kẹo',
-        'Có thay đổi, vì Hộp A tăng thêm nên tổng thành 12 viên kẹo',
-        'Có thay đổi, vì Hộp B giảm đi nên tổng còn 8 viên kẹo',
-        'Không thay đổi và tổng là 8 viên kẹo',
-      ],
-      correctAnswer: 'Không thay đổi, vì chỉ chuyển qua lại giữa hai hộp nên tổng vẫn là 10 viên kẹo',
-      explanation: 'Ban đầu cả hai hộp có 4 + 6 = 10 viên. Sau khi chuyển 2 viên từ B sang A thì Hộp A có 6 viên, Hộp B có 4 viên; tổng vẫn là 6 + 4 = 10 viên kẹo (bảo toàn tổng).',
-      reasoningPrompt: 'Hãy giải thích vì sao tổng số kẹo không thay đổi và viết phép cộng lúc sau?',
-      reasoningPlaceholder: 'Ví dụ: Tổng không thay đổi vì chỉ chuyển qua lại giữa hai hộp, lúc sau 6 + 4 vẫn bằng ...',
-      reasoningKeywords: ['không', '10', '6', '4'],
-      reasoningSampleAnswer: 'Tổng số kẹo không thay đổi vì chỉ chuyển qua lại giữa hai hộp; lúc sau hộp A có 6 và hộp B có 4 nên 6 + 4 = 10 viên.',
+      prompt: 'Hộp A có 4 viên kẹo, Hộp B có 6 viên kẹo. Nếu chuyển 2 viên kẹo từ Hộp B sang Hộp A thì cả hai hộp có tất cả bao nhiêu viên kẹo?',
+      options: ['8 viên kẹo', '9 viên kẹo', '10 viên kẹo', '12 viên kẹo'],
+      correctAnswer: '10 viên kẹo',
+      explanation: 'Chỉ chuyển kẹo qua lại giữa hai hộp nên tổng số kẹo không đổi: 4 + 6 = 10 viên kẹo.',
       visualModel: barModel(
         'Bảo toàn tổng khi chuyển kẹo giữa 2 hộp',
         {

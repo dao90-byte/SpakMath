@@ -101,10 +101,11 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
   const examPartCCount = examQuestions.filter((q) => q.part === 'C').length;
   const examDurationText =
     monthProgram.finalExam.durationRangeLabel || `${monthProgram.finalExam.durationMinutes} phút`;
-  const examSummaryBadge =
-    examPartCCount > 0
-      ? `${examPartACount} Cơ bản · ${examPartBCount} Olympic · ${examPartCCount} Nghị luận · ${examDurationText}`
-      : `${examQuestions.length} câu Cơ bản & Tư duy Olympic · ${examDurationText}`;
+  const examSummaryBadge = monthProgram.grade === 1
+    ? `${examPartACount} Cơ bản · ${examPartBCount} Vận dụng · ${examDurationText}`
+    : examPartCCount > 0
+    ? `${examPartACount} Cơ bản · ${examPartBCount} Olympic · ${examPartCCount} Nghị luận · ${examDurationText}`
+    : `${examQuestions.length} câu Cơ bản & Tư duy Olympic · ${examDurationText}`;
 
   // Sequential unlock + Weekly 15-minute test gate:
   // Session 1 is open; Session N opens when Session N-1 is completed AND all prior weeks' 15-minute tests are passed
@@ -792,7 +793,11 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                     {isReviewTestDay && (
                       <div className="pt-1 flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
                         <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>Ngày Kiểm tra Ôn tập · 3 Tính toán + 1 Nghị luận (100đ)</span>
+                        <span>
+                          {isGrade1
+                            ? 'Ngày Kiểm tra Ôn tập · 4 câu Thực hành (100đ)'
+                            : 'Ngày Kiểm tra Ôn tập · 3 Tính toán + 1 Nghị luận (100đ)'}
+                        </span>
                       </div>
                     )}
 
@@ -866,13 +871,21 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
 
                               <span className="inline-flex items-center gap-1 text-[color:var(--mm-cyan-text)]">
                                 <Calculator className="w-3.5 h-3.5 text-[color:var(--mm-cyan-accent)]" aria-hidden="true" />
-                                <span>{wtCalcQs.length} câu Tính toán ({wtCalcMax}đ)</span>
+                                <span>
+                                  {wtReasonQs.length > 0
+                                    ? `${wtCalcQs.length} câu Tính toán (${wtCalcMax}đ)`
+                                    : `${wtCalcQs.length} câu Thực hành (${wtCalcMax}đ)`}
+                                </span>
                               </span>
-                              <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)]">·</span>
-                              <span className="inline-flex items-center gap-1 text-[color:var(--mm-violet-text)]">
-                                <MessageSquareQuote className="w-3.5 h-3.5 text-[color:var(--mm-violet-accent)]" aria-hidden="true" />
-                                <span>{wtReasonQs.length} câu Nghị luận ({wtReasonMax}đ)</span>
-                              </span>
+                              {wtReasonQs.length > 0 && (
+                                <>
+                                  <span aria-hidden="true" className="text-[color:var(--mm-ink-muted)]">·</span>
+                                  <span className="inline-flex items-center gap-1 text-[color:var(--mm-violet-text)]">
+                                    <MessageSquareQuote className="w-3.5 h-3.5 text-[color:var(--mm-violet-accent)]" aria-hidden="true" />
+                                    <span>{wtReasonQs.length} câu Nghị luận ({wtReasonMax}đ)</span>
+                                  </span>
+                                </>
+                              )}
                             </div>
 
                             <h3 className="text-xl sm:text-2xl font-black font-display text-[color:var(--mm-ink-primary)]">
@@ -881,11 +894,17 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
 
                             <p className="text-xs sm:text-sm text-[color:var(--mm-ink-secondary)]">
                               {isPassed
-                                ? `Đã vượt qua xuất sắc với ${wtResult.totalScore}/100 điểm (Tính toán: ${wtResult.calculationScore}/${wtCalcMax}đ · Nghị luận: ${wtResult.reasoningScore}/${wtReasonMax}đ). ${
-                                    weeklyTestAfterThisDay.unlocksDayNumber
-                                      ? `Đã mở khóa Tuần ${weeklyTestAfterThisDay.weekNumber + 1} (từ ${unitLabel} ${weeklyTestAfterThisDay.unlocksDayNumber})!`
-                                      : `Đã hoàn tất trọn vẹn ${totalWeeks} tuần học!`
-                                  }`
+                                ? wtReasonQs.length > 0
+                                  ? `Đã vượt qua xuất sắc với ${wtResult.totalScore}/100 điểm (Tính toán: ${wtResult.calculationScore}/${wtCalcMax}đ · Nghị luận: ${wtResult.reasoningScore}/${wtReasonMax}đ). ${
+                                      weeklyTestAfterThisDay.unlocksDayNumber
+                                        ? `Đã mở khóa Tuần ${weeklyTestAfterThisDay.weekNumber + 1} (từ ${unitLabel} ${weeklyTestAfterThisDay.unlocksDayNumber})!`
+                                        : `Đã hoàn tất trọn vẹn ${totalWeeks} tuần học!`
+                                    }`
+                                  : `Đã vượt qua xuất sắc với ${wtResult.totalScore}/100 điểm. ${
+                                      weeklyTestAfterThisDay.unlocksDayNumber
+                                        ? `Đã mở khóa Tuần ${weeklyTestAfterThisDay.weekNumber + 1} (từ ${unitLabel} ${weeklyTestAfterThisDay.unlocksDayNumber})!`
+                                        : `Đã hoàn tất trọn vẹn ${totalWeeks} tuần học!`
+                                    }`
                                 : wtUnlocked
                                 ? effectiveUnlockAll
                                   ? `Đã mở khóa sẵn · Làm bài kiểm tra 15 phút để đánh giá năng lực tuần (mục tiêu ≥ ${weeklyTestAfterThisDay.passingScore}/100 điểm).`

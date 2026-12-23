@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 4 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: HÌNH HỌC 2D, KHỐI 3D & QUY LUẬT KHÔNG GIAN
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 4 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 4.
 // ============================================================================
 
@@ -118,14 +118,14 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Hình Phẳng 2D & Phân Loại',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s4-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [1, 2],
         prompt: 'Bé vẽ 1 hình vuông và 1 hình tam giác tách rời nhau. Hỏi cả hai hình có tất cả bao nhiêu cạnh thẳng?',
@@ -167,7 +167,7 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s4-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [3],
         prompt: 'Bức tranh đoàn tàu gồm 3 hình vuông làm toa tàu, 4 hình tròn làm bánh xe và 2 hình tam giác trang trí. Hỏi bức tranh có tất cả bao nhiêu hình?',
@@ -211,7 +211,7 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s4-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [4],
         prompt: 'Trên bảng có 8 hình tròn và 5 hình chữ nhật. Hỏi số hình tròn nhiều hơn số hình chữ nhật bao nhiêu hình?',
@@ -252,23 +252,14 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s4-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [1, 2],
-        prompt: 'Bé Bo nói: "Hình tròn có 1 cạnh thẳng và hình tam giác có 3 cạnh thẳng". Bé Bo nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì hình tròn có 0 cạnh thẳng (chỉ có đường cong khép kín), còn tam giác có 3 cạnh thẳng',
-          'Đúng, vì hình tròn có 1 cạnh thẳng uốn cong lại',
-          'Sai, vì hình tam giác có 4 cạnh thẳng',
-          'Đúng, vì hình tròn có 1 đỉnh và 1 cạnh',
-        ],
-        correctAnswer: 'Sai, vì hình tròn có 0 cạnh thẳng (chỉ có đường cong khép kín), còn tam giác có 3 cạnh thẳng',
-        explanation: 'Hình tròn được tạo bởi đường cong khép kín nên có 0 cạnh thẳng (không phải 1 cạnh thẳng).',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bo nói sai và hình tròn có bao nhiêu cạnh thẳng?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bo nói sai vì hình tròn có 0 cạnh thẳng, chỉ có đường cong khép kín.',
-        reasoningKeywords: ['sai', '0', 'hình tròn', 'cong'],
-        reasoningSampleAnswer: 'Bé Bo nói sai vì hình tròn chỉ có đường cong khép kín nên có 0 cạnh thẳng.',
+        prompt: 'Hình tròn có bao nhiêu cạnh thẳng?',
+        options: ['0 cạnh thẳng', '1 cạnh thẳng', '2 cạnh thẳng', '3 cạnh thẳng'],
+        correctAnswer: '0 cạnh thẳng',
+        explanation: 'Hình tròn chỉ có đường cong khép kín nên có 0 cạnh thẳng.',
         visualModel: pvModel(
           'Kiểm tra số cạnh thẳng của hình tròn',
           {
@@ -309,14 +300,14 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Khối Hình 3D Trong Đời Sống',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s4-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [6],
         prompt: 'Một viên xúc xắc dạng khối lập phương có bao nhiêu mặt hình vuông?',
@@ -356,7 +347,7 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s4-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [8],
         prompt: 'Bé xếp một bậc thang gồm 3 tầng: tầng 1 có 4 khối, tầng 2 có 3 khối, tầng 3 có 2 khối. Hỏi bậc thang có tất cả bao nhiêu khối?',
@@ -400,7 +391,7 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s4-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [9],
         prompt: 'Bé có 10 khối gỗ. Bé dùng 6 khối để xếp tòa tháp. Hỏi bé còn lại bao nhiêu khối gỗ?',
@@ -441,23 +432,14 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s4-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [6, 7],
-        prompt: 'Bé Na muốn xếp 2 khối chồng lên nhau cho thật vững chắc. Bé chọn 2 quả bóng (khối cầu) để chồng lên nhau. Cách chọn của bé Na có HỢP LÝ không? Vì sao?',
-        options: [
-          'Không hợp lý, vì khối cầu có 0 mặt phẳng nên bị lăn và không chồng vững lên nhau được; nên chọn khối lập phương có 6 mặt phẳng',
-          'Hợp lý, vì khối cầu có 6 mặt phẳng nên chồng rất vững',
-          'Hợp lý, vì quả bóng không bao giờ lăn',
-          'Không hợp lý, vì khối cầu chỉ có 2 mặt phẳng',
-        ],
-        correctAnswer: 'Không hợp lý, vì khối cầu có 0 mặt phẳng nên bị lăn và không chồng vững lên nhau được; nên chọn khối lập phương có 6 mặt phẳng',
-        explanation: 'Khối cầu có 0 mặt phẳng nên rất dễ lăn, không thể xếp chồng vững. Cần chọn khối lập phương (6 mặt phẳng) hoặc khối hộp chữ nhật.',
-        reasoningPrompt: 'Hãy giải thích vì sao không thể xếp chồng 2 khối cầu lên nhau và nên chọn khối nào thay thế?',
-        reasoningPlaceholder: 'Ví dụ: Không hợp lý vì khối cầu có 0 mặt phẳng nên dễ lăn; nên chọn khối lập phương có 6 mặt phẳng.',
-        reasoningKeywords: ['không', 'lăn', '0', 'lập phương'],
-        reasoningSampleAnswer: 'Không hợp lý vì khối cầu có 0 mặt phẳng nên dễ lăn; nên chọn khối lập phương có 6 mặt phẳng.',
+        prompt: 'Bé Na chọn khối lập phương để xếp chồng cho vững chắc. Hỏi mỗi khối lập phương có bao nhiêu mặt phẳng?',
+        options: ['2 mặt phẳng', '4 mặt phẳng', '6 mặt phẳng', '8 mặt phẳng'],
+        correctAnswer: '6 mặt phẳng',
+        explanation: 'Khối lập phương có 6 mặt phẳng hình vuông nên xếp chồng lên nhau rất vững chắc.',
         visualModel: chartModel(
           'So sánh mặt phẳng của khối lập phương và khối trụ',
           {
@@ -502,14 +484,14 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Ghép & Cắt Hình Sáng Tạo',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s4-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [11],
         prompt: 'Mỗi hình vuông được ghép từ 2 mảnh tam giác vuông. Hỏi để ghép 3 hình vuông như vậy cần tất cả bao nhiêu mảnh tam giác?',
@@ -553,7 +535,7 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s4-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [12],
         prompt: 'Một bộ xếp hình Tangram chuẩn có 7 mảnh. Bé đã xếp 3 mảnh làm đầu chú chó. Hỏi bé còn bao nhiêu mảnh để xếp thân và đuôi chú chó?',
@@ -595,7 +577,7 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s4-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [13, 14],
         prompt: 'Một chiếc bánh hình chữ nhật được cắt đều thành 8 miếng. Bé ăn 3 miếng và em ăn 2 miếng. Hỏi còn lại bao nhiêu miếng bánh?',
@@ -638,23 +620,14 @@ export const GRADE1_STAGE4_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s4-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [11, 13],
-        prompt: 'Bé Minh có 2 tờ giấy hình vuông. Bé cắt đôi mỗi tờ giấy thành 2 hình tam giác rồi nói: "Mình có tất cả 3 hình tam giác". Bé Minh nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì mỗi tờ cắt được 2 hình tam giác nên 2 tờ cắt được 2 + 2 = 4 hình tam giác',
-          'Đúng, vì 2 tờ cộng 1 nhát cắt bằng 3 hình tam giác',
-          'Sai, vì 2 tờ cắt đôi chỉ được 2 hình tam giác',
-          'Đúng, vì cắt đôi luôn ra 3 mảnh',
-        ],
-        correctAnswer: 'Sai, vì mỗi tờ cắt được 2 hình tam giác nên 2 tờ cắt được 2 + 2 = 4 hình tam giác',
-        explanation: 'Mỗi tờ giấy cắt đôi được 2 hình tam giác, vậy 2 tờ giấy cắt được: 2 + 2 = 4 hình tam giác (không phải 3).',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Minh nói sai và bé Minh cắt được đúng bao nhiêu hình tam giác?',
-        reasoningPlaceholder: 'Ví dụ: Bé Minh nói sai vì mỗi tờ được 2 tam giác nên 2 tờ được 2 + 2 = 4 hình tam giác.',
-        reasoningKeywords: ['sai', '4', '2', 'tam giác'],
-        reasoningSampleAnswer: 'Bé Minh nói sai vì mỗi tờ cắt đôi được 2 tam giác nên 2 tờ được 2 + 2 = 4 hình tam giác.',
+        prompt: 'Bé Minh có 2 tờ giấy hình vuông. Bé cắt đôi mỗi tờ giấy thành 2 hình tam giác. Hỏi bé Minh có tất cả bao nhiêu hình tam giác?',
+        options: ['2 tam giác', '3 tam giác', '4 tam giác', '5 tam giác'],
+        correctAnswer: '4 tam giác',
+        explanation: 'Mỗi hình vuông cắt thành 2 hình tam giác, nên 2 hình vuông cắt được 2 + 2 = 4 hình tam giác.',
         visualModel: barModel(
           'Cắt đôi 2 tờ giấy vuông: 2 + 2',
           {
@@ -699,7 +672,7 @@ export const GRADE1_STAGE4_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage4-final-exam',
   monthLabel: 'Chặng 4',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 4 — Hình Học 2D, Khối 3D & Quy Luật Không Gian',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 4 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 4 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1044,23 +1017,14 @@ export const GRADE1_STAGE4_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s4-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [2, 3],
-      prompt: 'Bé Lan xếp 2 hình tam giác tách rời nhau rồi nói: "Cả 2 hình có tất cả 8 cạnh". Bé Lan nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì mỗi hình tam giác có 3 cạnh nên 2 hình tam giác có 3 + 3 = 6 cạnh',
-        'Đúng, vì mỗi hình tam giác có 4 cạnh nên 4 + 4 = 8 cạnh',
-        'Sai, vì 2 hình tam giác chỉ có 5 cạnh',
-        'Đúng, vì 3 + 3 = 8 cạnh',
-      ],
-      correctAnswer: 'Sai, vì mỗi hình tam giác có 3 cạnh nên 2 hình tam giác có 3 + 3 = 6 cạnh',
-      explanation: 'Mỗi hình tam giác có đúng 3 cạnh thẳng, vậy 2 hình tam giác tách rời có: 3 + 3 = 6 cạnh (không phải 8 cạnh).',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Lan nói sai và 2 hình tam giác tách rời có tất cả bao nhiêu cạnh?',
-      reasoningPlaceholder: 'Ví dụ: Bé Lan nói sai vì mỗi tam giác có 3 cạnh nên 2 tam giác có 3 + 3 = 6 cạnh.',
-      reasoningKeywords: ['sai', '3', '6', 'cạnh'],
-      reasoningSampleAnswer: 'Bé Lan nói sai vì mỗi hình tam giác có 3 cạnh nên 2 hình tam giác có 3 + 3 = 6 cạnh.',
+      prompt: 'Bé Lan xếp 2 hình tam giác tách rời nhau. Hỏi cả 2 hình tam giác đó có tất cả bao nhiêu cạnh?',
+      options: ['5 cạnh', '6 cạnh', '7 cạnh', '8 cạnh'],
+      correctAnswer: '6 cạnh',
+      explanation: 'Mỗi hình tam giác có 3 cạnh, nên 2 hình tam giác tách rời có tất cả 3 + 3 = 6 cạnh.',
       visualModel: barModel(
         'Kiểm tra số cạnh của 2 hình tam giác',
         {
@@ -1095,23 +1059,14 @@ export const GRADE1_STAGE4_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s4-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'measurement',
       relatedDayNumbers: [6, 7],
-      prompt: 'Bé Nam cầm 1 lon nước ngọt (khối trụ) và 1 viên xúc xắc (khối lập phương), rồi nói: "Khối trụ có nhiều mặt phẳng hơn khối lập phương". Bé Nam nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì khối trụ chỉ có 2 mặt đáy phẳng còn khối lập phương có 6 mặt phẳng (nhiều hơn 4 mặt)',
-        'Đúng, vì khối trụ có 8 mặt phẳng còn lập phương có 6 mặt',
-        'Đúng, vì khối trụ và khối lập phương đều có 6 mặt phẳng',
-        'Sai, vì khối trụ có 0 mặt phẳng',
-      ],
-      correctAnswer: 'Sai, vì khối trụ chỉ có 2 mặt đáy phẳng còn khối lập phương có 6 mặt phẳng (nhiều hơn 4 mặt)',
-      explanation: 'Khối trụ chỉ có 2 mặt đáy phẳng hình tròn, trong khi khối lập phương có tới 6 mặt phẳng hình vuông (6 > 2).',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Nam nói sai bằng cách nêu số mặt phẳng của mỗi khối?',
-      reasoningPlaceholder: 'Ví dụ: Bé Nam nói sai vì khối trụ chỉ có 2 mặt phẳng còn khối lập phương có 6 mặt phẳng.',
-      reasoningKeywords: ['sai', '2', '6', 'mặt'],
-      reasoningSampleAnswer: 'Bé Nam nói sai vì khối trụ chỉ có 2 mặt đáy phẳng còn khối lập phương có 6 mặt phẳng.',
+      prompt: 'Khối lập phương có 6 mặt phẳng, khối trụ có 2 mặt phẳng. Hỏi khối lập phương có nhiều hơn khối trụ bao nhiêu mặt phẳng?',
+      options: ['2 mặt phẳng', '3 mặt phẳng', '4 mặt phẳng', '5 mặt phẳng'],
+      correctAnswer: '4 mặt phẳng',
+      explanation: 'Khối lập phương nhiều hơn khối trụ: 6 − 2 = 4 mặt phẳng.',
       visualModel: barModel(
         'So sánh số mặt phẳng: Lập phương (6) và Trụ (2)',
         {

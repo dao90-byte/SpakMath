@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 5 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: SỐ PHẠM VI 20, KHUNG MƯỜI (TEN-FRAME) & CHỤC – ĐƠN VỊ
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 5 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 5.
 // ============================================================================
 
@@ -118,14 +118,14 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Đếm & Tạo Nhóm 10 Đến 20',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s5-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2],
         prompt: 'Khung Mười thứ nhất có đủ 10 quả táo, Khung Mười thứ hai có 6 quả táo. Hỏi có tất cả bao nhiêu quả táo?',
@@ -167,7 +167,7 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s5-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [3],
         prompt: 'Bé xếp 19 chiếc bánh vào 2 khay. Khay thứ nhất đã xếp đủ 10 chiếc bánh. Hỏi khay thứ hai có bao nhiêu chiếc bánh?',
@@ -209,7 +209,7 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s5-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [4],
         prompt: 'Trên 2 Khung Mười đang có 14 chấm tròn. Hỏi cần vẽ thêm bao nhiêu chấm tròn nữa để lấp đầy đủ 20 chấm tròn?',
@@ -250,23 +250,14 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s5-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'measurement',
         relatedDayNumbers: [1, 2, 4],
-        prompt: 'Bé Bi xếp đầy 1 Khung Mười (10 viên bi) và xếp thêm 5 viên bi ở Khung thứ hai rồi nói: "Mình có tất cả 14 viên bi". Bé Bi nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 10 thêm 5 bằng 15 nên bé Bi có 15 viên bi',
-          'Đúng, vì 10 thêm 5 bằng 14 viên bi',
-          'Sai, vì bé Bi có 16 viên bi',
-          'Đúng, vì 14 gồm 10 và 5',
-        ],
-        correctAnswer: 'Sai, vì 10 thêm 5 bằng 15 nên bé Bi có 15 viên bi',
-        explanation: '1 Khung Mười đầy là 10 viên bi, thêm 5 viên bi là 10 + 5 = 15 viên bi (không phải 14).',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bi nói sai và bé Bi có đúng bao nhiêu viên bi?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bi nói sai vì 10 + 5 = ..., nên bé Bi có ... viên bi.',
-        reasoningKeywords: ['sai', '15', '10', '5'],
-        reasoningSampleAnswer: 'Bé Bi nói sai vì 10 + 5 = 15, nên bé Bi có tất cả 15 viên bi.',
+        prompt: 'Bé Bi xếp đầy 1 Khung Mười (10 viên bi) và xếp thêm 5 viên bi ở Khung thứ hai. Hỏi bé Bi có tất cả bao nhiêu viên bi?',
+        options: ['14 viên bi', '15 viên bi', '16 viên bi', '13 viên bi'],
+        correctAnswer: '15 viên bi',
+        explanation: '10 viên bi và thêm 5 viên bi là 10 + 5 = 15 viên bi.',
         visualModel: barModel(
           'Kiểm tra 10 và 5 trên Hai Khung Mười',
           {
@@ -313,14 +304,14 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Hàng Chục & Hàng Đơn Vị',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s5-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6, 7],
         prompt: 'Số gồm 1 chục và 7 đơn vị là số nào?',
@@ -360,7 +351,7 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s5-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [7],
         prompt: 'Trong số 20, chữ số ở hàng chục là số mấy?',
@@ -396,7 +387,7 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s5-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [8, 9],
         prompt: 'Tính nhẩm nhanh theo cấu tạo số: 18 − 10 = ?',
@@ -437,23 +428,14 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s5-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [6, 7, 8],
-        prompt: 'Bạn Nam nói: "Số 13 gồm 3 chục và 1 đơn vị". Bạn Nam nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì số 13 gồm 1 chục và 3 đơn vị',
-          'Đúng, vì số 13 có chữ số 3 nên có 3 chục',
-          'Sai, vì số 13 gồm 2 chục và 3 đơn vị',
-          'Đúng, vì 3 chục là 10 và 1 đơn vị là 3',
-        ],
-        correctAnswer: 'Sai, vì số 13 gồm 1 chục và 3 đơn vị',
-        explanation: 'Chữ số đứng trước (bên trái) là hàng chục (1 chục), chữ số đứng sau (bên phải) là hàng đơn vị (3 đơn vị). Vậy 13 gồm 1 chục và 3 đơn vị.',
-        reasoningPrompt: 'Hãy giải thích vì sao bạn Nam nói sai và số 13 gồm mấy chục, mấy đơn vị?',
-        reasoningPlaceholder: 'Ví dụ: Bạn Nam nói sai vì số 13 gồm ... chục và ... đơn vị.',
-        reasoningKeywords: ['sai', '1', 'chục', '3'],
-        reasoningSampleAnswer: 'Bạn Nam nói sai vì số 13 gồm 1 chục và 3 đơn vị, không phải 3 chục.',
+        prompt: 'Số 13 gồm mấy chục và 3 đơn vị?',
+        options: ['1 chục', '2 chục', '3 chục', '0 chục'],
+        correctAnswer: '1 chục',
+        explanation: 'Số 13 gồm 1 chục (10) và 3 đơn vị.',
         visualModel: pvModel(
           'Kiểm tra cấu tạo số 13',
           {
@@ -497,14 +479,14 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — So Sánh & Sắp Xếp Số Phạm Vi 20',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s5-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 13],
         prompt: 'Trong các số 14, 19, 12, 17, số nào là số LỚN NHẤT?',
@@ -551,7 +533,7 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s5-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [12],
         prompt: 'Bé An có 17 quả dâu, bé Bình có 13 quả dâu. Hỏi bé An có nhiều hơn bé Bình bao nhiêu quả dâu?',
@@ -593,7 +575,7 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s5-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [14],
         prompt: 'Xếp các số 18, 12, 15 theo thứ tự từ BÉ đến LỚN. Hỏi số đứng Ở GIỮA là số nào?',
@@ -637,23 +619,14 @@ export const GRADE1_STAGE5_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s5-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 13],
-        prompt: 'Bạn Bo nói: "Số 9 lớn hơn số 12 vì chữ số 9 lớn hơn chữ số 1 và 2". Bạn Bo nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì số 12 có 1 chục còn số 9 chưa đủ 1 chục nên 12 lớn hơn 9',
-          'Đúng, vì chữ số 9 lớn hơn chữ số 2',
-          'Sai, vì 9 và 12 bằng nhau',
-          'Đúng, vì số có 1 chữ số luôn lớn hơn',
-        ],
-        correctAnswer: 'Sai, vì số 12 có 1 chục còn số 9 chưa đủ 1 chục nên 12 lớn hơn 9',
-        explanation: 'Số 12 có 1 chục và 2 đơn vị (12 > 10), còn số 9 có 0 chục và 9 đơn vị (9 < 10). Vậy 12 lớn hơn 9.',
-        reasoningPrompt: 'Hãy giải thích vì sao bạn Bo nói sai và số nào lớn hơn giữa 9 và 12?',
-        reasoningPlaceholder: 'Ví dụ: Bạn Bo nói sai vì 12 có 1 chục nên 12 lớn hơn 9.',
-        reasoningKeywords: ['sai', '12', 'chục', '9'],
-        reasoningSampleAnswer: 'Bạn Bo nói sai vì số 12 có 1 chục còn số 9 chưa đủ 1 chục, nên 12 lớn hơn 9.',
+        prompt: 'Trong hai số 9 và 12, số nào lớn hơn?',
+        options: ['9', '12', 'Hai số bằng nhau', '10'],
+        correctAnswer: '12',
+        explanation: 'Số 12 là số có 2 chữ số (1 chục và 2 đơn vị) nên 12 lớn hơn 9.',
         visualModel: pvModel(
           'So sánh 12 và 9 theo hàng chục',
           {
@@ -695,7 +668,7 @@ export const GRADE1_STAGE5_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage5-final-exam',
   monthLabel: 'Chặng 5',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 5 — Số Phạm Vi 20, Khung Mười & Chục – Đơn Vị',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 5 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 5 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1043,23 +1016,14 @@ export const GRADE1_STAGE5_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s5-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'bar_model',
       relatedDayNumbers: [6, 7, 8],
-      prompt: 'Bé Lan nói: "Số 20 gồm 1 chục và 2 đơn vị". Bé Lan nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì số 20 gồm 2 chục và 0 đơn vị',
-        'Đúng, vì số 20 có chữ số 2',
-        'Sai, vì số 20 gồm 1 chục và 9 đơn vị',
-        'Đúng, vì 1 chục thêm 2 đơn vị bằng 20',
-      ],
-      correctAnswer: 'Sai, vì số 20 gồm 2 chục và 0 đơn vị',
-      explanation: 'Số 20 bằng 10 + 10 nên gồm 2 chục và 0 đơn vị (còn 1 chục và 2 đơn vị là số 12).',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Lan nói sai và số 20 gồm mấy chục, mấy đơn vị?',
-      reasoningPlaceholder: 'Ví dụ: Bé Lan nói sai vì số 20 gồm ... chục và ... đơn vị.',
-      reasoningKeywords: ['sai', '2', 'chục', '0'],
-      reasoningSampleAnswer: 'Bé Lan nói sai vì số 20 gồm 2 chục và 0 đơn vị, không phải 1 chục và 2 đơn vị.',
+      prompt: 'Số 20 gồm mấy chục và 0 đơn vị?',
+      options: ['1 chục', '2 chục', '3 chục', '20 chục'],
+      correctAnswer: '2 chục',
+      explanation: 'Số 20 gồm 2 chục và 0 đơn vị.',
       visualModel: pvModel(
         'Kiểm tra cấu tạo số 20',
         {
@@ -1088,23 +1052,14 @@ export const GRADE1_STAGE5_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s5-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'interval',
       relatedDayNumbers: [16, 17, 18],
-      prompt: 'Bé Minh đếm lùi từ 20 như sau: "20, 19, 17, 16". Bé Minh đếm ĐÚNG hay SAI? Bé đã bỏ quên số nào?',
-      options: [
-        'Sai, vì bé Minh bỏ quên số 18 ở giữa 19 và 17',
-        'Đúng, vì 19 lùi 1 bước là 17',
-        'Sai, vì bé Minh bỏ quên số 15',
-        'Đúng, vì các số đều giảm dần',
-      ],
-      correctAnswer: 'Sai, vì bé Minh bỏ quên số 18 ở giữa 19 và 17',
-      explanation: 'Khi đếm lùi liên tiếp từng 1 đơn vị từ 20: 20, 19, 18, 17, 16. Bé Minh đã bỏ quên số 18.',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Minh đếm chưa đúng và viết lại dãy đếm lùi có đủ số bị quên.',
-      reasoningPlaceholder: 'Ví dụ: Bé Minh đếm sai vì bỏ quên số ... ở giữa 19 và 17.',
-      reasoningKeywords: ['sai', '18', '19', '17'],
-      reasoningSampleAnswer: 'Bé Minh đếm sai vì bé đã bỏ quên số 18 ở giữa 19 và 17.',
+      prompt: 'Đếm lùi từ 20: 20, 19, ?, 17, 16. Số còn thiếu ở dấu ? là số nào?',
+      options: ['15', '18', '17', '19'],
+      correctAnswer: '18',
+      explanation: 'Đếm lùi từ 19 giảm 1 đơn vị là 18 (20, 19, 18, 17, 16).',
       visualModel: seqModel(
         'Kiểm tra dãy đếm lùi từ 20',
         {

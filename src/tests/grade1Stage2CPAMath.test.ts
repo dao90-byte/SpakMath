@@ -81,10 +81,9 @@ describe('Lớp 1 Chuẩn Quốc Tế — Chặng 2 (20 Ngày: 16 Ngày Học CP
       expect(rt.questions.length).toBe(4);
       const calcQs = rt.questions.filter((q) => q.section === 'calculation');
       const reasonQs = rt.questions.filter((q) => q.section === 'reasoning');
-      expect(calcQs.length).toBe(3);
-      expect(reasonQs.length).toBe(1);
-      expect(calcQs.reduce((s, q) => s + q.points, 0)).toBe(60);
-      expect(reasonQs.reduce((s, q) => s + q.points, 0)).toBe(40);
+      expect(calcQs.length).toBe(4);
+      expect(reasonQs.length).toBe(0);
+      expect(calcQs.reduce((s, q) => s + q.points, 0)).toBe(100);
       expect(rt.questions.reduce((s, q) => s + q.points, 0)).toBe(100);
     }
 
@@ -95,8 +94,8 @@ describe('Lớp 1 Chuẩn Quốc Tế — Chặng 2 (20 Ngày: 16 Ngày Học CP
     const partB = allExamQuestions.filter((q) => q.part === 'B');
     const partC = allExamQuestions.filter((q) => q.part === 'C');
     expect(partA.length).toBe(5);
-    expect(partB.length).toBe(3);
-    expect(partC.length).toBe(2);
+    expect(partB.length).toBe(5);
+    expect(partC.length).toBe(0);
     expect(allExamQuestions.reduce((s, q) => s + q.points, 0)).toBe(100);
     expect(new Set(allExamQuestions.map((q) => q.skillDomain))).toEqual(
       new Set(['bar_model', 'measurement', 'remainder', 'interval'])

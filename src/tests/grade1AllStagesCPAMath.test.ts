@@ -48,7 +48,12 @@ describe('Lớp 1 Toàn Bộ 10 Chặng (Chặng 1–10 · 200 Ngày · 1.980 C�
 
       for (const q of stageQs) {
         expect(q.prompt.toLowerCase()).not.toContain('olympic');
+        expect(q.prompt.toLowerCase()).not.toContain('nghị luận');
         allIds.add(q.id);
+      }
+      for (const wt of stage.weeklyTests || []) {
+        expect(wt.questions.filter((q) => q.section === 'reasoning').length).toBe(0);
+        expect(wt.questions.reduce((s, q) => s + q.points, 0)).toBe(100);
       }
       totalQuestions += stageQs.length;
     }
@@ -67,10 +72,10 @@ describe('Lớp 1 Toàn Bộ 10 Chặng (Chặng 1–10 · 200 Ngày · 1.980 C�
       const examQs = stage.finalExam.questions;
       const allQs = [...dailyQs, ...reviewQs, ...examQs];
 
-      // Kiểm tra phân bổ đề thi
+      // Kiểm tra phân bổ đề thi (không còn Phần C Nghị luận cho Lớp 1)
       expect(examQs.filter((q) => q.part === 'A').length).toBe(5);
-      expect(examQs.filter((q) => q.part === 'B').length).toBe(3);
-      expect(examQs.filter((q) => q.part === 'C').length).toBe(2);
+      expect(examQs.filter((q) => q.part === 'B').length).toBe(5);
+      expect(examQs.filter((q) => q.part === 'C').length).toBe(0);
       expect(examQs.reduce((s, q) => s + q.points, 0)).toBe(100);
       expect(new Set(examQs.map((q) => q.skillDomain)).size).toBe(4);
 

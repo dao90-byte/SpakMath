@@ -17,9 +17,9 @@ import type { InMonthWeeklyTest } from './inMonthWeeklyTestsData';
 // BỘ ĐỀ KIỂM TRA CHẶNG 3 — LỚP 1 CHUẨN QUỐC TẾ (SINGAPORE CPA)
 // CHỦ ĐỀ: PHÉP TRỪ TRONG PHẠM VI 10 & GIA ĐÌNH SỐ (FACT FAMILIES)
 //   • 3 Ngày Kiểm tra Ôn tập (Ngày 5, Ngày 10, Ngày 15 · 15 phút):
-//     3 câu Tính toán (60đ) + 1 câu Trình bày (40đ) = 100đ.
+//     4 câu Thực hành (100đ) = 100đ.
 //   • 1 Ngày Kiểm tra Toàn bộ Chặng 3 (Ngày 20 · 30–40 phút):
-//     10 câu = 100đ (5 Cơ bản + 3 Vận dụng thực tế + 2 Trình bày),
+//     10 câu = 100đ (5 Cơ bản + 5 Vận dụng thực tế),
 //     phủ đủ cả 4 trụ cột năng lực Chặng 3.
 // ============================================================================
 
@@ -118,14 +118,14 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 2,
     unlocksDayNumber: 6,
     title: 'Ngày 5: Kiểm Tra Ôn Tập 1 — Phép Trừ Tách Bớt & Liên Kết Số',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–4 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s3-rt1-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [1, 2],
         prompt: 'Trên đĩa có 8 quả dâu. Bé ăn mất 3 quả dâu. Hỏi trên đĩa còn lại bao nhiêu quả dâu?',
@@ -167,7 +167,7 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s3-rt1-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [3],
         prompt: 'Hộp có 10 chiếc bánh. Bé chia cho bạn 4 chiếc. Hỏi trong hộp còn lại bao nhiêu chiếc bánh?',
@@ -209,7 +209,7 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s3-rt1-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [4],
         prompt: 'Tìm số còn thiếu: 9 − ? = 5',
@@ -250,23 +250,14 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s3-rt1-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'bar_model',
         relatedDayNumbers: [2, 3, 4],
-        prompt: 'Bé Bi có 10 viên bi. Bé cho bạn 3 viên bi rồi nói: "Mình còn lại 6 viên bi". Bé Bi nói ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Sai, vì 10 − 3 = 7 nên bé Bi còn lại 7 viên bi',
-          'Đúng, vì 10 bớt 3 còn 6 viên bi',
-          'Sai, vì bé Bi còn lại 8 viên bi',
-          'Đúng, vì 6 thêm 3 bằng 10',
-        ],
-        correctAnswer: 'Sai, vì 10 − 3 = 7 nên bé Bi còn lại 7 viên bi',
-        explanation: 'Vì 3 và 7 là cặp Bạn thân của 10 (3 + 7 = 10) nên 10 − 3 = 7 viên bi (không phải 6).',
-        reasoningPrompt: 'Hãy giải thích vì sao bé Bi tính chưa đúng và bé Bi còn lại đúng bao nhiêu viên bi?',
-        reasoningPlaceholder: 'Ví dụ: Bé Bi nói sai vì 10 - 3 = ..., nên bé Bi còn lại ... viên bi.',
-        reasoningKeywords: ['sai', '7', '10', '3'],
-        reasoningSampleAnswer: 'Bé Bi nói sai vì 10 - 3 = 7, nên bé Bi còn lại 7 viên bi.',
+        prompt: 'Bé Bi có 10 viên bi. Bé cho bạn 3 viên bi. Hỏi bé Bi còn lại bao nhiêu viên bi?',
+        options: ['6 viên bi', '7 viên bi', '8 viên bi', '5 viên bi'],
+        correctAnswer: '7 viên bi',
+        explanation: 'Bé Bi còn lại số viên bi là: 10 − 3 = 7 viên bi.',
         visualModel: barModel(
           'Kiểm tra 10 − 3',
           {
@@ -313,14 +304,14 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 3,
     unlocksDayNumber: 11,
     title: 'Ngày 10: Kiểm Tra Ôn Tập 2 — Đếm Lùi, Trừ Với 0 & Khung 10',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–9 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s3-rt2-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [6, 7],
         prompt: 'Chú thỏ đứng ở vạch số 9 trên trục số và nhảy lùi 3 bước. Chú thỏ dừng ở số nào?',
@@ -360,7 +351,7 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s3-rt2-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [8],
         prompt: 'Tính phép trừ với số 0: 8 − 0 = ?',
@@ -401,7 +392,7 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s3-rt2-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [8],
         prompt: 'Trên đĩa có 7 quả cam, cả nhà ăn hết cả 7 quả. Hỏi trên đĩa còn lại bao nhiêu quả cam?',
@@ -436,23 +427,14 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s3-rt2-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'interval',
         relatedDayNumbers: [8, 9],
-        prompt: 'Bé Na nói: "9 trừ 0 bằng 0". Bé Na nói ĐÚNG hay SAI? Hãy giải thích vì sao.',
-        options: [
-          'Sai, vì trừ 0 là không bớt đi gì cả nên 9 − 0 = 9',
-          'Đúng, vì phép tính có số 0 thì kết quả luôn bằng 0',
-          'Sai, vì 9 − 0 phải bằng 8',
-          'Đúng, vì 9 bớt 0 sẽ hết sạch',
-        ],
-        correctAnswer: 'Sai, vì trừ 0 là không bớt đi gì cả nên 9 − 0 = 9',
-        explanation: 'Trừ đi 0 nghĩa là không lấy bớt đi cái nào, nên số lượng giữ nguyên: 9 − 0 = 9.',
-        reasoningPrompt: 'Hãy giải thích ngắn gọn vì sao bé Na nói sai và 9 − 0 bằng bao nhiêu?',
-        reasoningPlaceholder: 'Ví dụ: Bé Na nói sai vì trừ 0 là không bớt gì nên 9 - 0 vẫn bằng ...',
-        reasoningKeywords: ['sai', '9', '0', 'không'],
-        reasoningSampleAnswer: 'Bé Na nói sai vì trừ 0 là không bớt đi cái nào nên 9 - 0 vẫn bằng 9.',
+        prompt: 'Tính nhẩm: 9 − 0 bằng bao nhiêu?',
+        options: ['0', '8', '9', '10'],
+        correctAnswer: '9',
+        explanation: 'Bất kỳ số nào trừ đi 0 cũng bằng chính số đó: 9 − 0 = 9.',
         visualModel: chartModel(
           'Kiểm tra 9 − 0 = 9',
           {
@@ -498,14 +480,14 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
     unlocksWeekNumber: 4,
     unlocksDayNumber: 16,
     title: 'Ngày 15: Kiểm Tra Ôn Tập 3 — Gia Đình Số & Trừ Liên Tiếp',
-    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 3 câu Tính toán (60đ) + 1 câu Trình bày (40đ)',
+    subtitle: 'Kiểm tra kiến thức Ngày 1–14 · 4 câu Thực hành (100đ)',
     durationMinutes: 15,
     passingScore: 70,
     questions: [
       {
         id: 'g1s3-rt3-q1',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 12],
         prompt: 'Trong Gia đình số (3, 6, 9), biết 3 + 6 = 9. Hãy tính nhanh 9 − 6 = ?',
@@ -547,7 +529,7 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s3-rt3-q2',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [12, 13],
         prompt: 'Sau khi ăn 3 cái bánh, trên đĩa còn lại 5 cái bánh. Hỏi lúc đầu trên đĩa có bao nhiêu cái bánh?',
@@ -589,7 +571,7 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       {
         id: 'g1s3-rt3-q3',
         section: 'calculation',
-        points: 20,
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [14],
         prompt: 'Tính phép trừ liên tiếp: 10 − 4 − 3 = ?',
@@ -632,23 +614,14 @@ export const GRADE1_STAGE3_REVIEW_TESTS: InMonthWeeklyTest[] = [
       },
       {
         id: 'g1s3-rt3-q4',
-        section: 'reasoning',
-        points: 40,
+        section: 'calculation',
+        points: 25,
         skillDomain: 'remainder',
         relatedDayNumbers: [11, 13],
-        prompt: 'Để kiểm tra phép tính 9 − 4 = 5 có đúng không, bé Minh làm phép cộng 5 + 4 = 9. Cách kiểm tra của bé Minh ĐÚNG hay SAI? Vì sao?',
-        options: [
-          'Đúng, vì trong Gia đình số (4, 5, 9) ta có 5 + 4 = 9 nên 9 − 4 = 5 là chính xác',
-          'Sai, vì không thể dùng phép cộng để kiểm tra phép trừ',
-          'Sai, vì 5 + 4 bằng 8 chứ không phải 9',
-          'Đúng, nhưng phải lấy 9 + 4 để kiểm tra',
-        ],
-        correctAnswer: 'Đúng, vì trong Gia đình số (4, 5, 9) ta có 5 + 4 = 9 nên 9 − 4 = 5 là chính xác',
-        explanation: 'Phép cộng và phép trừ liên kết chặt chẽ trong Gia đình số: vì 5 + 4 = 9 nên 9 − 4 = 5 là hoàn toàn chính xác.',
-        reasoningPrompt: 'Hãy giải thích vì sao cách kiểm tra của bé Minh là đúng?',
-        reasoningPlaceholder: 'Ví dụ: Bé Minh làm đúng vì 5 + 4 = 9 nên 9 - 4 = 5 là chính xác.',
-        reasoningKeywords: ['đúng', '9', '5', '4'],
-        reasoningSampleAnswer: 'Cách kiểm tra của bé Minh đúng vì 5 + 4 = 9 nên phép trừ 9 - 4 = 5 là chính xác.',
+        prompt: 'Từ phép trừ 9 − 4 = 5, ta viết được phép cộng kiểm tra tương ứng là 5 + 4 bằng bao nhiêu?',
+        options: ['8', '9', '10', '7'],
+        correctAnswer: '9',
+        explanation: 'Trong Gia đình số (4, 5, 9), phép cộng kiểm tra cho 9 − 4 = 5 là 5 + 4 = 9.',
         visualModel: barModel(
           'Kiểm tra 9 − 4 = 5 bằng phép cộng 5 + 4 = 9',
           {
@@ -693,7 +666,7 @@ export const GRADE1_STAGE3_FINAL_EXAM: InMonthFinalExam = {
   id: 'g1-stage3-final-exam',
   monthLabel: 'Chặng 3',
   title: 'Ngày 20: Kiểm Tra Toàn Bộ Chặng 3 — Phép Trừ Phạm Vi 10 & Gia Đình Số',
-  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 3 (5 Cơ bản + 3 Vận dụng + 2 Trình bày · 30–40 phút)',
+  subtitle: 'Tổng kết toàn bộ 4 trụ cột Chặng 3 (5 Cơ bản + 5 Vận dụng thực tế · 30–40 phút)',
   durationMinutes: 35,
   durationRangeLabel: '30–40 phút',
   passingScore: 70,
@@ -1041,23 +1014,14 @@ export const GRADE1_STAGE3_FINAL_EXAM: InMonthFinalExam = {
     // PHẦN C: 2 CÂU TRÌNH BÀY
     {
       id: 'g1s3-exam-c1',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'bar_model',
       relatedDayNumbers: [3, 4],
-      prompt: 'Hộp có 8 cái kẹo. Bé Lan ăn 2 cái rồi nói: "Trong hộp còn 5 cái kẹo". Bé Lan nói ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì 8 − 2 = 6 nên trong hộp còn 6 cái kẹo',
-        'Đúng, vì 8 bớt 2 còn 5 cái kẹo',
-        'Sai, vì trong hộp còn 7 cái kẹo',
-        'Đúng, vì 5 + 2 = 8',
-      ],
-      correctAnswer: 'Sai, vì 8 − 2 = 6 nên trong hộp còn 6 cái kẹo',
-      explanation: 'Lấy 8 − 2 = 6 cái kẹo (kiểm tra: 6 + 2 = 8), nên bé Lan nói sai.',
-      reasoningPrompt: 'Hãy giải thích vì sao bé Lan nói sai và trong hộp còn lại đúng bao nhiêu cái kẹo?',
-      reasoningPlaceholder: 'Ví dụ: Bé Lan nói sai vì 8 - 2 = ..., nên trong hộp còn ... cái kẹo.',
-      reasoningKeywords: ['sai', '6', '8', '2'],
-      reasoningSampleAnswer: 'Bé Lan nói sai vì 8 - 2 = 6, nên trong hộp còn 6 cái kẹo.',
+      prompt: 'Trong hộp có 8 cái kẹo. Bé Lan ăn hết 2 cái kẹo. Hỏi trong hộp còn lại bao nhiêu cái kẹo?',
+      options: ['5 cái kẹo', '6 cái kẹo', '7 cái kẹo', '4 cái kẹo'],
+      correctAnswer: '6 cái kẹo',
+      explanation: 'Trong hộp còn lại số cái kẹo là: 8 − 2 = 6 cái kẹo.',
       visualModel: barModel(
         'Kiểm tra 8 − 2',
         {
@@ -1092,23 +1056,14 @@ export const GRADE1_STAGE3_FINAL_EXAM: InMonthFinalExam = {
     },
     {
       id: 'g1s3-exam-c2',
-      part: 'C',
+      part: 'B',
       points: 10,
       skillDomain: 'measurement',
       relatedDayNumbers: [17, 18],
-      prompt: 'Bé Nam có 8 quyển vở, bé Hùng có ít hơn bé Nam 3 quyển vở. Để tìm số vở của Hùng, bạn Bo làm phép cộng 8 + 3. Bạn Bo chọn phép tính ĐÚNG hay SAI? Vì sao?',
-      options: [
-        'Sai, vì Hùng có ít hơn nên phải làm phép trừ 8 − 3 = 5 quyển vở',
-        'Đúng, vì muốn tìm số vở của Hùng ta lấy 8 + 3 = 11 quyển vở',
-        'Sai, vì phải lấy 8 − 2 = 6 quyển vở',
-        'Đúng, vì ít hơn nghĩa là cộng thêm 3',
-      ],
-      correctAnswer: 'Sai, vì Hùng có ít hơn nên phải làm phép trừ 8 − 3 = 5 quyển vở',
-      explanation: 'Vì bé Hùng có ÍT HƠN bé Nam 3 quyển nên phải dùng phép trừ: 8 − 3 = 5 quyển vở.',
-      reasoningPrompt: 'Hãy giải thích vì sao bạn Bo chọn phép tính sai và bé Hùng có bao nhiêu quyển vở?',
-      reasoningPlaceholder: 'Ví dụ: Bạn Bo làm sai vì ít hơn phải dùng phép trừ 8 - 3 = ... quyển vở.',
-      reasoningKeywords: ['sai', 'trừ', '5', '8'],
-      reasoningSampleAnswer: 'Bạn Bo làm sai vì bé Hùng có ít hơn nên phải dùng phép trừ 8 - 3 = 5 quyển vở.',
+      prompt: 'Bé Nam có 8 quyển vở, bé Hùng có ít hơn bé Nam 3 quyển vở. Hỏi bé Hùng có bao nhiêu quyển vở?',
+      options: ['4 quyển vở', '5 quyển vở', '6 quyển vở', '11 quyển vở'],
+      correctAnswer: '5 quyển vở',
+      explanation: 'Bé Hùng có ít hơn bé Nam 3 quyển vở nên ta làm phép trừ: 8 − 3 = 5 quyển vở.',
       visualModel: barModel(
         'Tìm số vở của bé Hùng',
         {
