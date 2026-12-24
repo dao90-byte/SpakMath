@@ -112,10 +112,10 @@ export const InMonthWeeklyTestModal: React.FC<InMonthWeeklyTestModalProps> = ({
 
   const [currentIdx, setCurrentIdx] = useState<number>(initialDraft?.currentIdx ?? 0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>(
-    savedResult ? savedResult.answers : initialDraft?.selectedAnswers || {}
+    savedResult ? savedResult.answers || {} : initialDraft?.selectedAnswers || {}
   );
   const [reasoningTexts, setReasoningTexts] = useState<Record<string, string>>(
-    savedResult ? savedResult.reasoningTexts : initialDraft?.reasoningTexts || {}
+    savedResult ? savedResult.reasoningTexts || {} : initialDraft?.reasoningTexts || {}
   );
   const [isSubmitted, setIsSubmitted] = useState<boolean>(!!savedResult);
   const [remainingSeconds, setRemainingSeconds] = useState<number>(

@@ -136,8 +136,16 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
   };
 
   const nextActiveDayNumber = (() => {
-    for (let d = 1; d <= totalDays; d++) {
-      if (!completedDays[d]) return d;
+    for (const day of monthProgram.days) {
+      if (day.dayType === 'review_test' && day.linkedWeeklyTestWeek) {
+        if (!weeklyTestResults[day.linkedWeeklyTestWeek]?.passed) return day.dayNumber;
+        continue;
+      }
+      if (day.dayType === 'stage_exam') {
+        if (!examResult) return day.dayNumber;
+        continue;
+      }
+      if (!completedDays[day.dayNumber]) return day.dayNumber;
     }
     return totalDays;
   })();

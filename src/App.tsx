@@ -731,7 +731,21 @@ export default function App() {
               weeklyTestResults={inMonthWeeklyTestsByMonth[activeMonthProgram.id] || {}}
               isTeacherMode={isTeacherMode}
               onSelectDay={(dayPlan) => {
-                setActiveInMonthDay(dayPlan);
+                if (dayPlan.dayType === 'stage_exam') {
+                  setActiveInMonthDay(null);
+                  setActiveInMonthWeeklyTest(null);
+                  setIsInMonthExamOpen(true);
+                } else if (dayPlan.dayType === 'review_test') {
+                  const linkedTest =
+                    activeMonthProgram.weeklyTests?.find(
+                      (wt) => wt.weekNumber === dayPlan.linkedWeeklyTestWeek
+                    ) || null;
+                  setActiveInMonthDay(null);
+                  setIsInMonthExamOpen(false);
+                  setActiveInMonthWeeklyTest(linkedTest);
+                } else {
+                  setActiveInMonthDay(dayPlan);
+                }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onOpenExam={() => {
