@@ -50,15 +50,52 @@ function readMonthProgressSummary(program: InMonthMonthProgram): {
     examResult = null;
   }
 
+  let weeklyTests: Record<number, { passed?: boolean }> = {};
+  try {
+    const rawWeekly = localStorage.getItem(keys.weeklyTestsResultKey);
+    if (rawWeekly) weeklyTests = JSON.parse(rawWeekly);
+  } catch {
+    weeklyTests = {};
+  }
+
+  const isDayDone = (day: InMonthMonthProgram['days'][number]): boolean => {
+    if (day.dayType === 'review_test' && day.linkedWeeklyTestWeek) {
+      return !!weeklyTests[day.linkedWeeklyTestWeek]?.passed || !!completedDays[day.dayNumber];
+    }
+    if (day.dayType === 'stage_exam') {
+      return !!examResult || !!completedDays[day.dayNumber];
+    }
+    if (completedDays[day.dayNumber]) return true;
+    if (day.questions.length > 0) {
+      try {
+        const rawProgress = localStorage.getItem(keys.dayProgressKey(day.dayNumber));
+        if (rawProgress) {
+          const parsed = JSON.parse(rawProgress);
+          const solved = parsed?.solvedMap
+            ? Object.values(parsed.solvedMap).filter(Boolean).length
+            : 0;
+          if (solved >= day.questions.length) return true;
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return false;
+  };
+
   // Count only valid sessions belonging to the current program structure
-  const completedCount = program.days.filter((d) => !!completedDays[d.dayNumber]).length;
-  let nextDayNumber = totalSessions;
-  for (let d = 1; d <= totalSessions; d++) {
-    if (!completedDays[d]) {
-      nextDayNumber = d;
-      break;
+  const completedCount = program.days.filter(isDayDone).length;
+  let highestDoneDayNumber = 0;
+  for (const day of program.days) {
+    if (isDayDone(day) && day.dayNumber > highestDoneDayNumber) {
+      highestDoneDayNumber = day.dayNumber;
     }
   }
+  const nextAfterLatest = program.days.find(
+    (day) => day.dayNumber > highestDoneDayNumber && !isDayDone(day)
+  );
+  const firstUnfinished = program.days.find((day) => !isDayDone(day));
+  const nextDayNumber = nextAfterLatest?.dayNumber ?? firstUnfinished?.dayNumber ?? 1;
 
   return {
     completedCount,

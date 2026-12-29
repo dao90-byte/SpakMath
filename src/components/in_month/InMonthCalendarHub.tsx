@@ -135,19 +135,41 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
     return !!completedDays[wt.triggerAfterDayNumber];
   };
 
-  const nextActiveDayNumber = (() => {
-    for (const day of monthProgram.days) {
-      if (day.dayType === 'review_test' && day.linkedWeeklyTestWeek) {
-        if (!weeklyTestResults[day.linkedWeeklyTestWeek]?.passed) return day.dayNumber;
-        continue;
-      }
-      if (day.dayType === 'stage_exam') {
-        if (!examResult) return day.dayNumber;
-        continue;
-      }
-      if (!completedDays[day.dayNumber]) return day.dayNumber;
+  const isDayDone = (day: InMonthDayPlan): boolean => {
+    if (day.dayType === 'review_test' && day.linkedWeeklyTestWeek) {
+      return !!weeklyTestResults[day.linkedWeeklyTestWeek]?.passed || !!completedDays[day.dayNumber];
     }
-    return totalDays;
+    if (day.dayType === 'stage_exam') {
+      return !!examResult || !!completedDays[day.dayNumber];
+    }
+    if (completedDays[day.dayNumber]) return true;
+    if (day.questions.length > 0) {
+      return (
+        getSavedDaySolvedCount(monthProgram.monthNumber, day.dayNumber, monthProgram.grade) >=
+        day.questions.length
+      );
+    }
+    return false;
+  };
+
+  const allDaysDone = monthProgram.days.length > 0 && monthProgram.days.every(isDayDone);
+
+  const nextActiveDayNumber = (() => {
+    let highestDoneDayNumber = 0;
+    for (const day of monthProgram.days) {
+      if (isDayDone(day) && day.dayNumber > highestDoneDayNumber) {
+        highestDoneDayNumber = day.dayNumber;
+      }
+    }
+    // Prefer the next uncompleted day immediately following the latest completed day
+    const nextAfterLatest = monthProgram.days.find(
+      (day) => day.dayNumber > highestDoneDayNumber && !isDayDone(day)
+    );
+    if (nextAfterLatest) return nextAfterLatest.dayNumber;
+    // Otherwise wrap around to the earliest uncompleted day
+    const firstUnfinished = monthProgram.days.find((day) => !isDayDone(day));
+    if (firstUnfinished) return firstUnfinished.dayNumber;
+    return 1;
   })();
 
   const pendingWeeklyTest: InMonthWeeklyTest | null = (() => {
@@ -387,7 +409,11 @@ export const InMonthCalendarHub: React.FC<InMonthCalendarHubProps> = ({
                   className="justify-center px-6 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-300 via-sky-200 to-fuchsia-300 hover:from-cyan-200 hover:via-white hover:to-fuchsia-200 text-slate-950 font-black text-sm sm:text-base ring-2 ring-cyan-200/90 shadow-[0_0_38px_rgba(34,211,238,0.72),0_0_72px_rgba(217,70,239,0.48),inset_0_1px_0_rgba(255,255,255,0.95)] hover:shadow-[0_0_54px_rgba(34,211,238,0.92),0_0_92px_rgba(217,70,239,0.68)] flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer min-h-[48px] whitespace-nowrap"
                 >
                   <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Bắt Đầu Ngay: {unitLabel} {nextActiveDayNumber}/{totalDays}</span>
+                  <span>
+                    {allDaysDone
+                      ? `Đã Hoàn Thành ${totalDays}/${totalDays} ${unitLabel} · Ôn Lại`
+                      : `Bắt Đầu Ngay: ${unitLabel} ${nextActiveDayNumber}/${totalDays}`}
+                  </span>
                   <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
               )}
